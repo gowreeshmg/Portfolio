@@ -52,3 +52,4 @@ export interface CertificationItem {
 }
 
 export type ColorTheme = 'cyan' | 'violet' | 'emerald';
+

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { PROJECTS } from '../data/portfolioData';
 import { InteractiveProjectSim } from './3d/InteractiveProjectSim';
-import { Sparkles, Github, ExternalLink, Activity, Layers, Terminal, CheckCircle2, Sliders } from 'lucide-react';
+import { Github, ExternalLink, Sliders, CheckCircle2, ArrowUpRight, Sparkles } from 'lucide-react';
 import { sound } from '../utils/audio';
 
 export const Projects: React.FC = () => {
@@ -17,22 +17,22 @@ export const Projects: React.FC = () => {
   };
 
   return (
-    <section id="projects" className="relative py-24 px-4 sm:px-6 max-w-7xl mx-auto z-10">
+    <section id="projects" className="relative py-24 px-4 sm:px-6 max-w-6xl mx-auto z-10">
       {/* Section Header */}
-      <div className="text-center max-w-3xl mx-auto mb-16">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-950/60 border border-cyan-500/30 text-cyan-400 font-mono text-xs uppercase tracking-wider mb-3">
+      <div className="text-center max-w-2xl mx-auto mb-16">
+        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-brand-blue text-xs font-medium mb-3">
           <Sparkles className="w-3.5 h-3.5" />
-          Flagship Engineering Projects
+          <span>Featured Work</span>
         </div>
-        <h2 className="font-display font-extrabold text-3xl sm:text-5xl text-white tracking-tight mb-4">
-          Interactive AI & Vision Implementations
+        <h2 className="font-extrabold text-3xl sm:text-5xl text-white tracking-tight mb-4">
+          Selected AI & Computer Vision Projects
         </h2>
-        <p className="text-slate-400 font-sans text-sm sm:text-base leading-relaxed">
-          Test live inference models and simulations right in your browser. Each project represents a complete pipeline from mathematical modeling to full deployment.
+        <p className="text-slate-400 text-sm sm:text-base leading-relaxed">
+          Interactive case studies exploring medical diagnostics, intelligent video surveillance, and multimodal affective computing.
         </p>
       </div>
 
-      {/* Projects Showcase Stack */}
+      {/* Projects List */}
       <div className="space-y-16">
         {PROJECTS.map((project, index) => {
           const currentTab = activeTab[project.id] || 'simulator';
@@ -41,74 +41,72 @@ export const Projects: React.FC = () => {
           return (
             <div
               key={project.id}
-              className="p-6 sm:p-8 rounded-3xl bg-slate-950/80 border border-cyan-500/30 backdrop-blur-xl shadow-[0_0_40px_rgba(0,240,255,0.08)] relative overflow-hidden group hover:border-cyan-500/50 transition-all duration-300"
+              className="glass-panel rounded-3xl p-6 sm:p-9 shadow-xl relative overflow-hidden"
             >
-              {/* Top Bar: Title, Category, and Mode Toggle */}
-              <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-slate-800">
+              {/* Header */}
+              <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-white/10">
                 <div>
-                  <div className="flex items-center gap-2.5 mb-1">
-                    <span className="font-mono text-xs font-bold text-cyan-400 uppercase tracking-widest px-2.5 py-0.5 rounded bg-cyan-950/60 border border-cyan-500/30">
-                      0{index + 1} // {project.category}
+                  <div className="flex items-center gap-2 mb-1.5">
+                    <span className="text-xs font-semibold text-brand-blue px-2.5 py-0.5 rounded-full bg-brand-blue/10 border border-brand-blue/20">
+                      {project.category}
                     </span>
-                    <span className="text-xs font-mono text-emerald-400 flex items-center gap-1">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                    <span className="text-xs text-emerald-400 flex items-center gap-1">
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
                       {project.status}
                     </span>
                   </div>
-                  <h3 className="font-display font-bold text-2xl sm:text-3xl text-white">
+                  <h3 className="font-bold text-2xl sm:text-3xl text-white">
                     {project.title}
                   </h3>
-                  <p className="text-xs sm:text-sm text-cyan-300 font-mono">
+                  <p className="text-xs sm:text-sm text-slate-400">
                     {project.subtitle}
                   </p>
                 </div>
 
-                {/* Tab Switcher: Live Simulator vs Specs */}
-                <div className="flex items-center p-1 rounded-xl bg-slate-900 border border-slate-800 font-mono text-xs">
+                {/* Tab Pill */}
+                <div className="flex items-center p-1 rounded-xl bg-white/5 border border-white/10 text-xs">
                   <button
                     onClick={() => toggleTab(project.id, 'simulator')}
-                    className={`px-3 py-1.5 rounded-lg flex items-center gap-1.5 transition-all ${
+                    className={`px-3 py-1.5 rounded-lg flex items-center gap-1.5 transition-all font-medium ${
                       currentTab === 'simulator'
-                        ? 'bg-cyan-500 text-black font-bold shadow-md shadow-cyan-500/20'
+                        ? 'bg-white text-slate-950 shadow-xs'
                         : 'text-slate-400 hover:text-white'
                     }`}
                   >
                     <Sliders className="w-3.5 h-3.5" />
-                    Live 3D Simulator
+                    Interactive Demo
                   </button>
                   <button
                     onClick={() => toggleTab(project.id, 'specs')}
-                    className={`px-3 py-1.5 rounded-lg flex items-center gap-1.5 transition-all ${
+                    className={`px-3 py-1.5 rounded-lg flex items-center gap-1.5 transition-all font-medium ${
                       currentTab === 'specs'
-                        ? 'bg-cyan-500 text-black font-bold shadow-md shadow-cyan-500/20'
+                        ? 'bg-white text-slate-950 shadow-xs'
                         : 'text-slate-400 hover:text-white'
                     }`}
                   >
-                    <Layers className="w-3.5 h-3.5" />
-                    Architecture & Code
+                    Technical Details
                   </button>
                 </div>
               </div>
 
-              {/* Main Content: Split Grid */}
+              {/* Grid content */}
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center pt-6">
                 {/* Simulator Column */}
                 <div className={`lg:col-span-7 ${isEven ? 'order-1' : 'order-1 lg:order-2'}`}>
                   {currentTab === 'simulator' ? (
                     <InteractiveProjectSim projectType={project.simulationType} />
                   ) : (
-                    <div className="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 space-y-4">
-                      <h4 className="font-display font-semibold text-white text-base flex items-center gap-2">
-                        <Terminal className="w-4 h-4 text-cyan-400" />
-                        Deep Technical Architecture
+                    <div className="bg-[#0b0d15] border border-white/10 rounded-2xl p-6 space-y-4">
+                      <h4 className="font-semibold text-white text-base">
+                        Architecture & Engineering Highlights
                       </h4>
                       <p className="text-slate-300 text-sm leading-relaxed">
                         {project.description}
                       </p>
-                      <div className="space-y-2 pt-2">
+                      <div className="space-y-2.5 pt-2">
                         {project.highlights.map((h, i) => (
-                          <div key={i} className="flex items-start gap-2 text-xs text-slate-400 leading-relaxed">
-                            <CheckCircle2 className="w-4 h-4 text-cyan-400 shrink-0 mt-0.5" />
+                          <div key={i} className="flex items-start gap-2.5 text-xs text-slate-300 leading-relaxed">
+                            <CheckCircle2 className="w-4 h-4 text-brand-blue shrink-0 mt-0.5" />
                             <span>{h}</span>
                           </div>
                         ))}
@@ -117,39 +115,39 @@ export const Projects: React.FC = () => {
                   )}
                 </div>
 
-                {/* Details / Specs Column */}
+                {/* Details Column */}
                 <div className={`lg:col-span-5 space-y-6 ${isEven ? 'order-2' : 'order-2 lg:order-1'}`}>
                   <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
                     {project.description}
                   </p>
 
-                  {/* Benchmark Metrics Grid */}
+                  {/* Benchmark Metrics */}
                   <div className="grid grid-cols-2 gap-3">
                     {project.metrics.map((m) => (
                       <div
                         key={m.label}
-                        className="p-3 rounded-xl bg-slate-900/60 border border-slate-800 text-left"
+                        className="p-3.5 rounded-xl bg-white/5 border border-white/10"
                       >
-                        <div className="font-display font-bold text-lg text-cyan-400">
+                        <div className="font-bold text-lg text-white">
                           {m.value}
                         </div>
-                        <div className="font-mono text-[11px] text-slate-400">
+                        <div className="text-[11px] text-slate-400 font-medium">
                           {m.label}
                         </div>
                       </div>
                     ))}
                   </div>
 
-                  {/* Tech Stack Pills */}
+                  {/* Tech stack */}
                   <div>
-                    <span className="text-xs font-mono text-slate-400 uppercase tracking-wider block mb-2">
-                      Core Technologies:
+                    <span className="text-xs text-slate-400 font-medium block mb-2">
+                      Technologies Used:
                     </span>
                     <div className="flex flex-wrap gap-1.5">
                       {project.techStack.map((tech) => (
                         <span
                           key={tech}
-                          className="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 font-mono text-xs"
+                          className="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-slate-300 text-xs font-medium"
                         >
                           {tech}
                         </span>
@@ -157,17 +155,17 @@ export const Projects: React.FC = () => {
                     </div>
                   </div>
 
-                  {/* Links / Action Bar */}
+                  {/* Links */}
                   <div className="flex items-center gap-3 pt-2">
                     <a
                       href={project.githubUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={() => sound.playClick()}
-                      className="flex-1 py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 border border-cyan-500/40 hover:border-cyan-400 text-white font-mono font-semibold text-xs flex items-center justify-center gap-2 transition-all shadow-md shadow-cyan-500/10"
+                      className="flex-1 py-2.5 px-4 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-medium text-xs flex items-center justify-center gap-2 transition-all"
                     >
                       <Github className="w-4 h-4" />
-                      View Code on GitHub
+                      View on GitHub
                     </a>
                     {project.hfUrl && (
                       <a
@@ -175,9 +173,9 @@ export const Projects: React.FC = () => {
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={() => sound.playClick()}
-                        className="py-2.5 px-4 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-black font-mono font-bold text-xs flex items-center justify-center gap-1.5 transition-all shadow-md shadow-cyan-500/20"
+                        className="py-2.5 px-4 rounded-xl bg-brand-blue hover:bg-blue-500 text-white font-medium text-xs flex items-center justify-center gap-1.5 transition-all shadow-md shadow-brand-blue/20"
                       >
-                        HF Space <ExternalLink className="w-3.5 h-3.5" />
+                        Hugging Face <ArrowUpRight className="w-3.5 h-3.5" />
                       </a>
                     )}
                   </div>

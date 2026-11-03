@@ -449,3 +449,4 @@ export const CyberCanvas: React.FC<CyberCanvasProps> = ({ theme }) => {
     />
   );
 };
+

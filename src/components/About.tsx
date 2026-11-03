@@ -1,133 +1,126 @@
 import React from 'react';
 import { EDUCATION, PERSONAL_INFO } from '../data/portfolioData';
-import { GraduationCap, Award, Brain, Rocket, Code2, Server } from 'lucide-react';
+import { GraduationCap, Code2, Eye, Server, Compass, CheckCircle } from 'lucide-react';
 import { sound } from '../utils/audio';
 
 export const About: React.FC = () => {
   return (
-    <section id="about" className="relative py-24 px-4 sm:px-6 max-w-7xl mx-auto z-10">
+    <section id="about" className="relative py-24 px-4 sm:px-6 max-w-6xl mx-auto z-10">
       {/* Section Header */}
-      <div className="text-center max-w-3xl mx-auto mb-16">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-950/60 border border-cyan-500/30 text-cyan-400 font-mono text-xs uppercase tracking-wider mb-3">
-          <Brain className="w-3.5 h-3.5" />
-          Neural Profile // Bio & Foundations
+      <div className="text-center max-w-2xl mx-auto mb-16">
+        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-brand-blue text-xs font-medium mb-3">
+          <Compass className="w-3.5 h-3.5" />
+          <span>About Me</span>
         </div>
-        <h2 className="font-display font-extrabold text-3xl sm:text-5xl text-white tracking-tight mb-4">
-          Architecting Intelligence at the Edge & Web
+        <h2 className="font-extrabold text-3xl sm:text-5xl text-white tracking-tight mb-4">
+          Engineering with Curiosity & Precision
         </h2>
-        <p className="text-slate-400 font-sans text-sm sm:text-base leading-relaxed">
-          I am a B.Tech Artificial Intelligence and Machine Learning student dedicated to solving complex real-world visual and predictive challenges, and packaging them into lightning-fast, production-ready web experiences.
+        <p className="text-slate-400 text-sm sm:text-base leading-relaxed">
+          A blend of research-driven machine learning and clean, intuitive frontend interfaces that make AI models accessible to real users.
         </p>
       </div>
 
-      {/* Main Narrative & Engineering Pillars */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mb-16">
-        {/* Left Column: Detailed Bio & Philosophy */}
+        {/* Left Column: Bio Narrative */}
         <div className="lg:col-span-7 space-y-6">
-          <div className="p-6 sm:p-8 rounded-2xl bg-slate-900/70 border border-cyan-500/30 backdrop-blur-md shadow-[0_0_30px_rgba(0,240,255,0.08)] relative group">
-            <div className="absolute top-0 right-0 w-32 h-32 bg-cyan-500/10 rounded-full blur-2xl pointer-events-none" />
-
-            <h3 className="font-display font-bold text-xl text-white mb-4 flex items-center gap-2.5">
-              <Code2 className="w-5 h-5 text-cyan-400" />
-              Bridging Research AI and High-End Engineering
+          <div className="glass-panel p-6 sm:p-8 rounded-3xl space-y-4">
+            <h3 className="font-semibold text-xl text-white">
+              From Model Training to Production Deployments
             </h3>
-            <p className="text-slate-300 text-sm sm:text-base leading-relaxed mb-4">
+            <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
               {PERSONAL_INFO.summary}
             </p>
-            <p className="text-slate-400 text-xs sm:text-sm leading-relaxed">
-              Whether optimizing a 3D-CNN temporal anomaly detector to process live camera feeds under 120ms or engineering Grad-CAM saliency heatmaps for retinal disease diagnosis, my goal is always absolute algorithmic precision paired with flawless user experience.
+            <p className="text-slate-400 text-sm leading-relaxed">
+              I believe great AI systems shouldn’t remain locked inside Jupyter notebooks. Whether building real-time accident detection pipelines or clinical eye diagnosis classifiers, I enjoy taking mathematical concepts from dataset preprocessing through to containerized, beautiful web applications.
             </p>
 
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-6 mt-6 border-t border-slate-800 text-xs font-mono">
-              <div className="bg-slate-950/60 p-3 rounded-lg border border-slate-800">
-                <span className="text-slate-500 block text-[10px] uppercase">Degree</span>
-                <span className="text-white font-semibold">B.Tech AI & ML</span>
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-4 border-t border-white/10 text-xs">
+              <div className="bg-white/5 p-3 rounded-xl border border-white/5">
+                <span className="text-slate-400 block text-[11px] mb-0.5">Specialization</span>
+                <span className="text-white font-medium">AI & Deep Learning</span>
               </div>
-              <div className="bg-slate-950/60 p-3 rounded-lg border border-slate-800">
-                <span className="text-slate-500 block text-[10px] uppercase">University</span>
-                <span className="text-cyan-300 font-semibold">KTU / Vidya</span>
+              <div className="bg-white/5 p-3 rounded-xl border border-white/5">
+                <span className="text-slate-400 block text-[11px] mb-0.5">University</span>
+                <span className="text-white font-medium">KTU / Vidya Academy</span>
               </div>
-              <div className="bg-slate-950/60 p-3 rounded-lg border border-slate-800">
-                <span className="text-slate-500 block text-[10px] uppercase">Current Score</span>
-                <span className="text-emerald-400 font-semibold">CGPA: 7.0</span>
+              <div className="bg-white/5 p-3 rounded-xl border border-white/5">
+                <span className="text-slate-400 block text-[11px] mb-0.5">Academic Track</span>
+                <span className="text-emerald-400 font-medium">CGPA: 7.0</span>
               </div>
             </div>
           </div>
 
-          {/* Three Core Engineering Pillars */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          {/* Three Pillars */}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             {[
               {
-                icon: <Brain className="w-5 h-5 text-cyan-400" />,
-                title: 'Deep Learning',
-                desc: 'PyTorch, TensorFlow, Ensemble Models, Transfer Learning, and Interpretability (SHAP/LIME).'
-              },
-              {
-                icon: <Rocket className="w-5 h-5 text-purple-400" />,
+                icon: <Eye className="w-4 h-4 text-brand-blue" />,
                 title: 'Computer Vision',
-                desc: 'OpenCV, YOLOv8 tracking, 3D-CNN temporal analysis, and optical enhancement pipelines.'
+                desc: 'OpenCV, YOLOv8 object tracking, 3D-CNN temporal features, and CLAHE optical pipelines.',
               },
               {
-                icon: <Server className="w-5 h-5 text-emerald-400" />,
-                title: 'Full-Stack Delivery',
-                desc: 'Next.js, React, Tailwind, FastAPI, Flask, Docker, and seamless Vercel / HF deployments.'
-              }
+                icon: <Code2 className="w-4 h-4 text-brand-purple" />,
+                title: 'Modern Frontend',
+                desc: 'Next.js, React, Tailwind CSS, TypeScript, and Three.js 3D web visualizations.',
+              },
+              {
+                icon: <Server className="w-4 h-4 text-emerald-400" />,
+                title: 'Deployment & DevOps',
+                desc: 'Flask, FastAPI, Docker containers, Hugging Face Spaces, and Vercel edge hosting.',
+              },
             ].map((pillar) => (
               <div
                 key={pillar.title}
-                onMouseEnter={() => sound.playHover()}
-                className="p-4 rounded-xl bg-slate-950/70 border border-slate-800 hover:border-cyan-500/40 transition-all group"
+                className="glass-panel glass-panel-hover p-4 rounded-2xl"
               >
-                <div className="mb-2 p-2 w-fit rounded-lg bg-slate-900 border border-slate-800 group-hover:scale-110 transition-transform">
+                <div className="mb-2 p-2 w-fit rounded-lg bg-white/5 border border-white/10">
                   {pillar.icon}
                 </div>
-                <h4 className="font-display font-semibold text-white text-sm mb-1">
+                <div className="font-semibold text-white text-xs mb-1">
                   {pillar.title}
-                </h4>
-                <p className="text-slate-400 text-xs leading-relaxed">
+                </div>
+                <div className="text-[11px] text-slate-400 leading-relaxed">
                   {pillar.desc}
-                </p>
+                </div>
               </div>
             ))}
           </div>
         </div>
 
-        {/* Right Column: Academic Roadmap & Milestones */}
+        {/* Right Column: Academic Milestones */}
         <div className="lg:col-span-5 space-y-4">
           <div className="flex items-center gap-2 mb-2">
-            <GraduationCap className="w-5 h-5 text-cyan-400" />
-            <h3 className="font-display font-bold text-white text-lg">
-              Academic Milestones
+            <GraduationCap className="w-5 h-5 text-brand-blue" />
+            <h3 className="font-bold text-white text-lg">
+              Education & Degrees
             </h3>
           </div>
 
-          <div className="space-y-4">
-            {EDUCATION.map((edu, idx) => (
+          <div className="space-y-3">
+            {EDUCATION.map((edu) => (
               <div
                 key={edu.degree}
-                onMouseEnter={() => sound.playHover()}
-                className="p-5 rounded-xl bg-slate-900/60 border border-slate-800/80 hover:border-cyan-500/40 backdrop-blur-md transition-all relative pl-6"
+                className="glass-panel glass-panel-hover p-5 rounded-2xl relative pl-6"
               >
-                {/* Circuit node indicator */}
-                <div className="absolute left-2.5 top-6 w-2 h-2 rounded-full bg-cyan-400 ring-4 ring-cyan-950" />
+                {/* Clean Indicator */}
+                <div className="absolute left-2.5 top-6 w-2 h-2 rounded-full bg-brand-blue ring-4 ring-brand-blue/20" />
 
                 <div className="flex items-start justify-between gap-2 mb-1">
-                  <h4 className="font-display font-semibold text-white text-sm">
+                  <h4 className="font-semibold text-white text-sm">
                     {edu.degree}
                   </h4>
-                  <span className="font-mono text-xs font-bold text-cyan-300 bg-cyan-950/60 px-2 py-0.5 rounded border border-cyan-500/30 whitespace-nowrap">
+                  <span className="text-xs font-semibold text-brand-blue bg-brand-blue/10 px-2 py-0.5 rounded-md border border-brand-blue/20 whitespace-nowrap">
                     {edu.score}
                   </span>
                 </div>
-                <div className="text-xs font-mono text-slate-400 mb-2">
+                <div className="text-xs text-slate-400 mb-2">
                   {edu.institution}
                 </div>
-                <div className="flex items-center justify-between text-[11px] font-mono text-slate-500">
-                  <span>{edu.period}</span>
-                  <span>{edu.scoreType}</span>
+                <div className="text-[11px] text-slate-500 font-medium">
+                  {edu.period}
                 </div>
                 {edu.details && (
-                  <p className="mt-2 text-xs text-slate-400 border-t border-slate-800/60 pt-2 leading-relaxed">
+                  <p className="mt-2 text-xs text-slate-400 border-t border-white/5 pt-2 leading-relaxed">
                     {edu.details}
                   </p>
                 )}

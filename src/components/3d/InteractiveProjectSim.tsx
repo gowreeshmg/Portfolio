@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Eye, ShieldAlert, BrainCircuit, Play, CheckCircle2, RefreshCw, Cpu, Activity, AlertTriangle } from 'lucide-react';
+import { Eye, ShieldAlert, BrainCircuit, Play, CheckCircle2, RefreshCw, Activity, AlertTriangle, Layers, Sliders } from 'lucide-react';
 import { sound } from '../../utils/audio';
 
 interface Props {
@@ -12,19 +12,19 @@ export const InteractiveProjectSim: React.FC<Props> = ({ projectType }) => {
   const [isScanningRetina, setIsScanningRetina] = useState(false);
   const [showGradCam, setShowGradCam] = useState(false);
   const [claheEnabled, setClaheEnabled] = useState(true);
-  const [retinaResult, setRetinaResult] = useState<{ condition: string; confidence: number; risk: string } | null>({
+  const [retinaResult, setRetinaResult] = useState<{ condition: string; confidence: number; severity: string } | null>({
     condition: 'Diabetic Retinopathy (Moderate NPDR)',
     confidence: 96.4,
-    risk: 'Elevated'
+    severity: 'Elevated'
   });
 
   // CrashVision State
   const [isMonitoring, setIsMonitoring] = useState(true);
   const [collisionTriggered, setCollisionTriggered] = useState(false);
   const [trackedCars, setTrackedCars] = useState([
-    { id: 'V-101', x: 25, y: 35, speed: 58, type: 'Car', conf: 97 },
-    { id: 'V-102', x: 65, y: 55, speed: 42, type: 'Truck', conf: 94 },
-    { id: 'V-103', x: 45, y: 75, speed: 64, type: 'Sedan', conf: 98 },
+    { id: 'V-101', x: 22, y: 35, speed: 56, type: 'Car', conf: 98 },
+    { id: 'V-102', x: 68, y: 55, speed: 44, type: 'Van', conf: 95 },
+    { id: 'V-103', x: 45, y: 72, speed: 62, type: 'Sedan', conf: 97 },
   ]);
   const [fps, setFps] = useState(48);
 
@@ -32,16 +32,16 @@ export const InteractiveProjectSim: React.FC<Props> = ({ projectType }) => {
   const [selectedVoiceSample, setSelectedVoiceSample] = useState<'stressed' | 'calm' | 'anxious'>('stressed');
   const [isAnalyzingAudio, setIsAnalyzingAudio] = useState(false);
   const [neuroResult, setNeuroResult] = useState({
-    state: 'Acute Stress & Mild Exhaustion',
+    state: 'Acute Stress Elevation',
     stressIndex: 78,
-    acousticPitchVar: '+0.42 (High jitter)',
+    acousticPitchVar: '+0.42 (High voice jitter)',
     narrativeValence: '-0.38 (Negative bias)',
-    cbtReframing: 'Cognitive load detected in speech rhythm. Suggested grounding: 4-7-8 pacing reframing.'
+    cbtGuidance: 'Cognitive load detected in speech cadence. Suggested intervention: 4-7-8 breathing pacing.'
   });
 
   const waveformCanvasRef = useRef<HTMLCanvasElement>(null);
 
-  // Run Retina Scan
+  // Retina Scan Handler
   const triggerRetinaScan = () => {
     sound.playClick();
     setIsScanningRetina(true);
@@ -51,16 +51,16 @@ export const InteractiveProjectSim: React.FC<Props> = ({ projectType }) => {
       setIsScanningRetina(false);
       sound.playSuccess();
       if (retinaSample === 'sample1') {
-        setRetinaResult({ condition: 'Diabetic Retinopathy (Moderate)', confidence: 96.4, risk: 'Elevated' });
+        setRetinaResult({ condition: 'Diabetic Retinopathy (Moderate)', confidence: 96.4, severity: 'Stage 2 NPDR' });
       } else if (retinaSample === 'sample2') {
-        setRetinaResult({ condition: 'Glaucoma Cup-to-Disc Enlargement', confidence: 93.8, risk: 'High Concern' });
+        setRetinaResult({ condition: 'Glaucoma Cup-to-Disc Enlargement', confidence: 93.8, severity: 'Suspect Cup Ratio' });
       } else {
-        setRetinaResult({ condition: 'Normal Healthy Macula & Vessels', confidence: 99.1, risk: 'Optimal' });
+        setRetinaResult({ condition: 'Normal Retinal Macula & Vessels', confidence: 99.1, severity: 'Healthy / Normal' });
       }
-    }, 1200);
+    }, 1100);
   };
 
-  // Animate CrashVision Vehicles & FPS
+  // CrashVision Loop
   useEffect(() => {
     if (projectType !== 'crashvision' || !isMonitoring) return;
 
@@ -69,7 +69,7 @@ export const InteractiveProjectSim: React.FC<Props> = ({ projectType }) => {
       setTrackedCars(prev =>
         prev.map(car => ({
           ...car,
-          x: (car.x + (car.speed / 20) + (collisionTriggered ? 0 : 0.5)) % 90,
+          x: (car.x + (car.speed / 24) + (collisionTriggered ? 0 : 0.4)) % 88,
           speed: collisionTriggered && car.id === 'V-101' ? 0 : Math.max(30, car.speed + (Math.random() * 4 - 2))
         }))
       );
@@ -78,13 +78,10 @@ export const InteractiveProjectSim: React.FC<Props> = ({ projectType }) => {
     return () => clearInterval(interval);
   }, [projectType, isMonitoring, collisionTriggered]);
 
-  // CrashVision collision trigger
-  const triggerSimulatedAccident = () => {
+  const triggerCollision = () => {
     sound.playClick();
     setCollisionTriggered(true);
-    setTimeout(() => {
-      sound.playSuccess();
-    }, 400);
+    setTimeout(() => sound.playSuccess(), 300);
   };
 
   const resetCrashVision = () => {
@@ -92,7 +89,7 @@ export const InteractiveProjectSim: React.FC<Props> = ({ projectType }) => {
     setCollisionTriggered(false);
   };
 
-  // NeuroSense Audio Waveform Animation
+  // NeuroSense Waveform Animation
   useEffect(() => {
     if (projectType !== 'neurosense') return;
     const canvas = waveformCanvasRef.current;
@@ -104,19 +101,19 @@ export const InteractiveProjectSim: React.FC<Props> = ({ projectType }) => {
     let phase = 0;
 
     const render = () => {
-      phase += 0.08;
+      phase += 0.06;
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
       const width = canvas.width;
       const height = canvas.height;
       const mid = height / 2;
 
-      ctx.lineWidth = 2.5;
-      ctx.strokeStyle = '#00f0ff';
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = '#60a5fa'; // Soft blue
       ctx.beginPath();
 
       const frequency = selectedVoiceSample === 'stressed' ? 0.08 : selectedVoiceSample === 'anxious' ? 0.12 : 0.04;
-      const amplitude = isAnalyzingAudio ? 28 : (selectedVoiceSample === 'calm' ? 12 : 22);
+      const amplitude = isAnalyzingAudio ? 25 : (selectedVoiceSample === 'calm' ? 12 : 20);
 
       for (let x = 0; x < width; x++) {
         const y = mid + Math.sin(x * frequency + phase) * amplitude * Math.sin(x * 0.02);
@@ -125,12 +122,12 @@ export const InteractiveProjectSim: React.FC<Props> = ({ projectType }) => {
       }
       ctx.stroke();
 
-      // Second harmonic wave (Magenta)
+      // Subtle violet second harmonic
       ctx.lineWidth = 1.5;
-      ctx.strokeStyle = '#a855f7';
+      ctx.strokeStyle = '#c084fc';
       ctx.beginPath();
       for (let x = 0; x < width; x++) {
-        const y = mid + Math.cos(x * (frequency * 1.5) - phase) * (amplitude * 0.7);
+        const y = mid + Math.cos(x * (frequency * 1.4) - phase) * (amplitude * 0.6);
         if (x === 0) ctx.moveTo(x, y);
         else ctx.lineTo(x, y);
       }
@@ -143,7 +140,7 @@ export const InteractiveProjectSim: React.FC<Props> = ({ projectType }) => {
     return () => cancelAnimationFrame(animId);
   }, [projectType, selectedVoiceSample, isAnalyzingAudio]);
 
-  const runNeuroAnalysis = (type: 'stressed' | 'calm' | 'anxious') => {
+  const runNeuroSample = (type: 'stressed' | 'calm' | 'anxious') => {
     sound.playClick();
     setSelectedVoiceSample(type);
     setIsAnalyzingAudio(true);
@@ -153,119 +150,101 @@ export const InteractiveProjectSim: React.FC<Props> = ({ projectType }) => {
       sound.playSuccess();
       if (type === 'stressed') {
         setNeuroResult({
-          state: 'Acute Stress & Mental Fatigue',
-          stressIndex: 82,
-          acousticPitchVar: '+0.48 (Voice pitch instability)',
-          narrativeValence: '-0.42 (High rumination score)',
-          cbtReframing: 'Cognitive distortion detected (Catastrophizing). Recommended intervention: Decatastrophizing thought record.'
+          state: 'Acute Stress & Mild Fatigue',
+          stressIndex: 78,
+          acousticPitchVar: '+0.42 (Elevated voice jitter)',
+          narrativeValence: '-0.38 (Negative bias)',
+          cbtGuidance: 'Elevated cognitive tension detected in speech prosody. Recommended: Guided somatic relaxation.'
         });
       } else if (type === 'anxious') {
         setNeuroResult({
           state: 'Somatic Anxiety Elevation',
           stressIndex: 71,
-          acousticPitchVar: '+0.36 (Elevated speech cadence)',
-          narrativeValence: '-0.29 (Anticipatory worry keywords)',
-          cbtReframing: 'Elevated somatic arousal. Recommended: 5-4-3-2-1 sensory grounding technique.'
+          acousticPitchVar: '+0.36 (Cadence acceleration)',
+          narrativeValence: '-0.29 (Anticipatory phrasing)',
+          cbtGuidance: 'High speech rate detected. Recommended: 5-4-3-2-1 sensory grounding exercise.'
         });
       } else {
         setNeuroResult({
-          state: 'Euthymic (Calm / Balanced Baseline)',
-          stressIndex: 18,
-          acousticPitchVar: 'Normal prosody & harmonic ratio',
-          narrativeValence: '+0.54 (Constructive valence)',
-          cbtReframing: 'Optimal cognitive homeostasis. No acute intervention required.'
+          state: 'Optimal / Balanced Baseline',
+          stressIndex: 16,
+          acousticPitchVar: 'Harmonic prosody ratio',
+          narrativeValence: '+0.52 (Constructive outlook)',
+          cbtGuidance: 'Speech metrics indicate relaxed emotional homeostasis. No intervention necessary.'
         });
       }
-    }, 900);
+    }, 850);
   };
 
-  // 1. RetinaScan Simulator View
+  // 1. RetinaScan View
   if (projectType === 'retinascan') {
     return (
-      <div className="bg-slate-900/90 border border-cyan-500/30 rounded-xl p-4 sm:p-5 backdrop-blur-md text-xs sm:text-sm">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-cyan-500/20 pb-3 mb-4">
+      <div className="bg-[#0b0d15] border border-white/10 rounded-2xl p-5 shadow-xl text-xs sm:text-sm">
+        <div className="flex items-center justify-between pb-3 mb-4 border-b border-white/10">
           <div className="flex items-center gap-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-pulse" />
-            <h4 className="font-display font-semibold text-white tracking-wide text-sm flex items-center gap-1.5">
-              <Eye className="w-4 h-4 text-cyan-400" />
-              RetinaScan AI Optical Inference Simulator
-            </h4>
+            <Eye className="w-4 h-4 text-brand-blue" />
+            <span className="font-semibold text-white text-sm">
+              RetinaScan AI — Clinical Optical Analysis
+            </span>
           </div>
-          <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-cyan-950/60 border border-cyan-500/30 text-cyan-300">
+          <span className="text-[11px] px-2.5 py-0.5 rounded-full bg-blue-500/10 text-blue-400 border border-blue-500/20 font-medium">
             PyTorch + TF Ensemble
           </span>
         </div>
 
-        {/* Optical Controls */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
-          {/* Virtual Optical Viewport */}
-          <div className="md:col-span-6 relative aspect-square max-h-56 mx-auto w-full max-w-[260px] rounded-lg border border-cyan-500/40 bg-black overflow-hidden flex items-center justify-center group shadow-[0_0_20px_rgba(0,240,255,0.15)]">
-            {/* Background fundus representation */}
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+          {/* Fundus Visualizer */}
+          <div className="md:col-span-6 relative aspect-square max-h-56 mx-auto w-full max-w-[240px] rounded-2xl border border-white/15 bg-black overflow-hidden flex items-center justify-center shadow-inner">
             <div
               className={`w-44 h-44 rounded-full transition-all duration-500 relative flex items-center justify-center ${
                 retinaSample === 'sample1'
-                  ? 'bg-gradient-to-tr from-amber-900 via-rose-950 to-amber-700'
+                  ? 'bg-gradient-to-tr from-rose-950 via-amber-900 to-amber-700'
                   : retinaSample === 'sample2'
-                  ? 'bg-gradient-to-tr from-emerald-950 via-teal-900 to-amber-950'
+                  ? 'bg-gradient-to-tr from-teal-950 via-emerald-950 to-amber-900'
                   : 'bg-gradient-to-tr from-rose-900 via-amber-800 to-orange-950'
-              } ${claheEnabled ? 'contrast-125 saturate-150' : 'contrast-90'}`}
+              } ${claheEnabled ? 'contrast-125 saturate-125' : 'contrast-95'}`}
             >
               {/* Simulated Optic Disc */}
-              <div className="w-10 h-10 rounded-full bg-amber-200/90 absolute left-6 border border-amber-300 shadow-[0_0_12px_rgba(251,191,36,0.6)]" />
+              <div className="w-9 h-9 rounded-full bg-amber-200/90 absolute left-6 border border-amber-300 shadow-md" />
 
-              {/* Retinal Blood Vessels SVG */}
+              {/* Vessel branches */}
               <svg className="w-full h-full absolute inset-0 opacity-70" viewBox="0 0 100 100">
-                <path d="M 30,50 Q 50,30 85,25 M 30,50 Q 60,60 80,75 M 30,50 Q 55,45 75,45 M 30,50 Q 40,75 55,85" stroke="#ef4444" strokeWidth="2.5" fill="none" strokeLinecap="round" />
-                <path d="M 30,50 Q 45,20 65,15 M 50,30 Q 70,15 80,10" stroke="#b91c1c" strokeWidth="1.5" fill="none" />
-                {/* Lesions if sample 1 */}
+                <path d="M 30,50 Q 50,30 85,25 M 30,50 Q 60,60 80,75 M 30,50 Q 55,45 75,45 M 30,50 Q 40,75 55,85" stroke="#ef4444" strokeWidth="2.2" fill="none" strokeLinecap="round" />
+                <path d="M 30,50 Q 45,20 65,15 M 50,30 Q 70,15 80,10" stroke="#991b1b" strokeWidth="1.2" fill="none" />
                 {retinaSample === 'sample1' && (
                   <>
-                    <circle cx="65" cy="40" r="3" fill="#facc15" className="animate-ping" />
                     <circle cx="65" cy="40" r="2.5" fill="#facc15" />
                     <circle cx="55" cy="62" r="2" fill="#ef4444" />
-                    <circle cx="72" cy="58" r="2.5" fill="#facc15" />
+                    <circle cx="72" cy="58" r="2" fill="#facc15" />
                   </>
                 )}
               </svg>
 
-              {/* Grad-CAM Heatmap Overlay */}
+              {/* Grad-CAM Heatmap */}
               {showGradCam && (
-                <div className="absolute inset-0 rounded-full bg-gradient-radial from-red-600/70 via-yellow-400/50 to-transparent pointer-events-none mix-blend-color-dodge transition-opacity duration-300" />
+                <div className="absolute inset-0 rounded-full bg-gradient-radial from-rose-500/60 via-amber-400/40 to-transparent mix-blend-screen transition-opacity" />
               )}
             </div>
 
-            {/* Scanning Laser Beam Effect */}
+            {/* Scanline Animation */}
             {isScanningRetina && (
               <div className="absolute inset-0 pointer-events-none">
-                <div className="w-full h-1 bg-gradient-to-r from-transparent via-cyan-400 to-transparent shadow-[0_0_15px_#00f0ff] animate-[scanline_1.2s_ease-in-out_infinite]" />
-                <div className="absolute inset-0 bg-cyan-500/10 backdrop-blur-[1px]" />
+                <div className="w-full h-0.5 bg-blue-400 shadow-[0_0_12px_#60a5fa] animate-[scanline_1.1s_linear_infinite]" />
               </div>
             )}
-
-            {/* HUD Reticle */}
-            <div className="absolute inset-2 border border-cyan-500/20 rounded pointer-events-none flex flex-col justify-between p-1">
-              <div className="flex justify-between text-[10px] font-mono text-cyan-400/80">
-                <span>[FOV: 45°]</span>
-                <span>{claheEnabled ? 'CLAHE: ON' : 'CLAHE: OFF'}</span>
-              </div>
-              <div className="flex justify-between text-[10px] font-mono text-cyan-400/80">
-                <span>GRAD-CAM: {showGradCam ? 'ACTIVE' : 'OFF'}</span>
-                <span>RES: 512x512</span>
-              </div>
-            </div>
           </div>
 
-          {/* Controls & Inference Card */}
+          {/* Controls */}
           <div className="md:col-span-6 space-y-3">
             <div>
-              <label className="text-[11px] font-mono text-slate-400 uppercase tracking-wider block mb-1">
-                Select Test Optical Fundus
-              </label>
+              <span className="text-[11px] text-slate-400 block mb-1.5 font-medium">
+                Select Optical Case:
+              </span>
               <div className="grid grid-cols-3 gap-1.5">
                 {[
                   { id: 'sample1', label: 'Retinopathy' },
                   { id: 'sample2', label: 'Glaucoma' },
-                  { id: 'sample3', label: 'Normal' },
+                  { id: 'sample3', label: 'Healthy' },
                 ].map((s) => (
                   <button
                     key={s.id}
@@ -273,10 +252,10 @@ export const InteractiveProjectSim: React.FC<Props> = ({ projectType }) => {
                       sound.playClick();
                       setRetinaSample(s.id as any);
                     }}
-                    className={`px-2 py-1.5 rounded text-xs font-mono text-center border transition-all ${
+                    className={`px-2 py-1.5 rounded-lg text-xs font-medium border transition-all ${
                       retinaSample === s.id
-                        ? 'border-cyan-400 bg-cyan-950/70 text-cyan-200 shadow-[0_0_10px_rgba(0,240,255,0.2)]'
-                        : 'border-slate-800 bg-slate-800/40 text-slate-400 hover:border-slate-700'
+                        ? 'border-brand-blue bg-blue-500/15 text-white'
+                        : 'border-white/10 bg-white/5 text-slate-400 hover:text-white'
                     }`}
                   >
                     {s.label}
@@ -291,33 +270,33 @@ export const InteractiveProjectSim: React.FC<Props> = ({ projectType }) => {
                   sound.playClick();
                   setShowGradCam(!showGradCam);
                 }}
-                className={`flex-1 py-1.5 px-2 rounded font-mono text-xs border transition-all ${
+                className={`flex-1 py-1.5 px-2 rounded-lg text-xs font-medium border transition-all ${
                   showGradCam
-                    ? 'border-amber-400 bg-amber-950/40 text-amber-300'
-                    : 'border-slate-800 bg-slate-900/60 text-slate-400'
+                    ? 'border-amber-400 bg-amber-400/15 text-amber-200'
+                    : 'border-white/10 bg-white/5 text-slate-400'
                 }`}
               >
-                {showGradCam ? 'Hide Heatmap' : 'Overlay Grad-CAM'}
+                {showGradCam ? 'Hide Heatmap' : 'Grad-CAM Heatmap'}
               </button>
               <button
                 onClick={() => {
                   sound.playClick();
                   setClaheEnabled(!claheEnabled);
                 }}
-                className={`flex-1 py-1.5 px-2 rounded font-mono text-xs border transition-all ${
+                className={`flex-1 py-1.5 px-2 rounded-lg text-xs font-medium border transition-all ${
                   claheEnabled
-                    ? 'border-cyan-400/80 bg-cyan-950/40 text-cyan-300'
-                    : 'border-slate-800 bg-slate-900/60 text-slate-400'
+                    ? 'border-blue-400 bg-blue-400/15 text-blue-200'
+                    : 'border-white/10 bg-white/5 text-slate-400'
                 }`}
               >
-                CLAHE Filters
+                CLAHE Enhancer
               </button>
             </div>
 
             <button
               onClick={triggerRetinaScan}
               disabled={isScanningRetina}
-              className="w-full py-2 px-3 rounded-lg bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-black font-semibold font-mono text-xs flex items-center justify-center gap-2 shadow-lg shadow-cyan-500/20 active:scale-[0.98] transition-all disabled:opacity-50"
+              className="w-full py-2.5 px-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-medium text-xs flex items-center justify-center gap-2 shadow-md transition-all disabled:opacity-50"
             >
               {isScanningRetina ? (
                 <>
@@ -326,25 +305,23 @@ export const InteractiveProjectSim: React.FC<Props> = ({ projectType }) => {
                 </>
               ) : (
                 <>
-                  <Play className="w-3.5 h-3.5 fill-black" />
-                  Run Optical Analysis
+                  <Play className="w-3.5 h-3.5 fill-white" />
+                  Analyze Fundus Image
                 </>
               )}
             </button>
 
-            {/* Inference Outcome */}
             {retinaResult && (
-              <div className="p-2.5 rounded-lg bg-cyan-950/40 border border-cyan-500/30 space-y-1 text-xs">
-                <div className="flex items-center justify-between text-cyan-300 font-mono font-medium">
-                  <span className="flex items-center gap-1.5">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
-                    Diagnosis:
+              <div className="p-3 rounded-xl bg-white/5 border border-white/10 space-y-1">
+                <div className="flex items-center justify-between text-xs">
+                  <span className="flex items-center gap-1.5 text-slate-400">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" /> Diagnosis:
                   </span>
-                  <span className="text-white font-bold">{retinaResult.condition}</span>
+                  <span className="font-semibold text-white">{retinaResult.condition}</span>
                 </div>
-                <div className="flex items-center justify-between text-slate-400 font-mono text-[11px]">
-                  <span>Ensemble Confidence:</span>
-                  <span className="text-cyan-400 font-bold">{retinaResult.confidence}%</span>
+                <div className="flex items-center justify-between text-[11px] text-slate-400">
+                  <span>Confidence Score:</span>
+                  <span className="text-brand-blue font-semibold">{retinaResult.confidence}%</span>
                 </div>
               </div>
             )}
@@ -354,38 +331,36 @@ export const InteractiveProjectSim: React.FC<Props> = ({ projectType }) => {
     );
   }
 
-  // 2. CrashVision AI Simulator View
+  // 2. CrashVision View
   if (projectType === 'crashvision') {
     return (
-      <div className="bg-slate-900/90 border border-emerald-500/30 rounded-xl p-4 sm:p-5 backdrop-blur-md text-xs sm:text-sm">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-emerald-500/20 pb-3 mb-4">
+      <div className="bg-[#0b0d15] border border-white/10 rounded-2xl p-5 shadow-xl text-xs sm:text-sm">
+        <div className="flex items-center justify-between pb-3 mb-4 border-b border-white/10">
           <div className="flex items-center gap-2">
-            <span className={`w-2.5 h-2.5 rounded-full ${collisionTriggered ? 'bg-red-500 animate-ping' : 'bg-emerald-400 animate-pulse'}`} />
-            <h4 className="font-display font-semibold text-white tracking-wide text-sm flex items-center gap-1.5">
-              <ShieldAlert className="w-4 h-4 text-emerald-400" />
-              CrashVision Edge Video Telemetry HUD
-            </h4>
-          </div>
-          <div className="flex items-center gap-2 font-mono text-[11px]">
-            <span className="px-2 py-0.5 rounded bg-emerald-950/60 border border-emerald-500/30 text-emerald-300">
-              FPS: {fps}
+            <ShieldAlert className="w-4 h-4 text-emerald-400" />
+            <span className="font-semibold text-white text-sm">
+              CrashVision AI — Live Video Surveillance
             </span>
-            <span className="px-2 py-0.5 rounded bg-slate-800 text-slate-300">
+          </div>
+          <div className="flex items-center gap-2 text-[11px]">
+            <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-medium">
+              Live: {fps} FPS
+            </span>
+            <span className="px-2.5 py-0.5 rounded-full bg-white/5 text-slate-400">
               Latency: 18ms
             </span>
           </div>
         </div>
 
-        {/* Video Canvas Emulation */}
-        <div className="relative h-56 rounded-lg bg-slate-950 border border-emerald-500/30 overflow-hidden mb-3">
-          {/* Road Asphalt Graphics */}
-          <div className="absolute inset-0 bg-gradient-to-b from-slate-900 via-slate-950 to-black">
-            {/* Lane dividers */}
-            <div className="absolute inset-y-0 left-1/3 w-0.5 border-r border-dashed border-emerald-500/20" />
-            <div className="absolute inset-y-0 left-2/3 w-0.5 border-r border-dashed border-emerald-500/20" />
+        {/* Video Canvas Simulation */}
+        <div className="relative h-56 rounded-xl bg-[#07090e] border border-white/10 overflow-hidden mb-4">
+          <div className="absolute inset-0 bg-gradient-to-b from-[#0e121c] to-[#07090e]">
+            {/* Lane lines */}
+            <div className="absolute inset-y-0 left-1/3 w-0.5 border-r border-dashed border-white/10" />
+            <div className="absolute inset-y-0 left-2/3 w-0.5 border-r border-dashed border-white/10" />
           </div>
 
-          {/* Vehicles with YOLO Bounding Boxes */}
+          {/* Tracked Vehicles */}
           {trackedCars.map((car) => (
             <div
               key={car.id}
@@ -393,69 +368,69 @@ export const InteractiveProjectSim: React.FC<Props> = ({ projectType }) => {
               style={{ left: `${car.x}%`, top: `${car.y}%` }}
             >
               <div
-                className={`border-2 rounded px-2 py-1 backdrop-blur-xs flex flex-col items-center shadow-lg transition-colors ${
+                className={`border rounded-lg px-2.5 py-1 backdrop-blur-md flex flex-col items-center transition-all ${
                   collisionTriggered && car.id === 'V-101'
-                    ? 'border-red-500 bg-red-950/60 shadow-[0_0_20px_rgba(239,68,68,0.8)] animate-bounce'
-                    : 'border-emerald-400 bg-emerald-950/30 shadow-[0_0_12px_rgba(16,185,129,0.3)]'
+                    ? 'border-rose-500 bg-rose-500/20 shadow-lg shadow-rose-500/30'
+                    : 'border-emerald-400/80 bg-emerald-950/40'
                 }`}
               >
-                <div className="flex items-center gap-1 text-[10px] font-mono text-emerald-300 font-bold whitespace-nowrap">
+                <div className="text-[10px] font-medium text-white flex items-center gap-1">
                   <span>{car.type}</span>
-                  <span className="text-white">[{car.conf}%]</span>
+                  <span className="text-emerald-400">[{car.conf}%]</span>
                 </div>
-                <div className="text-[9px] font-mono text-slate-300">
+                <div className="text-[9px] text-slate-300">
                   {car.speed} km/h
                 </div>
               </div>
             </div>
           ))}
 
-          {/* Anomaly Warning Banner */}
+          {/* Anomaly Event Banner */}
           {collisionTriggered && (
-            <div className="absolute inset-x-0 top-3 mx-4 p-2.5 rounded bg-red-900/90 border border-red-500 text-red-100 flex items-center justify-between gap-2 shadow-[0_0_30px_rgba(239,68,68,0.6)] animate-pulse">
+            <div className="absolute inset-x-0 top-3 mx-4 p-3 rounded-xl bg-rose-950/80 border border-rose-500/50 text-white flex items-center justify-between gap-3 shadow-xl backdrop-blur-md animate-fade-in">
               <div className="flex items-center gap-2">
-                <AlertTriangle className="w-5 h-5 text-yellow-300 shrink-0" />
+                <AlertTriangle className="w-4 h-4 text-rose-400 shrink-0" />
                 <div>
-                  <div className="font-mono font-bold text-xs uppercase tracking-wide">
-                    TEMPORAL COLLISION EVENT IDENTIFIED
+                  <div className="font-semibold text-xs">
+                    Collision Anomaly Detected by 3D-CNN
                   </div>
-                  <div className="text-[10px] font-mono text-red-200">
-                    3D-CNN Spatio-Temporal Anomaly Index: 0.984 | Sub-second alert queued
+                  <div className="text-[10px] text-rose-300">
+                    Confidence: 98.2% • Emergency alert sent within 120ms
                   </div>
                 </div>
               </div>
-              <span className="font-mono text-[10px] px-2 py-1 bg-red-950 rounded text-red-300 border border-red-400">
-                EMERGENCY DISPATCHED
+              <span className="text-[10px] px-2 py-0.5 rounded bg-rose-900 text-rose-200 font-medium border border-rose-700">
+                Alert Dispatched
               </span>
             </div>
           )}
 
-          {/* Live Watermark / Camera Feed HUD */}
-          <div className="absolute bottom-2 left-3 right-3 flex justify-between items-center text-[10px] font-mono text-slate-400 pointer-events-none">
-            <span className="flex items-center gap-1 text-emerald-400">
-              <Activity className="w-3 h-3" /> CAM-04 // THRISSUR HIGHWAY
+          {/* Bottom Watermark */}
+          <div className="absolute bottom-2.5 left-3 right-3 flex justify-between items-center text-[10px] text-slate-500">
+            <span className="flex items-center gap-1.5">
+              <Activity className="w-3.5 h-3.5 text-emerald-400" /> Feed: NH-544 Camera 04
             </span>
-            <span>MODEL: YOLOv8x-SPD + 3D-CNN</span>
+            <span>YOLOv8 + 3D-CNN Temporal Engine</span>
           </div>
         </div>
 
-        {/* Action Buttons */}
-        <div className="flex flex-wrap items-center gap-2">
+        {/* Action Controls */}
+        <div className="flex items-center gap-2">
           {!collisionTriggered ? (
             <button
-              onClick={triggerSimulatedAccident}
-              className="flex-1 py-2 px-3 rounded-lg bg-gradient-to-r from-red-600 to-rose-700 hover:from-red-500 hover:to-rose-600 text-white font-mono font-semibold text-xs flex items-center justify-center gap-2 shadow-lg shadow-red-600/30 active:scale-95 transition-all"
+              onClick={triggerCollision}
+              className="flex-1 py-2.5 px-3 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-medium text-xs flex items-center justify-center gap-2 transition-all shadow-md shadow-rose-600/20"
             >
               <AlertTriangle className="w-3.5 h-3.5" />
-              Simulate Temporal Collision Event
+              Simulate Incident Anomaly
             </button>
           ) : (
             <button
               onClick={resetCrashVision}
-              className="flex-1 py-2 px-3 rounded-lg bg-slate-800 hover:bg-slate-700 text-emerald-400 font-mono font-semibold text-xs flex items-center justify-center gap-2 border border-emerald-500/40 transition-all"
+              className="flex-1 py-2.5 px-3 rounded-xl bg-white/10 hover:bg-white/15 text-white font-medium text-xs flex items-center justify-center gap-2 border border-white/10 transition-all"
             >
               <RefreshCw className="w-3.5 h-3.5" />
-              Reset Surveillance Stream
+              Reset Feed Stream
             </button>
           )}
 
@@ -464,73 +439,64 @@ export const InteractiveProjectSim: React.FC<Props> = ({ projectType }) => {
               sound.playClick();
               setIsMonitoring(!isMonitoring);
             }}
-            className="py-2 px-3 rounded-lg border border-slate-700 hover:border-slate-500 text-slate-300 font-mono text-xs transition-all"
+            className="py-2.5 px-4 rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 text-slate-300 text-xs font-medium transition-all"
           >
-            {isMonitoring ? 'Pause Feed' : 'Resume Feed'}
+            {isMonitoring ? 'Pause' : 'Resume'}
           </button>
         </div>
       </div>
     );
   }
 
-  // 3. NeuroSense AI Simulator View
+  // 3. NeuroSense View
   return (
-    <div className="bg-slate-900/90 border border-purple-500/30 rounded-xl p-4 sm:p-5 backdrop-blur-md text-xs sm:text-sm">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-purple-500/20 pb-3 mb-4">
+    <div className="bg-[#0b0d15] border border-white/10 rounded-2xl p-5 shadow-xl text-xs sm:text-sm">
+      <div className="flex items-center justify-between pb-3 mb-4 border-b border-white/10">
         <div className="flex items-center gap-2">
-          <span className="w-2.5 h-2.5 rounded-full bg-purple-400 animate-pulse" />
-          <h4 className="font-display font-semibold text-white tracking-wide text-sm flex items-center gap-1.5">
-            <BrainCircuit className="w-4 h-4 text-purple-400" />
-            NeuroSense Multimodal Prosody & Text Analyzer
-          </h4>
+          <BrainCircuit className="w-4 h-4 text-brand-purple" />
+          <span className="font-semibold text-white text-sm">
+            NeuroSense AI — Voice & Text Affective Analyzer
+          </span>
         </div>
-        <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-purple-950/60 border border-purple-500/30 text-purple-300">
+        <span className="text-[11px] px-2.5 py-0.5 rounded-full bg-purple-500/10 text-purple-400 border border-purple-500/20 font-medium">
           Whisper + LIME / SHAP
         </span>
       </div>
 
-      {/* Acoustic Waveform & Prosody Canvas */}
+      {/* Acoustic Waveform */}
       <div className="mb-4">
-        <div className="flex justify-between items-center text-[11px] font-mono text-slate-400 mb-1.5">
-          <span>Real-time Voice Prosody Acoustic Waveform</span>
-          <span className="text-purple-300 font-bold">Dual-Stream Analysis</span>
+        <div className="flex justify-between items-center text-[11px] text-slate-400 mb-1.5 font-medium">
+          <span>Real-time Voice Prosody Waveform</span>
+          <span className="text-purple-300">Dual-Modality Stream</span>
         </div>
-        <div className="h-20 w-full bg-slate-950 rounded-lg border border-purple-500/30 overflow-hidden relative flex items-center justify-center">
+        <div className="h-20 w-full bg-[#07090e] rounded-xl border border-white/10 overflow-hidden relative flex items-center justify-center">
           <canvas
             ref={waveformCanvasRef}
             width={500}
             height={80}
             className="w-full h-full"
           />
-          {isAnalyzingAudio && (
-            <div className="absolute inset-0 bg-purple-900/20 backdrop-blur-xs flex items-center justify-center">
-              <span className="text-xs font-mono text-purple-200 animate-pulse flex items-center gap-2">
-                <Cpu className="w-3.5 h-3.5 animate-spin" />
-                Extracting Whisper Phonemes & Spectral Centroids...
-              </span>
-            </div>
-          )}
         </div>
       </div>
 
-      {/* Select Modality Stimulus */}
+      {/* Select Voice Sample */}
       <div className="mb-4">
-        <div className="text-[11px] font-mono text-slate-400 mb-1.5">
-          Select Clinical Voice & Narrative Sample:
+        <div className="text-[11px] text-slate-400 mb-1.5 font-medium">
+          Select Clinical Voice Sample:
         </div>
         <div className="grid grid-cols-3 gap-2">
           {[
-            { id: 'stressed', label: 'Stress State', color: 'border-rose-500/60' },
-            { id: 'anxious', label: 'Anxiety Spike', color: 'border-amber-500/60' },
-            { id: 'calm', label: 'Calm Baseline', color: 'border-emerald-500/60' },
+            { id: 'stressed', label: 'Stress State' },
+            { id: 'anxious', label: 'Anxiety Spike' },
+            { id: 'calm', label: 'Calm Baseline' },
           ].map((item) => (
             <button
               key={item.id}
-              onClick={() => runNeuroAnalysis(item.id as any)}
-              className={`py-1.5 px-2 rounded font-mono text-xs text-center border transition-all ${
+              onClick={() => runNeuroSample(item.id as any)}
+              className={`py-1.5 px-2 rounded-lg text-xs font-medium text-center border transition-all ${
                 selectedVoiceSample === item.id
-                  ? 'bg-purple-950/70 border-purple-400 text-purple-200 shadow-[0_0_12px_rgba(168,85,247,0.3)]'
-                  : 'bg-slate-800/40 border-slate-800 text-slate-400 hover:border-slate-700'
+                  ? 'bg-purple-500/20 border-purple-400 text-white'
+                  : 'bg-white/5 border-white/10 text-slate-400 hover:text-white'
               }`}
             >
               {item.label}
@@ -539,20 +505,17 @@ export const InteractiveProjectSim: React.FC<Props> = ({ projectType }) => {
         </div>
       </div>
 
-      {/* Analysis Output & SHAP Feature Attributions */}
-      <div className="p-3 rounded-lg bg-purple-950/30 border border-purple-500/30 space-y-2.5">
-        <div className="flex items-center justify-between">
-          <span className="font-mono text-slate-300 text-xs">Evaluated State:</span>
-          <span className="font-bold font-mono text-purple-300 text-xs">
-            {neuroResult.state}
-          </span>
+      {/* Output & Attribution */}
+      <div className="p-3.5 rounded-xl bg-white/5 border border-white/10 space-y-2.5">
+        <div className="flex items-center justify-between text-xs">
+          <span className="text-slate-400">Classified State:</span>
+          <span className="font-semibold text-purple-300">{neuroResult.state}</span>
         </div>
 
-        {/* Stress Metric Bar */}
         <div>
-          <div className="flex justify-between text-[10px] font-mono text-slate-400 mb-1">
-            <span>Affective Stress Index</span>
-            <span className="text-purple-300 font-bold">{neuroResult.stressIndex}/100</span>
+          <div className="flex justify-between text-[11px] text-slate-400 mb-1">
+            <span>Affective Stress Level</span>
+            <span className="text-white font-medium">{neuroResult.stressIndex}/100</span>
           </div>
           <div className="h-1.5 w-full bg-slate-800 rounded-full overflow-hidden">
             <div
@@ -562,22 +525,20 @@ export const InteractiveProjectSim: React.FC<Props> = ({ projectType }) => {
           </div>
         </div>
 
-        {/* Explainability Breakdown (SHAP / LIME) */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1 border-t border-purple-500/20 text-[11px] font-mono">
-          <div className="bg-slate-900/60 p-2 rounded border border-purple-500/20">
-            <span className="text-slate-400 block text-[10px]">Acoustic SHAP Weight</span>
-            <span className="text-purple-300">{neuroResult.acousticPitchVar}</span>
+        <div className="grid grid-cols-2 gap-2 pt-1 border-t border-white/10 text-[11px]">
+          <div className="bg-white/5 p-2 rounded-lg">
+            <span className="text-slate-500 block text-[10px]">Acoustic SHAP Weight</span>
+            <span className="text-slate-200">{neuroResult.acousticPitchVar}</span>
           </div>
-          <div className="bg-slate-900/60 p-2 rounded border border-purple-500/20">
-            <span className="text-slate-400 block text-[10px]">Narrative Sentiment</span>
-            <span className="text-purple-300">{neuroResult.narrativeValence}</span>
+          <div className="bg-white/5 p-2 rounded-lg">
+            <span className="text-slate-500 block text-[10px]">Narrative Sentiment</span>
+            <span className="text-slate-200">{neuroResult.narrativeValence}</span>
           </div>
         </div>
 
-        {/* CBT Reframing Prompt */}
-        <div className="bg-purple-900/30 p-2.5 rounded border border-purple-400/30 text-[11px] text-purple-200 font-mono">
-          <span className="text-purple-400 font-bold block mb-0.5">🧠 Edge-AI CBT Assistant:</span>
-          {neuroResult.cbtReframing}
+        <div className="bg-purple-950/40 p-2.5 rounded-lg border border-purple-500/20 text-xs text-purple-200">
+          <strong className="text-purple-300 block mb-0.5">🧠 On-Device CBT Companion:</strong>
+          {neuroResult.cbtGuidance}
         </div>
       </div>
     </div>
