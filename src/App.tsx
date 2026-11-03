@@ -1,42 +1,24 @@
 import React, { useState } from 'react';
-import { ImmersiveBackground3D } from './components/3d/ImmersiveBackground3D';
+import { SpatialScrollExperience } from './components/SpatialScrollExperience';
 import { Navbar } from './components/Navbar';
-import { Hero } from './components/Hero';
-import { About } from './components/About';
-import { Skills } from './components/Skills';
-import { Projects } from './components/Projects';
-import { Experience } from './components/Experience';
-import { Certifications } from './components/Certifications';
-import { Contact } from './components/Contact';
-import { Footer } from './components/Footer';
+import { RetroCLIDrawer } from './components/RetroCLIDrawer';
 import { ResumeModal } from './components/ResumeModal';
 
 export const App: React.FC = () => {
   const [resumeOpen, setResumeOpen] = useState(false);
 
   return (
-    <div className="relative min-h-screen text-slate-100 selection:bg-blue-600 selection:text-white">
-      {/* 3D Immersive WebGL Background Scene */}
-      <ImmersiveBackground3D />
-
-      {/* Floating Glass Navigation Bar */}
+    <div className="relative min-h-screen bg-[#07080d] text-slate-100 selection:bg-blue-600 selection:text-white overflow-x-hidden">
+      {/* Top Floating Glass Navigation */}
       <Navbar onOpenResume={() => setResumeOpen(true)} />
 
-      {/* Main Content Sections */}
-      <main className="relative z-10 space-y-10 sm:space-y-16">
-        <Hero onOpenResume={() => setResumeOpen(true)} />
-        <About />
-        <Projects />
-        <Skills />
-        <Experience />
-        <Certifications />
-        <Contact />
-      </main>
+      {/* Main 3D Spatial Scroll Experience (500vh Virtual Track + Photorealistic Lab + Waypoints) */}
+      <SpatialScrollExperience onOpenResume={() => setResumeOpen(true)} />
 
-      {/* Footer */}
-      <Footer />
+      {/* Retro-Futuristic Interactive CLI Drawer */}
+      <RetroCLIDrawer />
 
-      {/* Resume Modal */}
+      {/* Real Resume PDF Preview & Download Modal */}
       <ResumeModal
         isOpen={resumeOpen}
         onClose={() => setResumeOpen(false)}

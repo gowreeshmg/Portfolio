@@ -94,7 +94,7 @@ export const Projects: React.FC = () => {
                 {/* Simulator Column */}
                 <div className={`lg:col-span-7 ${isEven ? 'order-1' : 'order-1 lg:order-2'}`}>
                   {currentTab === 'simulator' ? (
-                    <InteractiveProjectSim projectType={project.simulationType} />
+                    <InteractiveProjectSim projectType={project.simulationType || 'retinascan'} />
                   ) : (
                     <div className="bg-[#0b0d15] border border-white/10 rounded-2xl p-6 space-y-4">
                       <h4 className="font-semibold text-white text-base">
