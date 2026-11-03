@@ -8,13 +8,10 @@ export default defineConfig({
     open: false,
   },
   build: {
-    chunkSizeWarningLimit: 1600,
+    chunkSizeWarningLimit: 1200,
     rollupOptions: {
       output: {
         manualChunks: {
-          three: ['three'],
-          fiber: ['@react-three/fiber', '@react-three/drei'],
-          gsap: ['gsap', 'lenis'],
           vendor: ['react', 'react-dom'],
           icons: ['lucide-react'],
         },

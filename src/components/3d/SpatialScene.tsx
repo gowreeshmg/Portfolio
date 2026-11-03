@@ -250,3 +250,4 @@ export const SpatialScene: React.FC<SpatialSceneProps> = ({ scrollProgress }) =>
     </Canvas>
   );
 };
+

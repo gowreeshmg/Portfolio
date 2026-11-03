@@ -477,3 +477,4 @@ export const SpatialScrollExperience: React.FC<SpatialScrollExperienceProps> = (
     </div>
   );
 };
+
