@@ -97,8 +97,8 @@ export const App: React.FC = () => {
   };
 
   return (
-    <div className="relative min-h-screen overflow-x-clip bg-[#dce4f2] dark:bg-[#090f1c] text-slate-900 dark:text-slate-100 transition-colors duration-500">
-      {/* Real Scenic Photography Scroll Backdrop with Progressive Depth Layers */}
+    <div className="relative min-h-screen overflow-x-clip bg-white dark:bg-[#080b12] text-slate-900 dark:text-slate-100 transition-colors duration-500">
+      {/* Moving Solid-Color Geometric Figures over Pure White / Dark Canvas */}
       <ImmersiveBackdrop isDark={isDark} />
 
       {/* Minimal Floating Glass Navigation Bar */}

@@ -21,10 +21,10 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
         {/* Left Island: Introduction & Bio */}
         <div className="lg:col-span-7 min-w-0 w-full">
           <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-            className="island-surface rounded-3xl p-5 sm:p-8 space-y-5 text-left shadow-island dark:shadow-island-dark"
+            initial={{ opacity: 0, y: 18, scale: 0.97 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+            className="island-surface rounded-3xl p-5 sm:p-8 space-y-5 text-left transition-all duration-300 hover:-translate-y-0.5"
           >
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-100/90 dark:bg-white/10 text-[11px] sm:text-xs font-medium text-slate-700 dark:text-slate-200 max-w-full">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0" />
