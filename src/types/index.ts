@@ -3,12 +3,14 @@ export interface ProjectItem {
   number: string;
   title: string;
   subtitle: string;
-  category: string;
+  category: 'Web & UI/UX' | 'AI & Vision' | 'Interactive & Games' | 'Data & ML';
   description: string;
   highlights: string[];
   techStack: string[];
   githubUrl: string;
-  hfUrl?: string;
+  liveUrl?: string;
+  image?: string;
+  featured: boolean;
 }
 
 export interface SkillCategory {

@@ -9,12 +9,10 @@ export default defineConfig({
     open: false,
   },
   build: {
-    chunkSizeWarningLimit: 1200,
+    chunkSizeWarningLimit: 1000,
     rollupOptions: {
       output: {
         manualChunks: {
-          three: ['three'],
-          fiber: ['@react-three/fiber', '@react-three/drei'],
           motion: ['framer-motion', 'lenis'],
           vendor: ['react', 'react-dom'],
           icons: ['lucide-react'],

@@ -70,7 +70,6 @@ export const TiltIsland: React.FC<TiltIslandProps> = ({
     >
       <motion.div
         ref={ref}
-        data-cursor="card"
         onMouseEnter={() => setHovered(true)}
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}

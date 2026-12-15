@@ -1,7 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import Lenis from 'lenis';
-import { StudioIslandsCanvas } from './components/3d/StudioIslandsCanvas';
-import { MouseFollower } from './components/MouseFollower';
+import { ImmersiveBackdrop } from './components/ImmersiveBackdrop';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { KineticTicker } from './components/KineticTicker';
@@ -16,7 +15,6 @@ import { ResumeModal } from './components/ResumeModal';
 export const App: React.FC = () => {
   const [resumeOpen, setResumeOpen] = useState(false);
   const [isDark, setIsDark] = useState(false);
-  const scrollProgressRef = useRef<number>(0);
   const lenisRef = useRef<Lenis | null>(null);
 
   // Sync light/dark class on <html> (defaults to crisp white light theme)
@@ -29,24 +27,13 @@ export const App: React.FC = () => {
     }
   }, [isDark]);
 
-  // Initialize Lenis silky smooth scroll and update 3D camera progress ref
+  // Initialize Lenis silky smooth scroll
   useEffect(() => {
     const lenis = new Lenis({
       lerp: 0.085,
       smoothWheel: true,
     });
     lenisRef.current = lenis;
-
-    const updateProgress = () => {
-      const maxScroll = Math.max(
-        document.documentElement.scrollHeight - window.innerHeight,
-        1
-      );
-      scrollProgressRef.current = Math.min(Math.max(window.scrollY / maxScroll, 0), 1);
-    };
-
-    lenis.on('scroll', updateProgress);
-    updateProgress();
 
     let rafId: number;
     const raf = (time: number) => {
@@ -71,12 +58,9 @@ export const App: React.FC = () => {
   };
 
   return (
-    <div className="relative min-h-screen bg-[#fafbfc] dark:bg-[#090b10] text-slate-900 dark:text-slate-100 studio-grid transition-colors duration-300">
-      {/* 3D WebGL Floating Studio Islands Scene */}
-      <StudioIslandsCanvas scrollProgressRef={scrollProgressRef} isDark={isDark} />
-
-      {/* Smooth Mouse-Arrow Follower & Ambient Spotlight */}
-      <MouseFollower />
+    <div className="relative min-h-screen bg-[#fafbfc] dark:bg-[#090b10] text-slate-900 dark:text-slate-100 transition-colors duration-300">
+      {/* Scroll-Driven 3D Sculptural Image Backdrop with Mouse Parallax */}
+      <ImmersiveBackdrop isDark={isDark} />
 
       {/* Minimal Floating Glass Navigation Bar */}
       <Navbar

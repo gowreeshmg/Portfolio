@@ -35,17 +35,16 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
           >
-            <h1 className="font-display font-bold text-4xl sm:text-6xl lg:text-[64px] text-slate-900 dark:text-white tracking-tight leading-[1.06]">
+            <h1 className="font-display font-bold text-4xl sm:text-5xl lg:text-[56px] text-slate-900 dark:text-white tracking-tight leading-[1.08]">
               Hi, I’m{' '}
-              <span className="relative inline-block">
+              <span className="relative inline-block whitespace-nowrap">
                 <span className="relative z-10 text-accent-blue dark:text-blue-400">
                   {PERSONAL_INFO.name}
                 </span>
-                <span className="absolute left-0 bottom-1.5 w-full h-2.5 bg-blue-100/80 dark:bg-blue-500/20 -z-0 rounded-sm" />
+                <span className="absolute left-0 bottom-1 w-full h-2.5 bg-blue-100/85 dark:bg-blue-500/20 -z-0 rounded-sm" />
               </span>
-              .
             </h1>
-            <p className="mt-3 font-display text-lg sm:text-2xl font-medium text-slate-600 dark:text-slate-300">
+            <p className="mt-3 font-display text-lg sm:text-2xl font-medium text-slate-700 dark:text-slate-300">
               {PERSONAL_INFO.role}
             </p>
           </motion.div>
@@ -187,7 +186,9 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
               <div className="mt-3 px-3.5 py-2.5 rounded-2xl bg-slate-50/90 dark:bg-white/5 border border-slate-200/70 dark:border-white/10 flex items-center justify-between text-xs">
                 <div>
                   <span className="text-[10px] text-slate-500 dark:text-slate-400 block">Focus</span>
-                  <span className="font-semibold text-slate-900 dark:text-white">Computer Vision &amp; Web</span>
+                  <span className="font-semibold text-slate-900 dark:text-white">
+                    {PERSONAL_INFO.focusLabel}
+                  </span>
                 </div>
                 <span className="px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 font-semibold text-[11px] border border-emerald-200/80 dark:border-emerald-500/20">
                   Open to Roles
