@@ -4,17 +4,26 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Gowreesh M G — AI/ML Student & Full-Stack Developer Portfolio. Computer vision, deep learning ensembles, and modern web engineering." />
-    <meta name="keywords" content="Gowreesh M G, AI ML Student, Computer Vision, PyTorch, TensorFlow, Next.js, React, Portfolio" />
+    <meta name="description" content="Gowreesh M G — Web, UI/UX Designer & AI/ML Developer Portfolio." />
+    <meta name="keywords" content="Gowreesh M G, Web Designer, UI UX Design, AI ML, PyTorch, Next.js, React, Portfolio" />
     <meta name="author" content="Gowreesh M G" />
-    <title>Gowreesh M G — AI/ML & Full-Stack Portfolio</title>
+    <title>Gowreesh M G — Web, UI/UX &amp; AI/ML Portfolio</title>
+
+    <!-- Respect device color scheme before first paint -->
+    <script>
+      try {
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    </script>
 
     <!-- Google Fonts: Plus Jakarta Sans, Space Grotesk, JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   </head>
-  <body class="bg-[#fafbfc] text-slate-900 dark:bg-[#090b10] dark:text-slate-100 antialiased selection:bg-slate-900 selection:text-white dark:selection:bg-white dark:selection:text-slate-900 overflow-x-hidden">
+  <body class="bg-[#121a24] text-slate-900 dark:text-slate-100 antialiased selection:bg-slate-900 selection:text-white dark:selection:bg-white dark:selection:text-slate-900 overflow-x-hidden">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

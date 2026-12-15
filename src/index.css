@@ -10,6 +10,12 @@ html.dark {
   color-scheme: dark;
 }
 
+html,
+body {
+  overflow-x: clip;
+  max-width: 100%;
+}
+
 /* Smooth Minimal Scrollbar */
 ::-webkit-scrollbar {
   width: 6px;

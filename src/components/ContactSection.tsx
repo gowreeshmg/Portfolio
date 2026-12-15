@@ -56,7 +56,7 @@ export const ContactSection: React.FC = () => {
       {/* Equal-height stretched islands */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch text-left">
         {/* Left Island: Direct Contact Details */}
-        <div className="lg:col-span-5 flex">
+        <div className="lg:col-span-5 min-w-0 flex">
           <TiltIsland intensity={6} className="p-6 sm:p-7 flex flex-col justify-between">
             <div className="space-y-4 mb-6">
               <div>
@@ -167,7 +167,7 @@ export const ContactSection: React.FC = () => {
         </div>
 
         {/* Right Island: Message Form */}
-        <div className="lg:col-span-7 flex">
+        <div className="lg:col-span-7 min-w-0 flex">
           <TiltIsland intensity={5} delay={0.08} className="p-6 sm:p-7 flex flex-col justify-between">
             <div>
               <h3 className="font-display font-bold text-slate-900 dark:text-white text-lg">

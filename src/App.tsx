@@ -14,10 +14,18 @@ import { ResumeModal } from './components/ResumeModal';
 
 export const App: React.FC = () => {
   const [resumeOpen, setResumeOpen] = useState(false);
-  const [isDark, setIsDark] = useState(false);
+
+  // Initialize theme directly from the device's system color preference
+  const [isDark, setIsDark] = useState<boolean>(() => {
+    if (typeof window !== 'undefined' && window.matchMedia) {
+      return window.matchMedia('(prefers-color-scheme: dark)').matches;
+    }
+    return false;
+  });
+
   const lenisRef = useRef<Lenis | null>(null);
 
-  // Sync light/dark class on <html> (defaults to crisp white light theme)
+  // Sync light/dark class on <html>
   useEffect(() => {
     const root = document.documentElement;
     if (isDark) {
@@ -26,6 +34,15 @@ export const App: React.FC = () => {
       root.classList.remove('dark');
     }
   }, [isDark]);
+
+  // Listen to live OS/device theme changes
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return;
+    const mq = window.matchMedia('(prefers-color-scheme: dark)');
+    const onChange = (e: MediaQueryListEvent) => setIsDark(e.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
 
   // Initialize Lenis silky smooth scroll + handle anchor links cleanly
   useEffect(() => {
@@ -80,8 +97,8 @@ export const App: React.FC = () => {
   };
 
   return (
-    <div className="relative min-h-screen bg-[#fafbfc] dark:bg-[#090b10] text-slate-900 dark:text-slate-100 transition-colors duration-300">
-      {/* Scroll-Driven 3D Sculptural Image Backdrop with Mouse Parallax */}
+    <div className="relative min-h-screen overflow-x-clip bg-[#121a24] text-slate-900 dark:text-slate-100 transition-colors duration-300">
+      {/* Real Scenic Photography Scroll Backdrop with Progressive Depth Layers */}
       <ImmersiveBackdrop isDark={isDark} />
 
       {/* Minimal Floating Glass Navigation Bar */}

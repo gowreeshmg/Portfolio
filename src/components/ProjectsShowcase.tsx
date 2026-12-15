@@ -153,7 +153,7 @@ const StackingProjectIsland: React.FC<{
     <div
       ref={cardRef}
       style={{ top: `${86 + index * 18}px`, perspective: 1200 }}
-      className="sticky"
+      className="lg:sticky"
     >
       <motion.div
         style={{ scale, rotateX, opacity, transformStyle: 'preserve-3d' }}
@@ -205,7 +205,7 @@ const StackingProjectIsland: React.FC<{
         {/* Two-Column Body */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
           {/* Left Column: Details */}
-          <div className="lg:col-span-6 space-y-4 text-left">
+          <div className="lg:col-span-6 min-w-0 space-y-4 text-left">
             <p className="text-slate-700 dark:text-slate-300 text-sm sm:text-[15px] leading-relaxed">
               {project.description}
             </p>
@@ -235,7 +235,7 @@ const StackingProjectIsland: React.FC<{
           </div>
 
           {/* Right Column: Real Current GitHub Interface Screenshot */}
-          <div className="lg:col-span-6">
+          <div className="lg:col-span-6 min-w-0">
             <ProjectPreviewFrame project={project} />
           </div>
         </div>
