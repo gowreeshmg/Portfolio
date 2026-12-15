@@ -265,16 +265,16 @@ export const ProjectsShowcase: React.FC = () => {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.3 }}
         transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-        className="text-center max-w-2xl mx-auto mb-14"
+        className="island-surface rounded-3xl px-6 py-6 sm:px-10 sm:py-7 text-center max-w-2xl mx-auto mb-14 shadow-island dark:shadow-island-dark"
       >
-        <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full island-surface text-xs font-semibold text-slate-700 dark:text-slate-300 mb-3">
+        <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-slate-100/90 dark:bg-white/10 text-xs font-semibold text-slate-700 dark:text-slate-200 mb-3">
           <Sliders className="w-3.5 h-3.5 text-accent-blue dark:text-blue-400" />
           <span>Featured Work &amp; GitHub Repositories</span>
         </div>
-        <h2 className="font-display font-bold text-3xl sm:text-5xl text-slate-900 dark:text-white tracking-tight mb-4">
+        <h2 className="font-display font-bold text-3xl sm:text-5xl text-slate-900 dark:text-white tracking-tight mb-3">
           Projects &amp; Live Interfaces
         </h2>
-        <p className="text-slate-600 dark:text-slate-400 text-base leading-relaxed">
+        <p className="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed">
           Scroll through featured 3D web experiences, AI systems, and live deployments from my GitHub repositories.
         </p>
       </motion.div>
@@ -298,7 +298,7 @@ export const ProjectsShowcase: React.FC = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 text-left"
+          className="island-surface rounded-3xl p-6 sm:p-7 flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 text-left shadow-island dark:shadow-island-dark"
         >
           <div>
             <span className="text-xs font-mono font-semibold uppercase tracking-wider text-accent-blue dark:text-blue-400">
@@ -307,7 +307,7 @@ export const ProjectsShowcase: React.FC = () => {
             <h3 className="font-display font-bold text-2xl sm:text-3xl text-slate-900 dark:text-white mt-1">
               More From GitHub
             </h3>
-            <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
+            <p className="text-sm text-slate-600 dark:text-slate-300 mt-1">
               Explore additional web apps, physics games, and data science repositories.
             </p>
           </div>
@@ -323,7 +323,7 @@ export const ProjectsShowcase: React.FC = () => {
                 className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-all ${
                   filter === cat
                     ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900 shadow-xs'
-                    : 'island-surface text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                    : 'bg-slate-100/90 dark:bg-white/10 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
                 {cat === 'All' ? 'Additional Repos' : cat}

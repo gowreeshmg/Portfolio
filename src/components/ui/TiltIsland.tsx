@@ -66,7 +66,7 @@ export const TiltIsland: React.FC<TiltIslandProps> = ({
         ease: [0.16, 1, 0.3, 1],
       }}
       style={{ perspective: 1200 }}
-      className="w-full"
+      className="w-full h-full"
     >
       <motion.div
         ref={ref}
@@ -78,7 +78,7 @@ export const TiltIsland: React.FC<TiltIslandProps> = ({
           rotateY,
           transformStyle: 'preserve-3d',
         }}
-        className={`relative island-surface rounded-3xl shadow-island hover:shadow-island-hover dark:shadow-island-dark transition-shadow duration-300 overflow-hidden ${className}`}
+        className={`relative h-full island-surface rounded-3xl shadow-island hover:shadow-island-hover dark:shadow-island-dark transition-shadow duration-300 overflow-hidden ${className}`}
       >
         {/* Dynamic Mouse-Tracking Specular Glare */}
         <motion.div
@@ -88,10 +88,10 @@ export const TiltIsland: React.FC<TiltIslandProps> = ({
             top: glareY,
             opacity: hovered ? 1 : 0,
           }}
-          className="pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 w-[380px] h-[380px] rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.75)_0%,rgba(59,130,246,0.06)_35%,transparent_70%)] dark:bg-[radial-gradient(circle,rgba(255,255,255,0.09)_0%,rgba(59,130,246,0.06)_40%,transparent_70%)] transition-opacity duration-300 z-0"
+          className="pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 w-[380px] h-[380px] rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.75)_0%,rgba(59,130,246,0.08)_35%,transparent_70%)] dark:bg-[radial-gradient(circle,rgba(255,255,255,0.1)_0%,rgba(59,130,246,0.08)_40%,transparent_70%)] transition-opacity duration-300 z-0"
         />
 
-        <div className="relative z-10">{children}</div>
+        <div className="relative z-10 h-full flex flex-col">{children}</div>
       </motion.div>
     </motion.div>
   );

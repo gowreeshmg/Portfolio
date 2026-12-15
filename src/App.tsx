@@ -27,13 +27,34 @@ export const App: React.FC = () => {
     }
   }, [isDark]);
 
-  // Initialize Lenis silky smooth scroll
+  // Initialize Lenis silky smooth scroll + handle anchor links cleanly
   useEffect(() => {
     const lenis = new Lenis({
       lerp: 0.085,
       smoothWheel: true,
     });
     lenisRef.current = lenis;
+
+    if (window.location.hash) {
+      const target = document.querySelector(window.location.hash);
+      if (target) {
+        setTimeout(() => lenis.scrollTo(target as HTMLElement, { immediate: true }), 80);
+      }
+    }
+
+    const onAnchorClick = (e: MouseEvent) => {
+      const link = (e.target as HTMLElement | null)?.closest('a[href^="#"]');
+      if (!link) return;
+      const hash = link.getAttribute('href');
+      if (hash && hash.length > 1) {
+        const target = document.querySelector(hash);
+        if (target) {
+          e.preventDefault();
+          lenis.scrollTo(target as HTMLElement, { offset: -12, duration: 1.0 });
+        }
+      }
+    };
+    document.addEventListener('click', onAnchorClick);
 
     let rafId: number;
     const raf = (time: number) => {
@@ -43,6 +64,7 @@ export const App: React.FC = () => {
     rafId = requestAnimationFrame(raf);
 
     return () => {
+      document.removeEventListener('click', onAnchorClick);
       cancelAnimationFrame(rafId);
       lenis.destroy();
       lenisRef.current = null;

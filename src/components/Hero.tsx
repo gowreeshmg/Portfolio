@@ -19,7 +19,8 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
     >
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center w-full">
         {/* Left Island: Introduction & Bio */}
-        <div className="lg:col-span-7 space-y-6 text-left">
+        <div className="lg:col-span-7">
+          <div className="island-surface rounded-3xl p-6 sm:p-8 space-y-6 text-left shadow-island dark:shadow-island-dark">
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
@@ -35,7 +36,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
           >
-            <h1 className="font-display font-bold text-4xl sm:text-5xl lg:text-[56px] text-slate-900 dark:text-white tracking-tight leading-[1.08]">
+            <h1 className="font-display font-bold text-3xl sm:text-5xl lg:text-[46px] xl:text-[52px] text-slate-900 dark:text-white tracking-tight leading-[1.08]">
               Hi, I’m{' '}
               <span className="relative inline-block whitespace-nowrap">
                 <span className="relative z-10 text-accent-blue dark:text-blue-400">
@@ -140,6 +141,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
               <strong className="text-slate-900 dark:text-white font-semibold">Kerala, India</strong>
             </div>
           </motion.div>
+          </div>
         </div>
 
         {/* Right Island: Dedicated 3D Tilt Photo Frame */}

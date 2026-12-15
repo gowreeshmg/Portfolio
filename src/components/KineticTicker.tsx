@@ -66,10 +66,10 @@ export const KineticTicker: React.FC = () => {
   const x = useTransform(baseX, (v) => `${v}%`);
 
   return (
-    <div className="relative w-full border-y border-slate-200/80 dark:border-white/10 bg-white/70 dark:bg-white/[0.02] backdrop-blur-md py-4 overflow-hidden select-none my-8">
+    <div className="relative w-full border-y border-slate-200/80 dark:border-white/15 bg-white/80 dark:bg-[#0d111c]/80 backdrop-blur-md py-4 overflow-hidden select-none my-8">
       <motion.div
         style={{ x, skewX }}
-        className="flex w-max whitespace-nowrap font-mono text-xs font-semibold tracking-widest text-slate-500 dark:text-slate-400 uppercase will-change-transform"
+        className="flex w-max whitespace-nowrap font-mono text-xs font-semibold tracking-widest text-slate-600 dark:text-slate-300 uppercase will-change-transform"
       >
         {[0, 1].map((dup) => (
           <div key={dup} className="flex items-center gap-8 pr-8">
