@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
+import { motion } from 'framer-motion';
 import { Mail, Phone, MapPin, Copy, Check, Send, Linkedin, Github } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/portfolioData';
+import { TiltIsland } from './ui/TiltIsland';
 import { sound } from '../utils/audio';
 
 export const ContactSection: React.FC = () => {
@@ -23,7 +25,7 @@ export const ContactSection: React.FC = () => {
     setSent(true);
 
     const mailto = `mailto:${PERSONAL_INFO.email}?subject=${encodeURIComponent(
-      `Inquiry from ${formData.name}`
+      `Portfolio Inquiry from ${formData.name}`
     )}&body=${encodeURIComponent(
       `Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`
     )}`;
@@ -31,95 +33,115 @@ export const ContactSection: React.FC = () => {
   };
 
   return (
-    <section id="contact" className="relative py-20 px-4 sm:px-8 max-w-5xl mx-auto">
-      {/* Header */}
-      <div className="text-center max-w-2xl mx-auto mb-14">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-slate-700 text-xs font-semibold mb-3">
+    <section id="contact" className="relative py-20 sm:py-28 px-4 sm:px-8 max-w-5xl mx-auto">
+      <motion.div
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.3 }}
+        transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+        className="text-center max-w-2xl mx-auto mb-14"
+      >
+        <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full island-surface text-xs font-semibold text-slate-700 dark:text-slate-300 mb-3">
+          <Mail className="w-3.5 h-3.5 text-accent-blue dark:text-blue-400" />
           <span>Get in Touch</span>
         </div>
-        <h2 className="font-extrabold text-3xl sm:text-5xl text-slate-900 tracking-tight mb-4">
+        <h2 className="font-display font-bold text-3xl sm:text-5xl text-slate-900 dark:text-white tracking-tight mb-4">
           Let’s Connect
         </h2>
-        <p className="text-slate-600 text-base leading-relaxed">
-          Open to full-time AI/ML opportunities, internships, and collaborative software projects.
+        <p className="text-slate-600 dark:text-slate-400 text-base leading-relaxed">
+          Open to AI/ML engineering roles, internships, and collaborative web &amp; computer vision projects.
         </p>
-      </div>
+      </motion.div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start text-left">
-        {/* Left Column: Direct Info */}
-        <div className="lg:col-span-5 space-y-4">
-          <div className="minimal-card rounded-2xl p-6 bg-white space-y-4">
-            <h3 className="font-bold text-slate-900 text-lg">
-              Contact Details
+        {/* Left Island: Direct Contact Details */}
+        <div className="lg:col-span-5">
+          <TiltIsland intensity={6} className="p-6 sm:p-7 space-y-4">
+            <h3 className="font-display font-bold text-slate-900 dark:text-white text-lg">
+              Direct Details
             </h3>
 
-            {/* Email Card */}
-            <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-between">
-              <div className="flex items-center gap-3">
-                <div className="p-2 rounded-lg bg-white shadow-2xs text-blue-600">
+            {/* Email */}
+            <div className="p-3.5 rounded-2xl bg-slate-50/90 dark:bg-white/5 border border-slate-200/80 dark:border-white/10 flex items-center justify-between gap-2">
+              <div className="flex items-center gap-3 min-w-0">
+                <div className="p-2 rounded-xl bg-white dark:bg-white/10 text-accent-blue dark:text-blue-400 shadow-2xs">
                   <Mail className="w-4 h-4" />
                 </div>
-                <div>
-                  <div className="text-[10px] text-slate-500 font-medium">Email</div>
-                  <a href={`mailto:${PERSONAL_INFO.email}`} className="text-xs font-semibold text-slate-900 hover:text-blue-600">
+                <div className="min-w-0">
+                  <div className="text-[10px] text-slate-500 dark:text-slate-400 font-medium">Email</div>
+                  <a
+                    href={`mailto:${PERSONAL_INFO.email}`}
+                    className="text-xs font-semibold text-slate-900 dark:text-white hover:text-accent-blue dark:hover:text-blue-400 truncate block"
+                  >
                     {PERSONAL_INFO.email}
                   </a>
                 </div>
               </div>
               <button
                 onClick={() => copyText(PERSONAL_INFO.email, 'email')}
-                className="p-1.5 rounded-lg hover:bg-slate-200/60 text-slate-500"
+                className="p-1.5 rounded-lg hover:bg-slate-200/60 dark:hover:bg-white/10 text-slate-500 dark:text-slate-400 shrink-0"
                 title="Copy Email"
               >
-                {copied === 'email' ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
+                {copied === 'email' ? (
+                  <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+                ) : (
+                  <Copy className="w-3.5 h-3.5" />
+                )}
               </button>
             </div>
 
-            {/* Phone Card */}
-            <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-between">
+            {/* Phone */}
+            <div className="p-3.5 rounded-2xl bg-slate-50/90 dark:bg-white/5 border border-slate-200/80 dark:border-white/10 flex items-center justify-between gap-2">
               <div className="flex items-center gap-3">
-                <div className="p-2 rounded-lg bg-white shadow-2xs text-purple-600">
+                <div className="p-2 rounded-xl bg-white dark:bg-white/10 text-accent-indigo dark:text-indigo-400 shadow-2xs">
                   <Phone className="w-4 h-4" />
                 </div>
                 <div>
-                  <div className="text-[10px] text-slate-500 font-medium">Phone</div>
-                  <a href={`tel:${PERSONAL_INFO.phone}`} className="text-xs font-semibold text-slate-900 hover:text-purple-600">
+                  <div className="text-[10px] text-slate-500 dark:text-slate-400 font-medium">Phone</div>
+                  <a
+                    href={`tel:${PERSONAL_INFO.phone}`}
+                    className="text-xs font-semibold text-slate-900 dark:text-white hover:text-accent-indigo dark:hover:text-indigo-400"
+                  >
                     {PERSONAL_INFO.phoneDisplay}
                   </a>
                 </div>
               </div>
               <button
-                onClick={() => copyText(PERSONAL_INFO.phone, 'phone')}
-                className="p-1.5 rounded-lg hover:bg-slate-200/60 text-slate-500"
+                onClick={() => copyText(PERSONAL_INFO.phoneDisplay, 'phone')}
+                className="p-1.5 rounded-lg hover:bg-slate-200/60 dark:hover:bg-white/10 text-slate-500 dark:text-slate-400"
                 title="Copy Phone"
               >
-                {copied === 'phone' ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
+                {copied === 'phone' ? (
+                  <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+                ) : (
+                  <Copy className="w-3.5 h-3.5" />
+                )}
               </button>
             </div>
 
             {/* Location */}
-            <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center gap-3">
-              <div className="p-2 rounded-lg bg-white shadow-2xs text-emerald-600">
+            <div className="p-3.5 rounded-2xl bg-slate-50/90 dark:bg-white/5 border border-slate-200/80 dark:border-white/10 flex items-center gap-3">
+              <div className="p-2 rounded-xl bg-white dark:bg-white/10 text-emerald-600 dark:text-emerald-400 shadow-2xs">
                 <MapPin className="w-4 h-4" />
               </div>
               <div>
-                <div className="text-[10px] text-slate-500 font-medium">Location</div>
-                <div className="text-xs font-semibold text-slate-900">
+                <div className="text-[10px] text-slate-500 dark:text-slate-400 font-medium">Location</div>
+                <div className="text-xs font-semibold text-slate-900 dark:text-white">
                   {PERSONAL_INFO.location}
                 </div>
               </div>
             </div>
 
-            {/* Social Buttons */}
-            <div className="pt-2 grid grid-cols-2 gap-2">
+            {/* Social Links */}
+            <div className="pt-2 grid grid-cols-2 gap-2.5">
               <a
                 href={PERSONAL_INFO.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => sound.playClick()}
-                className="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 font-medium text-xs text-slate-800 flex items-center justify-center gap-2 transition-colors"
+                className="p-2.5 rounded-xl bg-slate-100/90 dark:bg-white/5 hover:bg-slate-200/80 dark:hover:bg-white/10 font-semibold text-xs text-slate-800 dark:text-white flex items-center justify-center gap-2 transition-colors"
               >
-                <Linkedin className="w-4 h-4 text-blue-600" />
+                <Linkedin className="w-4 h-4 text-accent-blue dark:text-blue-400" />
                 LinkedIn
               </a>
               <a
@@ -127,75 +149,76 @@ export const ContactSection: React.FC = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => sound.playClick()}
-                className="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 font-medium text-xs text-slate-800 flex items-center justify-center gap-2 transition-colors"
+                className="p-2.5 rounded-xl bg-slate-100/90 dark:bg-white/5 hover:bg-slate-200/80 dark:hover:bg-white/10 font-semibold text-xs text-slate-800 dark:text-white flex items-center justify-center gap-2 transition-colors"
               >
-                <Github className="w-4 h-4 text-slate-900" />
+                <Github className="w-4 h-4" />
                 GitHub
               </a>
             </div>
-          </div>
+          </TiltIsland>
         </div>
 
-        {/* Right Column: Direct Form */}
+        {/* Right Island: Message Form */}
         <div className="lg:col-span-7">
-          <div className="minimal-card rounded-2xl p-6 sm:p-7 bg-white">
-            <h3 className="font-bold text-slate-900 text-lg mb-1">
+          <TiltIsland intensity={5} delay={0.08} className="p-6 sm:p-7">
+            <h3 className="font-display font-bold text-slate-900 dark:text-white text-lg mb-1">
               Send a Message
             </h3>
-            <p className="text-xs text-slate-500 mb-6">
-              Recruiters and hiring managers: send a quick inquiry.
+            <p className="text-xs text-slate-500 dark:text-slate-400 mb-6">
+              Recruiters and hiring managers: send a quick message directly.
             </p>
 
             {sent ? (
-              <div className="p-6 rounded-xl bg-emerald-50 border border-emerald-200 text-center space-y-2">
-                <div className="w-10 h-10 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto">
+              <div className="p-6 rounded-2xl bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/20 text-center space-y-2">
+                <div className="w-10 h-10 rounded-full bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 flex items-center justify-center mx-auto">
                   <Check className="w-5 h-5" />
                 </div>
-                <h4 className="font-bold text-slate-900 text-sm">
-                  Message Prepared
+                <h4 className="font-bold text-slate-900 dark:text-white text-sm">
+                  Message Ready in Email Client
                 </h4>
-                <p className="text-xs text-slate-600">
-                  Your email client has opened with this inquiry. Thank you for connecting!
+                <p className="text-xs text-slate-600 dark:text-slate-300">
+                  Your default email application has opened with this message pre-filled.
                 </p>
                 <button
                   onClick={() => setSent(false)}
-                  className="px-3 py-1.5 rounded-lg bg-slate-900 text-white font-medium text-xs mt-2"
+                  className="px-4 py-1.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-medium text-xs mt-2"
                 >
-                  Reset Form
+                  Write Another Note
                 </button>
               </div>
             ) : (
               <form onSubmit={handleSend} className="space-y-4 text-xs">
-                <div>
-                  <label className="text-[11px] font-semibold text-slate-700 block mb-1">
-                    Your Name *
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={formData.name}
-                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    placeholder="e.g. Sarah Connor"
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-slate-900 text-slate-900 outline-hidden transition-colors"
-                  />
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className="text-[11px] font-semibold text-slate-700 dark:text-slate-300 block mb-1">
+                      Your Name *
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      value={formData.name}
+                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                      placeholder="Your name"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 focus:bg-white dark:focus:bg-slate-900 focus:border-slate-900 dark:focus:border-white text-slate-900 dark:text-white outline-hidden transition-colors"
+                    />
+                  </div>
+                  <div>
+                    <label className="text-[11px] font-semibold text-slate-700 dark:text-slate-300 block mb-1">
+                      Your Email *
+                    </label>
+                    <input
+                      type="email"
+                      required
+                      value={formData.email}
+                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                      placeholder="you@company.com"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 focus:bg-white dark:focus:bg-slate-900 focus:border-slate-900 dark:focus:border-white text-slate-900 dark:text-white outline-hidden transition-colors"
+                    />
+                  </div>
                 </div>
 
                 <div>
-                  <label className="text-[11px] font-semibold text-slate-700 block mb-1">
-                    Your Email *
-                  </label>
-                  <input
-                    type="email"
-                    required
-                    value={formData.email}
-                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    placeholder="e.g. sarah@company.com"
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-slate-900 text-slate-900 outline-hidden transition-colors"
-                  />
-                </div>
-
-                <div>
-                  <label className="text-[11px] font-semibold text-slate-700 block mb-1">
+                  <label className="text-[11px] font-semibold text-slate-700 dark:text-slate-300 block mb-1">
                     Message *
                   </label>
                   <textarea
@@ -203,21 +226,21 @@ export const ContactSection: React.FC = () => {
                     required
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    placeholder="Share role specifics or opportunity details..."
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-slate-900 text-slate-900 outline-hidden transition-colors resize-none"
+                    placeholder="Share role details, project ideas, or questions..."
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 focus:bg-white dark:focus:bg-slate-900 focus:border-slate-900 dark:focus:border-white text-slate-900 dark:text-white outline-hidden transition-colors resize-none"
                   />
                 </div>
 
                 <button
                   type="submit"
-                  className="w-full py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-medium text-xs flex items-center justify-center gap-2 shadow-xs transition-colors"
+                  className="w-full py-3 rounded-xl bg-slate-900 dark:bg-white hover:bg-slate-800 dark:hover:bg-slate-200 text-white dark:text-slate-900 font-semibold text-xs flex items-center justify-center gap-2 shadow-xs transition-all active:scale-[0.99]"
                 >
                   <Send className="w-3.5 h-3.5" />
-                  Send Inquiry
+                  <span>Send Message</span>
                 </button>
               </form>
             )}
-          </div>
+          </TiltIsland>
         </div>
       </div>
     </section>

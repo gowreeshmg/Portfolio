@@ -2,35 +2,36 @@ import React from 'react';
 import { ArrowUp } from 'lucide-react';
 import { sound } from '../utils/audio';
 
-export const Footer: React.FC = () => {
-  const scrollToTop = () => {
-    sound.playClick();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
+interface FooterProps {
+  onScrollTop: () => void;
+}
 
+export const Footer: React.FC<FooterProps> = ({ onScrollTop }) => {
   return (
-    <footer className="relative border-t border-slate-200/80 bg-slate-50/80 py-10 px-4 sm:px-8 text-xs text-slate-500">
+    <footer className="relative z-10 border-t border-slate-200/80 dark:border-white/10 bg-white/75 dark:bg-[#090b10]/80 backdrop-blur-md py-10 px-4 sm:px-8 text-xs text-slate-500 dark:text-slate-400">
       <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
         <div>
-          © {new Date().getFullYear()} <strong className="text-slate-900 font-semibold">Gowreesh M G</strong>. All rights reserved.
+          © {new Date().getFullYear()}{' '}
+          <strong className="text-slate-900 dark:text-white font-semibold">Gowreesh M G</strong>.
+          All rights reserved.
         </div>
 
-        <div className="flex items-center gap-3 text-slate-600 font-medium">
+        <div className="flex items-center gap-3 text-slate-600 dark:text-slate-400 font-medium">
           <span>Kerala, India</span>
           <span>•</span>
           <span>Vidya Academy (KTU)</span>
-          <span>•</span>
-          <span>Vercel Edge Ready</span>
         </div>
 
         <button
-          onClick={scrollToTop}
-          onMouseEnter={() => sound.playHover()}
-          className="p-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 shadow-2xs transition-all flex items-center gap-1.5"
+          onClick={() => {
+            sound.playClick();
+            onScrollTop();
+          }}
+          className="px-3.5 py-2 rounded-xl island-surface hover:bg-white dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 transition-all flex items-center gap-1.5 font-medium"
           title="Back to Top"
         >
-          <ArrowUp className="w-4 h-4" />
-          <span>Top</span>
+          <ArrowUp className="w-3.5 h-3.5" />
+          <span>Back to Top</span>
         </button>
       </div>
     </footer>

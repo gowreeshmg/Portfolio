@@ -1,51 +1,104 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import Lenis from 'lenis';
+import { StudioIslandsCanvas } from './components/3d/StudioIslandsCanvas';
+import { MouseFollower } from './components/MouseFollower';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { KineticTicker } from './components/KineticTicker';
-import { StackingProjects } from './components/StackingProjects';
+import { ProjectsShowcase } from './components/ProjectsShowcase';
 import { SkillsSection } from './components/SkillsSection';
-import { ExperienceEducation } from './components/ExperienceEducation';
+import { ExperienceSection } from './components/ExperienceSection';
+import { EducationAndCerts } from './components/EducationAndCerts';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { ResumeModal } from './components/ResumeModal';
 
 export const App: React.FC = () => {
   const [resumeOpen, setResumeOpen] = useState(false);
+  const [isDark, setIsDark] = useState(false);
+  const scrollProgressRef = useRef<number>(0);
+  const lenisRef = useRef<Lenis | null>(null);
+
+  // Sync light/dark class on <html> (defaults to crisp white light theme)
+  useEffect(() => {
+    const root = document.documentElement;
+    if (isDark) {
+      root.classList.add('dark');
+    } else {
+      root.classList.remove('dark');
+    }
+  }, [isDark]);
+
+  // Initialize Lenis silky smooth scroll and update 3D camera progress ref
+  useEffect(() => {
+    const lenis = new Lenis({
+      lerp: 0.085,
+      smoothWheel: true,
+    });
+    lenisRef.current = lenis;
+
+    const updateProgress = () => {
+      const maxScroll = Math.max(
+        document.documentElement.scrollHeight - window.innerHeight,
+        1
+      );
+      scrollProgressRef.current = Math.min(Math.max(window.scrollY / maxScroll, 0), 1);
+    };
+
+    lenis.on('scroll', updateProgress);
+    updateProgress();
+
+    let rafId: number;
+    const raf = (time: number) => {
+      lenis.raf(time);
+      rafId = requestAnimationFrame(raf);
+    };
+    rafId = requestAnimationFrame(raf);
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      lenis.destroy();
+      lenisRef.current = null;
+    };
+  }, []);
+
+  const handleScrollTop = () => {
+    if (lenisRef.current) {
+      lenisRef.current.scrollTo(0, { duration: 1.1 });
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
 
   return (
-    <div className="relative min-h-screen bg-white text-slate-900 bg-dot-pattern selection:bg-slate-900 selection:text-white">
-      {/* Top Floating Minimalist Navbar */}
-      <Navbar onOpenResume={() => setResumeOpen(true)} />
+    <div className="relative min-h-screen bg-[#fafbfc] dark:bg-[#090b10] text-slate-900 dark:text-slate-100 studio-grid transition-colors duration-300">
+      {/* 3D WebGL Floating Studio Islands Scene */}
+      <StudioIslandsCanvas scrollProgressRef={scrollProgressRef} isDark={isDark} />
 
-      {/* Main Content Sections */}
+      {/* Smooth Mouse-Arrow Follower & Ambient Spotlight */}
+      <MouseFollower />
+
+      {/* Minimal Floating Glass Navigation Bar */}
+      <Navbar
+        onOpenResume={() => setResumeOpen(true)}
+        isDark={isDark}
+        onToggleTheme={() => setIsDark((prev) => !prev)}
+      />
+
+      {/* Scrollable Floating Islands Content Flow */}
       <main className="relative z-10">
-        {/* Intro Section: About Me on Left + Photo Space with 3D Tilt on Right */}
         <Hero onOpenResume={() => setResumeOpen(true)} />
-
-        {/* Kinetic Typography Marquee */}
         <KineticTicker />
-
-        {/* Scroll-Based Stacking Tabs / Cards: UI Designs & AI Project Showcases */}
-        <StackingProjects />
-
-        {/* Technical Skills Categorized Matrix */}
+        <ProjectsShowcase />
         <SkillsSection />
-
-        {/* Internships, Education & Certifications */}
-        <ExperienceEducation />
-
-        {/* Contact Coordinates & Direct Message Form */}
+        <ExperienceSection />
+        <EducationAndCerts />
         <ContactSection />
       </main>
 
-      {/* Minimal Footer */}
-      <Footer />
+      <Footer onScrollTop={handleScrollTop} />
 
-      {/* Resume PDF Viewer & Download Modal */}
-      <ResumeModal
-        isOpen={resumeOpen}
-        onClose={() => setResumeOpen(false)}
-      />
+      <ResumeModal isOpen={resumeOpen} onClose={() => setResumeOpen(false)} />
     </div>
   );
 };

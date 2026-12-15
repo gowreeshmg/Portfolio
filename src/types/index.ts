@@ -1,28 +1,21 @@
 export interface ProjectItem {
   id: string;
+  number: string;
   title: string;
   subtitle: string;
-  category: 'Computer Vision' | 'Medical AI' | 'NLP & Affective AI' | 'Full Stack';
+  category: string;
   description: string;
   highlights: string[];
   techStack: string[];
-  metrics: { label: string; value: string }[];
   githubUrl: string;
-  demoUrl?: string;
   hfUrl?: string;
-  featured: boolean;
-  simulationType: 'retinascan' | 'crashvision' | 'neurosense';
-  status: 'Production' | 'Live Demo' | 'Active Research';
 }
 
-export interface SkillItem {
-  name: string;
-  category: 'AI & Deep Learning' | 'Computer Vision' | 'Frontend Engineering' | 'Backend & Data' | 'DevOps & Deployment';
-  level: number; // 0 - 100
-  experience: string;
-  iconName: string;
-  tags: string[];
-  highlight: string;
+export interface SkillCategory {
+  id: string;
+  title: string;
+  subtitle: string;
+  items: string[];
 }
 
 export interface ExperienceItem {
@@ -30,9 +23,9 @@ export interface ExperienceItem {
   company: string;
   location: string;
   period: string;
-  type: 'Internship' | 'Project Engagement';
-  description: string[];
-  skillsApplied: string[];
+  type: 'Internship' | 'Experience';
+  bullets: string[];
+  tags: string[];
 }
 
 export interface EducationItem {
@@ -40,16 +33,10 @@ export interface EducationItem {
   institution: string;
   period: string;
   score: string;
-  scoreType: 'CGPA' | 'Percentage';
-  details?: string;
 }
 
 export interface CertificationItem {
   title: string;
   issuer: string;
-  category: 'AI/ML' | 'Web' | 'Data Science' | 'Programming';
-  highlight?: string;
+  category: string;
 }
-
-export type ColorTheme = 'cyan' | 'violet' | 'emerald';
-

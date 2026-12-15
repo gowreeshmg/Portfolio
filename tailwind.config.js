@@ -4,19 +4,18 @@ export default {
   darkMode: 'class',
   theme: {
     extend: {
+      fontFamily: {
+        sans: ['Plus Jakarta Sans', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+        display: ['Space Grotesk', 'Plus Jakarta Sans', 'sans-serif'],
+        mono: ['JetBrains Mono', 'monospace'],
+      },
       colors: {
-        slate: {
-          50: '#f8fafc',
-          100: '#f1f5f9',
-          200: '#e2e8f0',
-          300: '#cbd5e1',
-          400: '#94a3b8',
-          500: '#64748b',
-          600: '#475569',
-          700: '#334155',
-          800: '#1e293b',
-          900: '#0f172a',
-          950: '#020617',
+        studio: {
+          bg: '#fafbfc',
+          surface: '#ffffff',
+          border: '#e5e7eb',
+          ink: '#0f172a',
+          muted: '#64748b',
         },
         accent: {
           blue: '#2563eb',
@@ -24,19 +23,13 @@ export default {
           emerald: '#059669',
         },
       },
-      fontFamily: {
-        sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
-        display: ['Plus Jakarta Sans', 'sans-serif'],
-        mono: ['JetBrains Mono', 'monospace'],
-      },
-      animation: {
-        'marquee': 'marquee 25s linear infinite',
-      },
-      keyframes: {
-        marquee: {
-          '0%': { transform: 'translateX(0%)' },
-          '100%': { transform: 'translateX(-50%)' },
-        },
+      boxShadow: {
+        island:
+          '0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -4px rgba(15, 23, 42, 0.06), 0 20px 48px -12px rgba(15, 23, 42, 0.04)',
+        'island-hover':
+          '0 4px 6px rgba(15, 23, 42, 0.04), 0 16px 36px -6px rgba(15, 23, 42, 0.1), 0 32px 64px -16px rgba(37, 99, 235, 0.08)',
+        'island-dark':
+          '0 1px 2px rgba(0, 0, 0, 0.3), 0 16px 36px -8px rgba(0, 0, 0, 0.5)',
       },
     },
   },
