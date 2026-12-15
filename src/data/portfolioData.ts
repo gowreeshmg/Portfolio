@@ -194,22 +194,6 @@ export const PROJECTS: ProjectItem[] = [
     image: '/projects/aaraanu-imposter.png',
     featured: false,
   },
-  {
-    id: 'retail-forecasting',
-    number: '10',
-    title: 'Retail Sales Forecasting',
-    subtitle: 'Time-Series Analytics & XGBoost Dashboard',
-    category: 'Data & ML',
-    description:
-      'An interactive retail demand forecasting application built with Python, Streamlit, XGBoost, Statsmodels seasonal decomposition, and Plotly visualizations for data-driven inventory insights.',
-    highlights: [
-      'Implemented seasonal time-series decomposition using Statsmodels and predictive forecasting via XGBoost.',
-      'Built interactive Plotly trend charts and multi-parameter controls in a responsive Streamlit dashboard.',
-    ],
-    techStack: ['Python', 'Streamlit', 'XGBoost', 'Plotly', 'Statsmodels', 'Pandas'],
-    githubUrl: 'https://github.com/gowreeshmg/Retail_Sales_Forecasting',
-    featured: false,
-  },
 ];
 
 export const SKILL_CATEGORIES: SkillCategory[] = [

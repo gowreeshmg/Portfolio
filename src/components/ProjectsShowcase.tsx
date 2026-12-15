@@ -6,7 +6,6 @@ import {
   ArrowUpRight,
   Sliders,
   ShieldAlert,
-  BarChart3,
   Globe,
   FolderGit2,
 } from 'lucide-react';
@@ -21,13 +20,7 @@ import { sound } from '../utils/audio';
 const ProjectPreviewFrame: React.FC<{ project: ProjectItem }> = ({ project }) => {
   if (project.image) {
     return (
-      <motion.div
-        initial={{ opacity: 0, x: 18, scale: 0.97 }}
-        whileInView={{ opacity: 1, x: 0, scale: 1 }}
-        viewport={{ once: true, amount: 0.2 }}
-        transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-        className="group/frame relative rounded-2xl overflow-hidden border border-slate-200/90 dark:border-white/15 bg-white dark:bg-slate-900 shadow-md"
-      >
+      <div className="group/frame relative rounded-2xl overflow-hidden border border-slate-200/90 dark:border-white/15 bg-white dark:bg-slate-900 shadow-md">
         <div className="flex items-center justify-between px-3.5 py-2 bg-slate-100/90 dark:bg-slate-800/90 border-b border-slate-200/80 dark:border-white/10">
           <div className="flex items-center gap-1.5">
             <span className="w-2.5 h-2.5 rounded-full bg-rose-400/80" />
@@ -60,71 +53,47 @@ const ProjectPreviewFrame: React.FC<{ project: ProjectItem }> = ({ project }) =>
             className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover/frame:scale-[1.04]"
           />
         </div>
-      </motion.div>
-    );
-  }
-
-  if (project.id === 'crashvision') {
-    return (
-      <motion.div
-        initial={{ opacity: 0, x: 18, scale: 0.97 }}
-        whileInView={{ opacity: 1, x: 0, scale: 1 }}
-        viewport={{ once: true, amount: 0.2 }}
-        transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-        className="rounded-2xl bg-slate-50/95 dark:bg-slate-900/90 border border-slate-200/90 dark:border-white/15 p-5 space-y-4 shadow-sm"
-      >
-        <div className="flex items-center justify-between pb-3 border-b border-slate-200/80 dark:border-white/10">
-          <div className="flex items-center gap-2">
-            <div className="p-1.5 rounded-lg bg-emerald-50 dark:bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
-              <ShieldAlert className="w-4 h-4" />
-            </div>
-            <span className="font-semibold text-slate-900 dark:text-white text-xs sm:text-sm">
-              CrashVision AI Architecture Pipeline
-            </span>
-          </div>
-          <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-white dark:bg-white/10 border border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-300">
-            YOLOv8 + 3D-CNN
-          </span>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-left text-xs">
-          <div className="p-3.5 rounded-xl bg-white dark:bg-white/5 border border-slate-200/80 dark:border-white/10 space-y-1">
-            <span className="font-mono text-[10px] text-slate-400">STAGE 01</span>
-            <div className="font-semibold text-slate-900 dark:text-white">Live Video Ingest</div>
-            <p className="text-[11px] text-slate-500 dark:text-slate-400">
-              OpenCV stream capture &amp; frame preprocessing
-            </p>
-          </div>
-          <div className="p-3.5 rounded-xl bg-white dark:bg-white/5 border border-slate-200/80 dark:border-white/10 space-y-1">
-            <span className="font-mono text-[10px] text-accent-blue dark:text-blue-400">STAGE 02</span>
-            <div className="font-semibold text-slate-900 dark:text-white">Spatial + Temporal</div>
-            <p className="text-[11px] text-slate-500 dark:text-slate-400">
-              YOLOv8 vehicle tracking &amp; 3D-CNN anomaly detection
-            </p>
-          </div>
-          <div className="p-3.5 rounded-xl bg-white dark:bg-white/5 border border-slate-200/80 dark:border-white/10 space-y-1">
-            <span className="font-mono text-[10px] text-emerald-600 dark:text-emerald-400">STAGE 03</span>
-            <div className="font-semibold text-slate-900 dark:text-white">Operator Alerts</div>
-            <p className="text-[11px] text-slate-500 dark:text-slate-400">
-              Real-time dashboard telemetry &amp; emergency alerts
-            </p>
-          </div>
-        </div>
-      </motion.div>
+      </div>
     );
   }
 
   return (
-    <div className="rounded-2xl bg-slate-50/95 dark:bg-slate-900/90 border border-slate-200/90 dark:border-white/15 p-5 flex items-center gap-3.5 shadow-sm text-left">
-      <div className="p-2.5 rounded-xl bg-blue-50 dark:bg-blue-500/15 text-accent-blue dark:text-blue-400 shrink-0">
-        <BarChart3 className="w-5 h-5" />
-      </div>
-      <div>
-        <div className="font-semibold text-slate-900 dark:text-white text-sm">
-          Streamlit Time-Series Forecasting Dashboard
+    <div className="rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200/90 dark:border-white/15 p-5 space-y-4 shadow-sm">
+      <div className="flex items-center justify-between pb-3 border-b border-slate-200/80 dark:border-white/10">
+        <div className="flex items-center gap-2">
+          <div className="p-1.5 rounded-lg bg-emerald-50 dark:bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
+            <ShieldAlert className="w-4 h-4" />
+          </div>
+          <span className="font-semibold text-slate-900 dark:text-white text-xs sm:text-sm">
+            CrashVision AI Architecture Pipeline
+          </span>
         </div>
-        <div className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-          XGBoost + Statsmodels Seasonal Decomposition + Interactive Plotly Charts
+        <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-white dark:bg-white/10 border border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-300">
+          YOLOv8 + 3D-CNN
+        </span>
+      </div>
+
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-left text-xs">
+        <div className="p-3.5 rounded-xl bg-white dark:bg-white/5 border border-slate-200/80 dark:border-white/10 space-y-1">
+          <span className="font-mono text-[10px] text-slate-400">STAGE 01</span>
+          <div className="font-semibold text-slate-900 dark:text-white">Live Video Ingest</div>
+          <p className="text-[11px] text-slate-500 dark:text-slate-400">
+            OpenCV stream capture &amp; frame preprocessing
+          </p>
+        </div>
+        <div className="p-3.5 rounded-xl bg-white dark:bg-white/5 border border-slate-200/80 dark:border-white/10 space-y-1">
+          <span className="font-mono text-[10px] text-accent-blue dark:text-blue-400">STAGE 02</span>
+          <div className="font-semibold text-slate-900 dark:text-white">Spatial + Temporal</div>
+          <p className="text-[11px] text-slate-500 dark:text-slate-400">
+            YOLOv8 vehicle tracking &amp; 3D-CNN anomaly detection
+          </p>
+        </div>
+        <div className="p-3.5 rounded-xl bg-white dark:bg-white/5 border border-slate-200/80 dark:border-white/10 space-y-1">
+          <span className="font-mono text-[10px] text-emerald-600 dark:text-emerald-400">STAGE 03</span>
+          <div className="font-semibold text-slate-900 dark:text-white">Operator Alerts</div>
+          <p className="text-[11px] text-slate-500 dark:text-slate-400">
+            Real-time dashboard telemetry &amp; emergency alerts
+          </p>
         </div>
       </div>
     </div>
@@ -132,7 +101,7 @@ const ProjectPreviewFrame: React.FC<{ project: ProjectItem }> = ({ project }) =>
 };
 
 /**
- * Scroll-Based Stacking 3D Island — Each Flagship Project Glides Above the Previous One
+ * Scroll-Based Stacking Card — Each Card Pins & the Next Card Slides Directly On Top of It
  */
 const StackingProjectIsland: React.FC<{
   project: ProjectItem;
@@ -145,27 +114,25 @@ const StackingProjectIsland: React.FC<{
     offset: ['start end', 'end start'],
   });
 
+  // Subtle compression as subsequent card slides over it (stays 100% opaque so no bleed-through!)
   const scale = useTransform(
     scrollYProgress,
-    [0, 0.35, 0.75, 1],
-    [0.94, 1, 1, index === total - 1 ? 1 : 0.95]
-  );
-  const rotateX = useTransform(scrollYProgress, [0, 0.35, 0.8, 1], [6, 0, 0, -2.5]);
-  const opacity = useTransform(
-    scrollYProgress,
-    [0, 0.16, 0.88, 1],
-    [0.45, 1, 1, index === total - 1 ? 1 : 0.86]
+    [0, 0.3, 0.72, 1],
+    [0.96, 1, 1, index === total - 1 ? 1 : 0.94]
   );
 
   return (
     <div
       ref={cardRef}
-      style={{ top: `${86 + index * 20}px`, zIndex: 10 + index, perspective: 1200 }}
-      className="lg:sticky relative"
+      style={{
+        top: `${86 + index * 22}px`,
+        zIndex: 10 + index,
+      }}
+      className="lg:sticky"
     >
       <motion.div
-        style={{ scale, rotateX, opacity }}
-        className="island-surface rounded-3xl p-6 sm:p-8 transition-shadow duration-300"
+        style={{ scale }}
+        className="rounded-3xl p-6 sm:p-8 bg-white dark:bg-[#0f1422] border-[1.5px] border-slate-200/95 dark:border-white/15 shadow-[0_14px_40px_-10px_rgba(15,23,42,0.14),0_4px_14px_-4px_rgba(37,99,235,0.08)] dark:shadow-[0_20px_50px_-10px_rgba(0,0,0,0.75)] transition-shadow duration-300"
       >
         {/* Top Bar */}
         <div className="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-slate-200/80 dark:border-white/10 mb-6">
@@ -212,14 +179,7 @@ const StackingProjectIsland: React.FC<{
 
         {/* Two-Column Body */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
-          {/* Left Column: Details */}
-          <motion.div
-            initial={{ opacity: 0, x: -16 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-6 min-w-0 space-y-4 text-left"
-          >
+          <div className="lg:col-span-6 min-w-0 space-y-4 text-left">
             <p className="text-slate-700 dark:text-slate-300 text-sm sm:text-[15px] leading-relaxed">
               {project.description}
             </p>
@@ -246,9 +206,8 @@ const StackingProjectIsland: React.FC<{
                 </span>
               ))}
             </div>
-          </motion.div>
+          </div>
 
-          {/* Right Column: Live Interface Screenshot */}
           <div className="lg:col-span-6 min-w-0">
             <ProjectPreviewFrame project={project} />
           </div>
@@ -261,8 +220,7 @@ const StackingProjectIsland: React.FC<{
 export const ProjectsShowcase: React.FC = () => {
   const [filter, setFilter] = useState<string>('All');
 
-  // Top 5 Flagships in exact scroll-stacking order:
-  // 1. Coca-Cola -> 2. RetinaScan -> 3. NeuroSense AI -> 4. Kalyan Jewellers -> 5. CrashVision AI
+  // Top 5 Flagships: Coca-Cola -> RetinaScan -> NeuroSense AI -> Kalyan Jewellers -> CrashVision AI
   const flagshipProjects = PROJECTS.filter((p) => p.featured);
   const moreProjects = PROJECTS.filter((p) => !p.featured);
 
@@ -271,16 +229,16 @@ export const ProjectsShowcase: React.FC = () => {
       ? moreProjects
       : moreProjects.filter((p) => p.category === filter);
 
-  const moreCategories = ['All', 'Web & UI/UX', 'Interactive & Games', 'Data & ML'];
+  const moreCategories = ['All', 'Web & UI/UX', 'Interactive & Games'];
 
   return (
     <section id="projects" className="relative py-20 sm:py-28 px-4 sm:px-8 max-w-6xl mx-auto">
       {/* Section Header */}
       <motion.div
-        initial={{ opacity: 0, y: 28, scale: 0.96 }}
+        initial={{ opacity: 0, y: 24, scale: 0.96 }}
         whileInView={{ opacity: 1, y: 0, scale: 1 }}
         viewport={{ once: true, amount: 0.25 }}
-        transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+        transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
         className="island-surface rounded-3xl px-6 py-6 sm:px-10 sm:py-7 text-center max-w-2xl mx-auto mb-14"
       >
         <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-slate-100/90 dark:bg-white/10 text-xs font-semibold text-slate-700 dark:text-slate-200 mb-3">
@@ -291,12 +249,12 @@ export const ProjectsShowcase: React.FC = () => {
           Projects &amp; Live Interfaces
         </h2>
         <p className="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed">
-          Scroll down to transition smoothly through flagship 3D web experiences, AI pipelines, and live deployments.
+          Scroll down to watch each flagship project smoothly stack on top of the one before it.
         </p>
       </motion.div>
 
       {/* Flagship 5-Card Scroll-Stacking Deck */}
-      <div className="space-y-12 sm:space-y-16">
+      <div className="space-y-12 sm:space-y-16 pb-6">
         {flagshipProjects.map((project, index) => (
           <StackingProjectIsland
             key={project.id}
@@ -307,7 +265,7 @@ export const ProjectsShowcase: React.FC = () => {
         ))}
       </div>
 
-      {/* Additional GitHub Repositories Gallery */}
+      {/* Additional GitHub Repositories (CARNAGE, Pen Fight, CineMatch, Aaraanu Imposter) */}
       <div className="mt-24 pt-12 border-t border-slate-200/80 dark:border-white/10">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -325,7 +283,7 @@ export const ProjectsShowcase: React.FC = () => {
               More From GitHub
             </h3>
             <p className="text-sm text-slate-600 dark:text-slate-300 mt-1">
-              Side projects, interactive physics experiments, and machine learning utilities.
+              Creative web interfaces, multiplayer physics games, and experimental builds.
             </p>
           </div>
 
@@ -349,7 +307,7 @@ export const ProjectsShowcase: React.FC = () => {
           </div>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-left">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-left items-stretch">
           {filteredMore.map((project, idx) => (
             <TiltIsland
               key={project.id}
@@ -380,8 +338,8 @@ export const ProjectsShowcase: React.FC = () => {
                 </p>
               </div>
 
-              <div className="pt-4 mt-5 border-t border-slate-200/70 dark:border-white/10 space-y-3">
-                <div className="flex flex-wrap gap-1.5">
+              <div className="pt-4 mt-auto border-t border-slate-200/70 dark:border-white/10 space-y-3">
+                <div className="flex flex-wrap gap-1.5 pt-1">
                   {project.techStack.map((tech) => (
                     <span
                       key={tech}
