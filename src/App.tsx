@@ -15,13 +15,8 @@ import { ResumeModal } from './components/ResumeModal';
 export const App: React.FC = () => {
   const [resumeOpen, setResumeOpen] = useState(false);
 
-  // Initialize theme directly from the device's system color preference
-  const [isDark, setIsDark] = useState<boolean>(() => {
-    if (typeof window !== 'undefined' && window.matchMedia) {
-      return window.matchMedia('(prefers-color-scheme: dark)').matches;
-    }
-    return false;
-  });
+  // Always default to Light Mode on initial load
+  const [isDark, setIsDark] = useState<boolean>(false);
 
   const lenisRef = useRef<Lenis | null>(null);
 
@@ -34,15 +29,6 @@ export const App: React.FC = () => {
       root.classList.remove('dark');
     }
   }, [isDark]);
-
-  // Listen to live OS/device theme changes
-  useEffect(() => {
-    if (typeof window === 'undefined' || !window.matchMedia) return;
-    const mq = window.matchMedia('(prefers-color-scheme: dark)');
-    const onChange = (e: MediaQueryListEvent) => setIsDark(e.matches);
-    mq.addEventListener('change', onChange);
-    return () => mq.removeEventListener('change', onChange);
-  }, []);
 
   // Initialize Lenis silky smooth scroll + handle anchor links cleanly
   useEffect(() => {

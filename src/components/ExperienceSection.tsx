@@ -58,28 +58,28 @@ export const ExperienceSection: React.FC = () => {
         </h2>
       </motion.div>
 
-      {/* Scroll-Animated Vertical Timeline + Sliding 3D Islands */}
-      <div ref={timelineRef} className="relative md:pl-10">
-        <div className="hidden md:block absolute left-3 top-4 bottom-4 w-0.5 bg-amber-200/70 dark:bg-white/10 rounded-full" />
+      {/* Scroll-Animated Vertical Timeline + Sliding 3D Islands (Responsive on Phone & Desktop) */}
+      <div ref={timelineRef} className="relative pl-6 md:pl-10">
+        <div className="block absolute left-1.5 md:left-3 top-4 bottom-4 w-0.5 bg-amber-200/70 dark:bg-white/10 rounded-full" />
         <motion.div
           style={{ scaleY: lineScaleY, transformOrigin: 'top' }}
-          className="hidden md:block absolute left-3 top-4 bottom-4 w-0.5 bg-gradient-to-b from-blue-600 via-emerald-500 to-amber-500 rounded-full"
+          className="block absolute left-1.5 md:left-3 top-4 bottom-4 w-0.5 bg-gradient-to-b from-blue-600 via-emerald-500 to-amber-500 rounded-full"
         />
 
-        <div className="space-y-7 text-left">
+        <div className="space-y-5 sm:space-y-7 text-left">
           {EXPERIENCES.map((exp, idx) => {
             const theme = EXP_CARD_THEMES[idx % EXP_CARD_THEMES.length];
             return (
               <motion.div
                 key={`${exp.company}-${exp.role}`}
-                initial={{ opacity: 0, x: idx % 2 === 0 ? -28 : 28, y: 20 }}
+                initial={{ opacity: 0, x: idx % 2 === 0 ? -24 : 24, y: 18 }}
                 whileInView={{ opacity: 1, x: 0, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.65, delay: idx * 0.06, ease: [0.16, 1, 0.3, 1] }}
                 className="relative"
               >
                 <div
-                  className={`hidden md:flex absolute -left-[34px] top-8 w-4 h-4 rounded-full bg-white dark:bg-slate-900 border-[3px] shadow-sm z-10 ${theme.dotBorder}`}
+                  className={`flex absolute -left-[23px] md:-left-[34px] top-7 md:top-8 w-3.5 h-3.5 md:w-4 md:h-4 rounded-full bg-white dark:bg-slate-900 border-[3px] shadow-sm z-10 ${theme.dotBorder}`}
                 />
 
                 <TiltIsland
@@ -89,7 +89,7 @@ export const ExperienceSection: React.FC = () => {
                   className={`p-0 ${theme.surface}`}
                 >
                   <div className={`h-1.5 w-full bg-gradient-to-r ${theme.bar}`} />
-                  <div className="p-6 sm:p-8">
+                  <div className="p-4 sm:p-6 md:p-8">
                     <div className="flex flex-wrap items-start justify-between gap-3 mb-4">
                       <div>
                         <span

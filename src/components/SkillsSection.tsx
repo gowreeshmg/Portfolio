@@ -97,14 +97,14 @@ export const SkillsSection: React.FC = () => {
           Every language, framework, ML library, and deployment tool listed across my engineering workflow.
         </p>
 
-        {/* Filter Pills */}
-        <div className="flex flex-wrap items-center justify-center gap-1.5 mt-5">
+        {/* Filter Pills (Horizontally scrollable on Phone / Centered Wrap on Desktop) */}
+        <div className="flex items-center justify-start sm:justify-center flex-nowrap sm:flex-wrap overflow-x-auto no-scrollbar gap-1.5 mt-5 pb-1 sm:pb-0">
           <button
             onClick={() => {
               sound.playClick();
               setSelected('all');
             }}
-            className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-all ${
+            className={`shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium transition-all ${
               selected === 'all'
                 ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900 shadow-xs'
                 : 'bg-white/85 dark:bg-white/10 border border-emerald-200/70 dark:border-white/10 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
@@ -119,7 +119,7 @@ export const SkillsSection: React.FC = () => {
                 sound.playClick();
                 setSelected(cat.id);
               }}
-              className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-all ${
+              className={`shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium transition-all ${
                 selected === cat.id
                   ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900 shadow-xs'
                   : 'bg-white/85 dark:bg-white/10 border border-emerald-200/70 dark:border-white/10 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
@@ -131,8 +131,21 @@ export const SkillsSection: React.FC = () => {
         </div>
       </motion.div>
 
-      {/* Smooth Reflowing 3D Tilt Skill Islands */}
-      <motion.div layout className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 text-left">
+      {/* Mobile Swipe Hint */}
+      <div className="flex items-center justify-between sm:hidden mb-3 px-1">
+        <span className="text-[11px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">
+          Swipe Skill Domains
+        </span>
+        <span className="text-[11px] font-mono text-emerald-700 dark:text-emerald-400 font-semibold">
+          {visibleCategories.length} cards →
+        </span>
+      </div>
+
+      {/* Horizontal Snap Deck on Phone / 3-Column Tilt Grid on Desktop */}
+      <motion.div
+        layout
+        className="flex overflow-x-auto snap-x snap-mandatory gap-4 -mx-4 px-4 pb-3 no-scrollbar sm:mx-0 sm:px-0 sm:pb-0 sm:grid sm:grid-cols-2 lg:grid-cols-3 sm:gap-5 text-left items-stretch"
+      >
         <AnimatePresence mode="popLayout">
           {visibleCategories.map((cat, idx) => {
             const theme = CATEGORY_THEMES[cat.id] || CATEGORY_THEMES.languages;
@@ -144,7 +157,7 @@ export const SkillsSection: React.FC = () => {
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.92 }}
                 transition={{ duration: 0.4, delay: idx * 0.04, ease: [0.16, 1, 0.3, 1] }}
-                className="min-w-0"
+                className="w-[82vw] sm:w-auto shrink-0 snap-center min-w-0 flex"
               >
                 <TiltIsland
                   intensity={7}

@@ -34,6 +34,15 @@ body {
   background: rgba(37, 99, 235, 0.55);
 }
 
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
 @layer components {
   /* Distinct Elevated Island Pop-Out Surface */
   .island-surface {

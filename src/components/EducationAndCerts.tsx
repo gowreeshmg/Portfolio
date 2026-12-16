@@ -154,8 +154,18 @@ export const EducationAndCerts: React.FC = () => {
           </p>
         </motion.div>
 
-        {/* Symmetrical 3x2 Equal-Height Credential Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch text-left">
+        {/* Mobile Swipe Hint */}
+        <div className="flex items-center justify-between sm:hidden mb-3 px-1">
+          <span className="text-[11px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            Swipe Credentials
+          </span>
+          <span className="text-[11px] font-mono text-violet-700 dark:text-violet-400 font-semibold">
+            {CERTIFICATIONS.length} cards →
+          </span>
+        </div>
+
+        {/* Horizontal Snap Deck on Phone / Symmetrical 3x2 Grid on Desktop */}
+        <div className="flex overflow-x-auto snap-x snap-mandatory gap-4 -mx-4 px-4 pb-3 no-scrollbar sm:mx-0 sm:px-0 sm:pb-0 sm:grid sm:grid-cols-2 lg:grid-cols-3 sm:gap-5 items-stretch text-left">
           {CERTIFICATIONS.map((cert, idx) => {
             const style = ISSUER_STYLES[cert.issuer] || ISSUER_STYLES['Infosys Springboard'];
             return (
@@ -170,7 +180,7 @@ export const EducationAndCerts: React.FC = () => {
                   ease: [0.16, 1, 0.3, 1],
                 }}
                 style={{ perspective: 1000 }}
-                className="h-full"
+                className="w-[78vw] sm:w-auto shrink-0 snap-center h-full flex"
               >
                 <TiltIsland
                   intensity={7}

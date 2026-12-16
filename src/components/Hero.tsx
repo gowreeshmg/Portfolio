@@ -15,11 +15,11 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
   return (
     <section
       id="intro"
-      className="relative min-h-[88vh] flex items-center pt-24 sm:pt-28 pb-12 sm:pb-16 px-4 sm:px-8 max-w-6xl mx-auto"
+      className="relative min-h-[86vh] flex items-center pt-20 sm:pt-28 pb-10 sm:pb-16 px-4 sm:px-8 max-w-6xl mx-auto"
     >
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-center w-full">
-        {/* Left Island: Introduction & Bio (Crisp Azure-Pearl Surface) */}
-        <div className="lg:col-span-7 min-w-0 w-full">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 lg:gap-12 items-center w-full">
+        {/* Left Island on Desktop / Second on Phone: Introduction & Bio (Crisp Azure-Pearl Surface) */}
+        <div className="order-2 lg:order-1 lg:col-span-7 min-w-0 w-full">
           <motion.div
             initial={{ opacity: 0, y: 18, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -136,56 +136,86 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
           </motion.div>
         </div>
 
-        {/* Right Island: Executive Midnight-Cobalt 3D Tilt Photo Frame */}
-        <div className="lg:col-span-5 min-w-0 w-full flex justify-center lg:justify-end">
-          <div className="w-full max-w-[320px] sm:max-w-[360px]">
+        {/* Right Island on Desktop / Compact Spotlight Top Card on Phone (Harmonious Light Indigo-Pearl) */}
+        <div className="order-1 lg:order-2 lg:col-span-5 min-w-0 w-full flex justify-center lg:justify-end">
+          <div className="w-full lg:max-w-[360px]">
             <TiltIsland
               intensity={10}
               delay={0.08}
               enableScrollReveal={false}
-              className="p-3.5 sm:p-4 bg-gradient-to-br from-[#0F172A] via-[#132042] to-[#1E1B4B] border-indigo-400/35 text-white"
+              className="p-0 bg-gradient-to-br from-white via-[#F4F6FF] to-[#E6ECFF] dark:from-[#0F182F] dark:via-[#121D3A] dark:to-[#18254B] border-indigo-200/90 dark:border-indigo-400/25"
             >
-              <div className="flex items-center justify-between mb-3">
-                <span className="text-[11px] font-mono font-semibold text-sky-300 px-2.5 py-1 rounded-full bg-white/10 border border-white/10">
-                  PROFILE
-                </span>
-                <span className="inline-flex items-center gap-1 text-[11px] font-medium text-slate-200 px-2.5 py-1 rounded-full bg-white/10 border border-white/10">
-                  <MapPin className="w-3 h-3 text-sky-400" />
-                  Kerala, India
-                </span>
-              </div>
-
-              {/* Portrait Frame */}
-              <div className="relative aspect-[4/5] rounded-2xl bg-gradient-to-b from-slate-800/80 to-slate-950 border border-white/15 overflow-hidden flex flex-col items-center justify-center shadow-inner">
-                {photoLoaded ? (
-                  <img
-                    src="/profile.jpg"
-                    alt="Gowreesh M G"
-                    onError={() => setPhotoLoaded(false)}
-                    className="w-full h-full object-cover object-top"
-                  />
-                ) : (
-                  <div className="flex flex-col items-center justify-center text-center p-6">
-                    <div className="w-24 h-24 rounded-full bg-slate-800 shadow-sm border border-white/10 flex items-center justify-center mb-4">
-                      <User className="w-11 h-11 text-slate-400" />
-                    </div>
-                    <div className="font-display font-bold text-white text-base">
-                      {PERSONAL_INFO.name}
-                    </div>
-                  </div>
-                )}
-              </div>
-
-              <div className="mt-3 px-3.5 py-2.5 rounded-2xl bg-white/10 border border-white/15 flex items-center justify-between text-xs gap-2">
-                <div className="min-w-0">
-                  <span className="text-[10px] text-sky-200/80 block">Focus</span>
-                  <span className="font-semibold text-white truncate block">
-                    {PERSONAL_INFO.focusLabel}
+              <div className="h-1.5 w-full bg-gradient-to-r from-indigo-600 via-blue-500 to-sky-500" />
+              <div className="p-3.5 sm:p-4">
+                {/* Desktop header bar */}
+                <div className="hidden lg:flex items-center justify-between mb-3">
+                  <span className="text-[11px] font-mono font-semibold text-indigo-700 dark:text-indigo-300 px-2.5 py-1 rounded-full bg-indigo-100/80 dark:bg-indigo-500/20 border border-indigo-200/70 dark:border-indigo-400/25">
+                    PROFILE
+                  </span>
+                  <span className="inline-flex items-center gap-1 text-[11px] font-medium text-slate-700 dark:text-slate-200 px-2.5 py-1 rounded-full bg-white/90 dark:bg-white/10 border border-slate-200/80 dark:border-white/10">
+                    <MapPin className="w-3 h-3 text-accent-blue dark:text-blue-400" />
+                    Kerala, India
                   </span>
                 </div>
-                <span className="shrink-0 px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 font-semibold text-[11px] border border-emerald-400/30">
-                  Open to Roles
-                </span>
+
+                {/* Mobile Horizontal Split / Desktop Full 4:5 Portrait */}
+                <div className="flex lg:block items-center gap-3.5">
+                  {/* Portrait Frame */}
+                  <div className="relative w-24 h-28 sm:w-32 sm:h-36 lg:w-full lg:h-auto lg:aspect-[4/5] shrink-0 rounded-2xl bg-gradient-to-b from-slate-100 to-indigo-100/60 dark:from-slate-800/80 dark:to-slate-900 border border-indigo-200/80 dark:border-white/15 overflow-hidden flex flex-col items-center justify-center shadow-xs">
+                    {photoLoaded ? (
+                      <img
+                        src="/profile.jpg"
+                        alt="Gowreesh M G"
+                        onError={() => setPhotoLoaded(false)}
+                        className="w-full h-full object-cover object-top"
+                      />
+                    ) : (
+                      <div className="flex flex-col items-center justify-center text-center p-4">
+                        <div className="w-12 h-12 lg:w-24 lg:h-24 rounded-full bg-white dark:bg-slate-800 shadow-sm border border-slate-200 dark:border-white/10 flex items-center justify-center mb-2">
+                          <User className="w-6 h-6 lg:w-11 lg:h-11 text-slate-400" />
+                        </div>
+                        <div className="hidden lg:block font-display font-bold text-slate-900 dark:text-white text-base">
+                          {PERSONAL_INFO.name}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Mobile Compact Profile Metadata */}
+                  <div className="flex-1 lg:hidden min-w-0 space-y-1.5 text-left">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[10px] font-mono font-semibold text-indigo-700 dark:text-indigo-300 px-2 py-0.5 rounded-full bg-indigo-100/85 dark:bg-indigo-500/20 border border-indigo-200/70 dark:border-indigo-400/25">
+                        PROFILE
+                      </span>
+                      <span className="px-2 py-0.5 rounded-md bg-emerald-100/90 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 font-semibold text-[10px] border border-emerald-200/80 dark:border-emerald-400/25">
+                        Open to Roles
+                      </span>
+                    </div>
+                    <div className="font-display font-bold text-slate-900 dark:text-white text-base truncate">
+                      {PERSONAL_INFO.name}
+                    </div>
+                    <div className="text-xs font-medium text-slate-600 dark:text-slate-300 truncate">
+                      {PERSONAL_INFO.focusLabel}
+                    </div>
+                    <div className="inline-flex items-center gap-1 text-[11px] text-slate-500 dark:text-slate-400">
+                      <MapPin className="w-3 h-3 text-accent-blue dark:text-blue-400" />
+                      Kerala, India
+                    </div>
+                  </div>
+                </div>
+
+                {/* Desktop Footer Strip inside Photo Card */}
+                <div className="hidden lg:flex mt-3 px-3.5 py-2.5 rounded-2xl bg-white/85 dark:bg-white/10 border border-indigo-200/70 dark:border-white/15 items-center justify-between text-xs gap-2">
+                  <div className="min-w-0">
+                    <span className="text-[10px] text-slate-500 dark:text-slate-400 block">Focus</span>
+                    <span className="font-semibold text-slate-900 dark:text-white truncate block">
+                      {PERSONAL_INFO.focusLabel}
+                    </span>
+                  </div>
+                  <span className="shrink-0 px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 font-semibold text-[11px] border border-emerald-200/80 dark:border-emerald-400/30">
+                    Open to Roles
+                  </span>
+                </div>
               </div>
             </TiltIsland>
           </div>

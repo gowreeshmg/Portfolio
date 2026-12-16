@@ -54,117 +54,120 @@ export const ContactSection: React.FC = () => {
       </motion.div>
 
       {/* Equal-height stretched islands */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch text-left">
-        {/* Left Island: Executive Deep Midnight-Indigo Direct Contact Card */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-stretch text-left">
+        {/* Left Island: Harmonious Emerald-Teal Direct Contact Card */}
         <div className="lg:col-span-5 min-w-0 flex">
           <TiltIsland
             intensity={6}
-            className="p-6 sm:p-7 flex flex-col justify-between bg-gradient-to-br from-[#0F172A] via-[#131F40] to-[#1E1B4B] border-indigo-400/35 text-white"
+            className="p-0 flex flex-col justify-between bg-gradient-to-br from-white via-[#F0FDF9] to-[#DDFBF0] dark:from-[#0A1D1B] dark:to-[#102B26] border-emerald-200/90 dark:border-emerald-400/25"
           >
-            <div className="space-y-4 mb-6">
-              <div>
-                <h3 className="font-display font-bold text-white text-lg">
-                  Direct Details
-                </h3>
-                <p className="text-xs text-slate-300 mt-0.5">
-                  Reach out directly via email, phone, or social links.
-                </p>
-              </div>
-
-              {/* Email */}
-              <div className="p-3.5 rounded-2xl bg-white/[0.08] border border-white/15 flex items-center justify-between gap-2">
-                <div className="flex items-center gap-3 min-w-0">
-                  <div className="p-2 rounded-xl bg-blue-500/20 text-sky-300 border border-sky-400/25 shrink-0">
-                    <Mail className="w-4 h-4" />
-                  </div>
-                  <div className="min-w-0">
-                    <div className="text-[10px] text-slate-300 font-medium">Email</div>
-                    <a
-                      href={`mailto:${PERSONAL_INFO.email}`}
-                      className="text-xs font-semibold text-white hover:text-sky-300 truncate block"
-                    >
-                      {PERSONAL_INFO.email}
-                    </a>
-                  </div>
+            <div className="h-1.5 w-full bg-gradient-to-r from-emerald-600 via-teal-500 to-sky-500" />
+            <div className="p-5 sm:p-7 flex flex-col justify-between flex-1">
+              <div className="space-y-4 mb-6">
+                <div>
+                  <h3 className="font-display font-bold text-slate-900 dark:text-white text-lg">
+                    Direct Details
+                  </h3>
+                  <p className="text-xs text-slate-600 dark:text-slate-300 mt-0.5">
+                    Reach out directly via email, phone, or social links.
+                  </p>
                 </div>
-                <button
-                  onClick={() => copyText(PERSONAL_INFO.email, 'email')}
-                  className="p-1.5 rounded-lg hover:bg-white/15 text-slate-300 shrink-0 transition-colors"
-                  title="Copy Email"
-                >
-                  {copied === 'email' ? (
-                    <Check className="w-3.5 h-3.5 text-emerald-400" />
-                  ) : (
-                    <Copy className="w-3.5 h-3.5" />
-                  )}
-                </button>
-              </div>
 
-              {/* Phone */}
-              <div className="p-3.5 rounded-2xl bg-white/[0.08] border border-white/15 flex items-center justify-between gap-2">
-                <div className="flex items-center gap-3">
-                  <div className="p-2 rounded-xl bg-indigo-500/20 text-indigo-300 border border-indigo-400/25 shrink-0">
-                    <Phone className="w-4 h-4" />
+                {/* Email */}
+                <div className="p-3.5 rounded-2xl bg-white/85 dark:bg-white/[0.06] border border-emerald-200/75 dark:border-white/15 flex items-center justify-between gap-2 shadow-2xs">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <div className="p-2 rounded-xl bg-blue-50 dark:bg-blue-500/20 text-blue-600 dark:text-blue-300 border border-blue-200/70 dark:border-blue-400/25 shrink-0">
+                      <Mail className="w-4 h-4" />
+                    </div>
+                    <div className="min-w-0">
+                      <div className="text-[10px] text-slate-500 dark:text-slate-400 font-medium">Email</div>
+                      <a
+                        href={`mailto:${PERSONAL_INFO.email}`}
+                        className="text-xs font-semibold text-slate-900 dark:text-white hover:text-blue-600 dark:hover:text-blue-400 truncate block"
+                      >
+                        {PERSONAL_INFO.email}
+                      </a>
+                    </div>
+                  </div>
+                  <button
+                    onClick={() => copyText(PERSONAL_INFO.email, 'email')}
+                    className="p-1.5 rounded-lg hover:bg-emerald-100/80 dark:hover:bg-white/15 text-slate-500 dark:text-slate-300 shrink-0 transition-colors"
+                    title="Copy Email"
+                  >
+                    {copied === 'email' ? (
+                      <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+                    ) : (
+                      <Copy className="w-3.5 h-3.5" />
+                    )}
+                  </button>
+                </div>
+
+                {/* Phone */}
+                <div className="p-3.5 rounded-2xl bg-white/85 dark:bg-white/[0.06] border border-emerald-200/75 dark:border-white/15 flex items-center justify-between gap-2 shadow-2xs">
+                  <div className="flex items-center gap-3">
+                    <div className="p-2 rounded-xl bg-indigo-50 dark:bg-indigo-500/20 text-indigo-600 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-400/25 shrink-0">
+                      <Phone className="w-4 h-4" />
+                    </div>
+                    <div>
+                      <div className="text-[10px] text-slate-500 dark:text-slate-400 font-medium">Phone</div>
+                      <a
+                        href={`tel:${PERSONAL_INFO.phone}`}
+                        className="text-xs font-semibold text-slate-900 dark:text-white hover:text-indigo-600 dark:hover:text-indigo-400"
+                      >
+                        {PERSONAL_INFO.phoneDisplay}
+                      </a>
+                    </div>
+                  </div>
+                  <button
+                    onClick={() => copyText(PERSONAL_INFO.phoneDisplay, 'phone')}
+                    className="p-1.5 rounded-lg hover:bg-emerald-100/80 dark:hover:bg-white/15 text-slate-500 dark:text-slate-300 shrink-0 transition-colors"
+                    title="Copy Phone"
+                  >
+                    {copied === 'phone' ? (
+                      <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+                    ) : (
+                      <Copy className="w-3.5 h-3.5" />
+                    )}
+                  </button>
+                </div>
+
+                {/* Location */}
+                <div className="p-3.5 rounded-2xl bg-white/85 dark:bg-white/[0.06] border border-emerald-200/75 dark:border-white/15 flex items-center gap-3 shadow-2xs">
+                  <div className="p-2 rounded-xl bg-emerald-50 dark:bg-emerald-500/20 text-emerald-600 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-400/25 shrink-0">
+                    <MapPin className="w-4 h-4" />
                   </div>
                   <div>
-                    <div className="text-[10px] text-slate-300 font-medium">Phone</div>
-                    <a
-                      href={`tel:${PERSONAL_INFO.phone}`}
-                      className="text-xs font-semibold text-white hover:text-indigo-300"
-                    >
-                      {PERSONAL_INFO.phoneDisplay}
-                    </a>
+                    <div className="text-[10px] text-slate-500 dark:text-slate-400 font-medium">Location</div>
+                    <div className="text-xs font-semibold text-slate-900 dark:text-white">
+                      {PERSONAL_INFO.location}
+                    </div>
                   </div>
                 </div>
-                <button
-                  onClick={() => copyText(PERSONAL_INFO.phoneDisplay, 'phone')}
-                  className="p-1.5 rounded-lg hover:bg-white/15 text-slate-300 shrink-0 transition-colors"
-                  title="Copy Phone"
+              </div>
+
+              {/* Bottom-anchored Social Links */}
+              <div className="pt-4 mt-auto border-t border-emerald-200/70 dark:border-white/15 grid grid-cols-2 gap-2.5">
+                <a
+                  href={PERSONAL_INFO.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => sound.playClick()}
+                  className="p-2.5 rounded-xl bg-white/90 dark:bg-white/10 hover:bg-white dark:hover:bg-white/15 border border-emerald-200/80 dark:border-white/15 font-semibold text-xs text-slate-800 dark:text-white flex items-center justify-center gap-2 transition-colors shadow-2xs"
                 >
-                  {copied === 'phone' ? (
-                    <Check className="w-3.5 h-3.5 text-emerald-400" />
-                  ) : (
-                    <Copy className="w-3.5 h-3.5" />
-                  )}
-                </button>
+                  <Linkedin className="w-4 h-4 text-blue-600 dark:text-blue-400" />
+                  <span>LinkedIn</span>
+                </a>
+                <a
+                  href={PERSONAL_INFO.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => sound.playClick()}
+                  className="p-2.5 rounded-xl bg-white/90 dark:bg-white/10 hover:bg-white dark:hover:bg-white/15 border border-emerald-200/80 dark:border-white/15 font-semibold text-xs text-slate-800 dark:text-white flex items-center justify-center gap-2 transition-colors shadow-2xs"
+                >
+                  <Github className="w-4 h-4 text-slate-800 dark:text-slate-200" />
+                  <span>GitHub</span>
+                </a>
               </div>
-
-              {/* Location */}
-              <div className="p-3.5 rounded-2xl bg-white/[0.08] border border-white/15 flex items-center gap-3">
-                <div className="p-2 rounded-xl bg-emerald-500/20 text-emerald-300 border border-emerald-400/25 shrink-0">
-                  <MapPin className="w-4 h-4" />
-                </div>
-                <div>
-                  <div className="text-[10px] text-slate-300 font-medium">Location</div>
-                  <div className="text-xs font-semibold text-white">
-                    {PERSONAL_INFO.location}
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Bottom-anchored Social Links */}
-            <div className="pt-4 mt-auto border-t border-white/15 grid grid-cols-2 gap-2.5">
-              <a
-                href={PERSONAL_INFO.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => sound.playClick()}
-                className="p-2.5 rounded-xl bg-white/12 hover:bg-white/20 border border-white/15 font-semibold text-xs text-white flex items-center justify-center gap-2 transition-colors"
-              >
-                <Linkedin className="w-4 h-4 text-sky-300" />
-                <span>LinkedIn</span>
-              </a>
-              <a
-                href={PERSONAL_INFO.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => sound.playClick()}
-                className="p-2.5 rounded-xl bg-white/12 hover:bg-white/20 border border-white/15 font-semibold text-xs text-white flex items-center justify-center gap-2 transition-colors"
-              >
-                <Github className="w-4 h-4 text-slate-200" />
-                <span>GitHub</span>
-              </a>
             </div>
           </TiltIsland>
         </div>
