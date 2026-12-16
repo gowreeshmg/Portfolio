@@ -77,10 +77,10 @@ export const TiltIsland: React.FC<TiltIslandProps> = ({
           rotateX,
           rotateY,
         }}
-        className={`relative h-full island-surface rounded-3xl shadow-island hover:shadow-island-hover dark:shadow-island-dark transition-shadow duration-300 overflow-hidden ${className}`}
+        className={`relative h-full island-surface rounded-2xl shadow-island hover:shadow-island-hover dark:shadow-island-dark transition-shadow duration-300 overflow-hidden ${className}`}
       >
-        {/* Dynamic Mouse-Tracking Specular Glare */}
-        <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-3xl z-0">
+        {/* Subtle Linear-Style Pointer Specular Edge Glow */}
+        <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-2xl z-0">
           <motion.div
             aria-hidden="true"
             style={{
@@ -88,7 +88,7 @@ export const TiltIsland: React.FC<TiltIslandProps> = ({
               top: glareY,
               opacity: hovered ? 1 : 0,
             }}
-            className="absolute -translate-x-1/2 -translate-y-1/2 w-[320px] h-[320px] rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.75)_0%,rgba(59,130,246,0.08)_35%,transparent_70%)] dark:bg-[radial-gradient(circle,rgba(255,255,255,0.1)_0%,rgba(59,130,246,0.08)_40%,transparent_70%)] transition-opacity duration-300"
+            className="absolute -translate-x-1/2 -translate-y-1/2 w-[280px] h-[280px] rounded-full bg-[radial-gradient(circle,rgba(37,99,235,0.06)_0%,rgba(255,255,255,0.45)_38%,transparent_72%)] dark:bg-[radial-gradient(circle,rgba(96,165,250,0.09)_0%,rgba(255,255,255,0.04)_42%,transparent_72%)] transition-opacity duration-300"
           />
         </div>
 
