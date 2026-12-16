@@ -18,20 +18,22 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
       className="relative min-h-[88vh] flex items-center pt-24 sm:pt-28 pb-12 sm:pb-16 px-4 sm:px-8 max-w-6xl mx-auto"
     >
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-center w-full">
-        {/* Left Island: Introduction & Bio */}
+        {/* Left Island: Introduction & Bio (Crisp Azure-Pearl Surface) */}
         <div className="lg:col-span-7 min-w-0 w-full">
           <motion.div
             initial={{ opacity: 0, y: 18, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-            className="island-surface rounded-3xl p-5 sm:p-8 space-y-5 text-left transition-all duration-300 hover:-translate-y-0.5"
+            className="island-surface bg-gradient-to-br from-white via-[#F6FAFF] to-[#E7F0FF] dark:from-[#0E172E] dark:via-[#101C36] dark:to-[#162447] border-blue-200/90 dark:border-blue-400/25 rounded-3xl overflow-hidden transition-all duration-300 hover:-translate-y-0.5"
           >
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-100/90 dark:bg-white/10 text-[11px] sm:text-xs font-medium text-slate-700 dark:text-slate-200 max-w-full">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0" />
-              <span className="leading-snug">
-                B.Tech AI &amp; ML • Vidya Academy (KTU)
-              </span>
-            </div>
+            <div className="h-1.5 w-full bg-gradient-to-r from-blue-600 via-indigo-500 to-emerald-500" />
+            <div className="p-5 sm:p-8 space-y-5 text-left">
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-50/95 dark:bg-blue-500/15 border border-blue-200/70 dark:border-blue-400/25 text-[11px] sm:text-xs font-medium text-blue-900 dark:text-blue-200 max-w-full">
+                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0" />
+                <span className="leading-snug">
+                  B.Tech AI &amp; ML • Vidya Academy (KTU)
+                </span>
+              </div>
 
             <div>
               <h1 className="font-display font-bold text-3xl sm:text-5xl lg:text-[46px] xl:text-[52px] text-slate-900 dark:text-white tracking-tight leading-[1.1]">
@@ -130,25 +132,31 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
                 <strong className="text-slate-900 dark:text-white font-semibold">Kerala, India</strong>
               </div>
             </div>
+            </div>
           </motion.div>
         </div>
 
-        {/* Right Island: Dedicated 3D Tilt Photo Frame */}
+        {/* Right Island: Executive Midnight-Cobalt 3D Tilt Photo Frame */}
         <div className="lg:col-span-5 min-w-0 w-full flex justify-center lg:justify-end">
           <div className="w-full max-w-[320px] sm:max-w-[360px]">
-            <TiltIsland intensity={10} delay={0.08} enableScrollReveal={false} className="p-3.5 sm:p-4">
+            <TiltIsland
+              intensity={10}
+              delay={0.08}
+              enableScrollReveal={false}
+              className="p-3.5 sm:p-4 bg-gradient-to-br from-[#0F172A] via-[#132042] to-[#1E1B4B] border-indigo-400/35 text-white"
+            >
               <div className="flex items-center justify-between mb-3">
-                <span className="text-[11px] font-mono font-medium text-slate-500 dark:text-slate-300 px-2.5 py-1 rounded-full bg-slate-100/90 dark:bg-white/10">
+                <span className="text-[11px] font-mono font-semibold text-sky-300 px-2.5 py-1 rounded-full bg-white/10 border border-white/10">
                   PROFILE
                 </span>
-                <span className="inline-flex items-center gap-1 text-[11px] font-medium text-slate-600 dark:text-slate-300 px-2.5 py-1 rounded-full bg-slate-100/90 dark:bg-white/10">
-                  <MapPin className="w-3 h-3 text-accent-blue dark:text-blue-400" />
+                <span className="inline-flex items-center gap-1 text-[11px] font-medium text-slate-200 px-2.5 py-1 rounded-full bg-white/10 border border-white/10">
+                  <MapPin className="w-3 h-3 text-sky-400" />
                   Kerala, India
                 </span>
               </div>
 
               {/* Portrait Frame */}
-              <div className="relative aspect-[4/5] rounded-2xl bg-gradient-to-b from-slate-100 to-slate-200/70 dark:from-slate-800/80 dark:to-slate-900 border border-slate-200/80 dark:border-white/10 overflow-hidden flex flex-col items-center justify-center">
+              <div className="relative aspect-[4/5] rounded-2xl bg-gradient-to-b from-slate-800/80 to-slate-950 border border-white/15 overflow-hidden flex flex-col items-center justify-center shadow-inner">
                 {photoLoaded ? (
                   <img
                     src="/profile.jpg"
@@ -158,24 +166,24 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
                   />
                 ) : (
                   <div className="flex flex-col items-center justify-center text-center p-6">
-                    <div className="w-24 h-24 rounded-full bg-white dark:bg-slate-800 shadow-sm border border-slate-200 dark:border-white/10 flex items-center justify-center mb-4">
-                      <User className="w-11 h-11 text-slate-400 dark:text-slate-500" />
+                    <div className="w-24 h-24 rounded-full bg-slate-800 shadow-sm border border-white/10 flex items-center justify-center mb-4">
+                      <User className="w-11 h-11 text-slate-400" />
                     </div>
-                    <div className="font-display font-bold text-slate-900 dark:text-white text-base">
+                    <div className="font-display font-bold text-white text-base">
                       {PERSONAL_INFO.name}
                     </div>
                   </div>
                 )}
               </div>
 
-              <div className="mt-3 px-3.5 py-2.5 rounded-2xl bg-slate-50/90 dark:bg-white/5 border border-slate-200/70 dark:border-white/10 flex items-center justify-between text-xs gap-2">
+              <div className="mt-3 px-3.5 py-2.5 rounded-2xl bg-white/10 border border-white/15 flex items-center justify-between text-xs gap-2">
                 <div className="min-w-0">
-                  <span className="text-[10px] text-slate-500 dark:text-slate-400 block">Focus</span>
-                  <span className="font-semibold text-slate-900 dark:text-white truncate block">
+                  <span className="text-[10px] text-sky-200/80 block">Focus</span>
+                  <span className="font-semibold text-white truncate block">
                     {PERSONAL_INFO.focusLabel}
                   </span>
                 </div>
-                <span className="shrink-0 px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 font-semibold text-[11px] border border-emerald-200/80 dark:border-emerald-500/20">
+                <span className="shrink-0 px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 font-semibold text-[11px] border border-emerald-400/30">
                   Open to Roles
                 </span>
               </div>

@@ -34,39 +34,41 @@ body {
   background: rgba(37, 99, 235, 0.55);
 }
 
-/* Distinct Elevated Island Pop-Out Surface over Pure White / Dark Canvas */
-.island-surface {
-  background: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1.5px solid rgba(203, 213, 225, 0.85);
-  box-shadow:
-    0 2px 6px rgba(15, 23, 42, 0.04),
-    0 14px 36px -8px rgba(15, 23, 42, 0.11),
-    0 28px 60px -16px rgba(37, 99, 235, 0.08);
-}
+@layer components {
+  /* Distinct Elevated Island Pop-Out Surface */
+  .island-surface {
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1.5px solid rgba(148, 163, 184, 0.42);
+    box-shadow:
+      0 2px 6px rgba(15, 23, 42, 0.04),
+      0 14px 36px -8px rgba(15, 23, 42, 0.11),
+      0 28px 60px -16px rgba(37, 99, 235, 0.09);
+  }
 
-.island-surface:hover {
-  border-color: rgba(148, 163, 184, 0.9);
-  box-shadow:
-    0 4px 10px rgba(15, 23, 42, 0.05),
-    0 22px 48px -8px rgba(15, 23, 42, 0.15),
-    0 36px 72px -18px rgba(37, 99, 235, 0.12);
-}
+  .island-surface:hover {
+    border-color: rgba(100, 116, 139, 0.55);
+    box-shadow:
+      0 4px 10px rgba(15, 23, 42, 0.06),
+      0 22px 48px -8px rgba(15, 23, 42, 0.16),
+      0 36px 72px -18px rgba(37, 99, 235, 0.14);
+  }
 
-html.dark .island-surface {
-  background: rgba(15, 20, 34, 0.92);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1.5px solid rgba(255, 255, 255, 0.14);
-  box-shadow:
-    0 4px 12px rgba(0, 0, 0, 0.35),
-    0 20px 50px -10px rgba(0, 0, 0, 0.65);
-}
+  html.dark .island-surface {
+    background: rgba(15, 20, 34, 0.92);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1.5px solid rgba(255, 255, 255, 0.14);
+    box-shadow:
+      0 4px 12px rgba(0, 0, 0, 0.35),
+      0 20px 50px -10px rgba(0, 0, 0, 0.65);
+  }
 
-html.dark .island-surface:hover {
-  border-color: rgba(255, 255, 255, 0.24);
-  box-shadow:
-    0 6px 16px rgba(0, 0, 0, 0.45),
-    0 26px 60px -10px rgba(0, 0, 0, 0.75);
+  html.dark .island-surface:hover {
+    border-color: rgba(255, 255, 255, 0.24);
+    box-shadow:
+      0 6px 16px rgba(0, 0, 0, 0.45),
+      0 26px 60px -10px rgba(0, 0, 0, 0.75);
+  }
 }

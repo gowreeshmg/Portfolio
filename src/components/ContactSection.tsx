@@ -39,10 +39,10 @@ export const ContactSection: React.FC = () => {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.3 }}
         transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-        className="island-surface rounded-3xl px-6 py-6 sm:px-10 sm:py-7 text-center max-w-2xl mx-auto mb-12 shadow-island dark:shadow-island-dark"
+        className="island-surface bg-gradient-to-br from-white via-[#F0F9FF] to-[#E0F2FE] dark:from-[#0C192C] dark:to-[#122642] border-sky-200/85 dark:border-sky-400/25 rounded-3xl px-6 py-6 sm:px-10 sm:py-7 text-center max-w-2xl mx-auto mb-12 shadow-island dark:shadow-island-dark"
       >
-        <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-slate-100/90 dark:bg-white/10 text-xs font-semibold text-slate-700 dark:text-slate-200 mb-3">
-          <Mail className="w-3.5 h-3.5 text-accent-blue dark:text-blue-400" />
+        <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-sky-100/90 dark:bg-sky-500/20 border border-sky-200/80 dark:border-sky-400/25 text-xs font-semibold text-sky-800 dark:text-sky-200 mb-3">
+          <Mail className="w-3.5 h-3.5 text-sky-600 dark:text-sky-400" />
           <span>Get in Touch</span>
         </div>
         <h2 className="font-display font-bold text-3xl sm:text-5xl text-slate-900 dark:text-white tracking-tight mb-3">
@@ -55,30 +55,33 @@ export const ContactSection: React.FC = () => {
 
       {/* Equal-height stretched islands */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch text-left">
-        {/* Left Island: Direct Contact Details */}
+        {/* Left Island: Executive Deep Midnight-Indigo Direct Contact Card */}
         <div className="lg:col-span-5 min-w-0 flex">
-          <TiltIsland intensity={6} className="p-6 sm:p-7 flex flex-col justify-between">
+          <TiltIsland
+            intensity={6}
+            className="p-6 sm:p-7 flex flex-col justify-between bg-gradient-to-br from-[#0F172A] via-[#131F40] to-[#1E1B4B] border-indigo-400/35 text-white"
+          >
             <div className="space-y-4 mb-6">
               <div>
-                <h3 className="font-display font-bold text-slate-900 dark:text-white text-lg">
+                <h3 className="font-display font-bold text-white text-lg">
                   Direct Details
                 </h3>
-                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                <p className="text-xs text-slate-300 mt-0.5">
                   Reach out directly via email, phone, or social links.
                 </p>
               </div>
 
               {/* Email */}
-              <div className="p-3.5 rounded-2xl bg-slate-50/95 dark:bg-white/[0.06] border border-slate-200/80 dark:border-white/15 flex items-center justify-between gap-2">
+              <div className="p-3.5 rounded-2xl bg-white/[0.08] border border-white/15 flex items-center justify-between gap-2">
                 <div className="flex items-center gap-3 min-w-0">
-                  <div className="p-2 rounded-xl bg-white dark:bg-white/10 text-accent-blue dark:text-blue-400 shadow-2xs shrink-0">
+                  <div className="p-2 rounded-xl bg-blue-500/20 text-sky-300 border border-sky-400/25 shrink-0">
                     <Mail className="w-4 h-4" />
                   </div>
                   <div className="min-w-0">
-                    <div className="text-[10px] text-slate-500 dark:text-slate-400 font-medium">Email</div>
+                    <div className="text-[10px] text-slate-300 font-medium">Email</div>
                     <a
                       href={`mailto:${PERSONAL_INFO.email}`}
-                      className="text-xs font-semibold text-slate-900 dark:text-white hover:text-accent-blue dark:hover:text-blue-400 truncate block"
+                      className="text-xs font-semibold text-white hover:text-sky-300 truncate block"
                     >
                       {PERSONAL_INFO.email}
                     </a>
@@ -86,11 +89,11 @@ export const ContactSection: React.FC = () => {
                 </div>
                 <button
                   onClick={() => copyText(PERSONAL_INFO.email, 'email')}
-                  className="p-1.5 rounded-lg hover:bg-slate-200/70 dark:hover:bg-white/15 text-slate-500 dark:text-slate-300 shrink-0 transition-colors"
+                  className="p-1.5 rounded-lg hover:bg-white/15 text-slate-300 shrink-0 transition-colors"
                   title="Copy Email"
                 >
                   {copied === 'email' ? (
-                    <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+                    <Check className="w-3.5 h-3.5 text-emerald-400" />
                   ) : (
                     <Copy className="w-3.5 h-3.5" />
                   )}
@@ -98,16 +101,16 @@ export const ContactSection: React.FC = () => {
               </div>
 
               {/* Phone */}
-              <div className="p-3.5 rounded-2xl bg-slate-50/95 dark:bg-white/[0.06] border border-slate-200/80 dark:border-white/15 flex items-center justify-between gap-2">
+              <div className="p-3.5 rounded-2xl bg-white/[0.08] border border-white/15 flex items-center justify-between gap-2">
                 <div className="flex items-center gap-3">
-                  <div className="p-2 rounded-xl bg-white dark:bg-white/10 text-accent-indigo dark:text-indigo-400 shadow-2xs shrink-0">
+                  <div className="p-2 rounded-xl bg-indigo-500/20 text-indigo-300 border border-indigo-400/25 shrink-0">
                     <Phone className="w-4 h-4" />
                   </div>
                   <div>
-                    <div className="text-[10px] text-slate-500 dark:text-slate-400 font-medium">Phone</div>
+                    <div className="text-[10px] text-slate-300 font-medium">Phone</div>
                     <a
                       href={`tel:${PERSONAL_INFO.phone}`}
-                      className="text-xs font-semibold text-slate-900 dark:text-white hover:text-accent-indigo dark:hover:text-indigo-400"
+                      className="text-xs font-semibold text-white hover:text-indigo-300"
                     >
                       {PERSONAL_INFO.phoneDisplay}
                     </a>
@@ -115,11 +118,11 @@ export const ContactSection: React.FC = () => {
                 </div>
                 <button
                   onClick={() => copyText(PERSONAL_INFO.phoneDisplay, 'phone')}
-                  className="p-1.5 rounded-lg hover:bg-slate-200/70 dark:hover:bg-white/15 text-slate-500 dark:text-slate-300 shrink-0 transition-colors"
+                  className="p-1.5 rounded-lg hover:bg-white/15 text-slate-300 shrink-0 transition-colors"
                   title="Copy Phone"
                 >
                   {copied === 'phone' ? (
-                    <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+                    <Check className="w-3.5 h-3.5 text-emerald-400" />
                   ) : (
                     <Copy className="w-3.5 h-3.5" />
                   )}
@@ -127,13 +130,13 @@ export const ContactSection: React.FC = () => {
               </div>
 
               {/* Location */}
-              <div className="p-3.5 rounded-2xl bg-slate-50/95 dark:bg-white/[0.06] border border-slate-200/80 dark:border-white/15 flex items-center gap-3">
-                <div className="p-2 rounded-xl bg-white dark:bg-white/10 text-emerald-600 dark:text-emerald-400 shadow-2xs shrink-0">
+              <div className="p-3.5 rounded-2xl bg-white/[0.08] border border-white/15 flex items-center gap-3">
+                <div className="p-2 rounded-xl bg-emerald-500/20 text-emerald-300 border border-emerald-400/25 shrink-0">
                   <MapPin className="w-4 h-4" />
                 </div>
                 <div>
-                  <div className="text-[10px] text-slate-500 dark:text-slate-400 font-medium">Location</div>
-                  <div className="text-xs font-semibold text-slate-900 dark:text-white">
+                  <div className="text-[10px] text-slate-300 font-medium">Location</div>
+                  <div className="text-xs font-semibold text-white">
                     {PERSONAL_INFO.location}
                   </div>
                 </div>
@@ -141,15 +144,15 @@ export const ContactSection: React.FC = () => {
             </div>
 
             {/* Bottom-anchored Social Links */}
-            <div className="pt-4 mt-auto border-t border-slate-200/70 dark:border-white/10 grid grid-cols-2 gap-2.5">
+            <div className="pt-4 mt-auto border-t border-white/15 grid grid-cols-2 gap-2.5">
               <a
                 href={PERSONAL_INFO.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => sound.playClick()}
-                className="p-2.5 rounded-xl bg-slate-100/90 dark:bg-white/10 hover:bg-slate-200/80 dark:hover:bg-white/15 font-semibold text-xs text-slate-800 dark:text-white flex items-center justify-center gap-2 transition-colors"
+                className="p-2.5 rounded-xl bg-white/12 hover:bg-white/20 border border-white/15 font-semibold text-xs text-white flex items-center justify-center gap-2 transition-colors"
               >
-                <Linkedin className="w-4 h-4 text-accent-blue dark:text-blue-400" />
+                <Linkedin className="w-4 h-4 text-sky-300" />
                 <span>LinkedIn</span>
               </a>
               <a
@@ -157,18 +160,24 @@ export const ContactSection: React.FC = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => sound.playClick()}
-                className="p-2.5 rounded-xl bg-slate-100/90 dark:bg-white/10 hover:bg-slate-200/80 dark:hover:bg-white/15 font-semibold text-xs text-slate-800 dark:text-white flex items-center justify-center gap-2 transition-colors"
+                className="p-2.5 rounded-xl bg-white/12 hover:bg-white/20 border border-white/15 font-semibold text-xs text-white flex items-center justify-center gap-2 transition-colors"
               >
-                <Github className="w-4 h-4" />
+                <Github className="w-4 h-4 text-slate-200" />
                 <span>GitHub</span>
               </a>
             </div>
           </TiltIsland>
         </div>
 
-        {/* Right Island: Message Form */}
+        {/* Right Island: Luminous Sky-Azure Message Form */}
         <div className="lg:col-span-7 min-w-0 flex">
-          <TiltIsland intensity={5} delay={0.08} className="p-6 sm:p-7 flex flex-col justify-between">
+          <TiltIsland
+            intensity={5}
+            delay={0.08}
+            className="p-0 flex flex-col justify-between bg-gradient-to-br from-white via-[#F6FAFF] to-[#E0F2FE]/80 dark:from-[#0E182D] dark:to-[#132342] border-sky-200/85 dark:border-sky-400/25"
+          >
+            <div className="h-1.5 w-full bg-gradient-to-r from-sky-500 via-blue-600 to-indigo-500" />
+            <div className="p-6 sm:p-7 flex flex-col justify-between flex-1">
             <div>
               <h3 className="font-display font-bold text-slate-900 dark:text-white text-lg">
                 Send a Message
@@ -252,6 +261,7 @@ export const ContactSection: React.FC = () => {
                 </button>
               </form>
             )}
+            </div>
           </TiltIsland>
         </div>
       </div>

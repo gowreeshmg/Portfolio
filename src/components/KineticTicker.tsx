@@ -65,20 +65,27 @@ export const KineticTicker: React.FC = () => {
 
   const x = useTransform(baseX, (v) => `${v}%`);
 
+  const dotColors = [
+    'bg-blue-400',
+    'bg-emerald-400',
+    'bg-violet-400',
+    'bg-amber-400',
+    'bg-rose-400',
+    'bg-sky-400',
+  ];
+
   return (
-    <div className="relative w-full border-y border-slate-200/80 dark:border-white/15 bg-white/80 dark:bg-[#0d111c]/80 backdrop-blur-md py-4 overflow-hidden select-none my-8">
+    <div className="relative w-full border-y border-indigo-500/25 bg-[#0F172A]/95 dark:bg-[#0D1428]/95 backdrop-blur-md py-4 overflow-hidden select-none my-8 shadow-sm">
       <motion.div
         style={{ x, skewX }}
-        className="flex w-max whitespace-nowrap font-mono text-xs font-semibold tracking-widest text-slate-600 dark:text-slate-300 uppercase will-change-transform"
+        className="flex w-max whitespace-nowrap font-mono text-xs font-semibold tracking-widest text-slate-200 uppercase will-change-transform"
       >
         {[0, 1].map((dup) => (
           <div key={dup} className="flex items-center gap-8 pr-8">
-            {STACK_ITEMS.map((item) => (
+            {STACK_ITEMS.map((item, idx) => (
               <div key={`${dup}-${item}`} className="flex items-center gap-8">
-                <span className="hover:text-slate-950 dark:hover:text-white transition-colors">
-                  {item}
-                </span>
-                <span className="w-1.5 h-1.5 rounded-full bg-slate-300 dark:bg-slate-600" />
+                <span className="hover:text-white transition-colors">{item}</span>
+                <span className={`w-1.5 h-1.5 rounded-full ${dotColors[idx % dotColors.length]}`} />
               </div>
             ))}
           </div>
