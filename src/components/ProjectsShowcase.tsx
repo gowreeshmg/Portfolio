@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { AnimatePresence, motion, useScroll, useTransform } from 'framer-motion';
 import {
   CheckCircle2,
   Github,
@@ -9,7 +9,7 @@ import {
   Cpu,
   Monitor,
   Maximize2,
-  Minimize2,
+  X,
   ChevronLeft,
   ChevronRight,
 } from 'lucide-react';
@@ -246,24 +246,17 @@ const DEFAULT_PROJECT_THEME: ProjectTheme = PROJECT_THEMES.crashvision;
 /**
  * Scroll-Based Stacking Card with Interactive Live UI / Architecture Mode Switcher
  */
+/**
+ * Scroll-Based Stacking Card (Tap on Phone Opens Full Scroll-Locked Inspector Sheet)
+ */
 const StackingProjectIsland: React.FC<{
   project: ProjectItem;
   index: number;
   total: number;
-}> = ({ project, index, total }) => {
+  onExpandMobile: (project: ProjectItem) => void;
+}> = ({ project, index, total, onExpandMobile }) => {
   const cardRef = useRef<HTMLDivElement>(null);
   const [viewMode, setViewMode] = useState<'preview' | 'arch'>('preview');
-  const [expanded, setExpanded] = useState(false);
-
-  // Close mobile expansion cleanly if resized to desktop
-  useEffect(() => {
-    const mq = window.matchMedia('(min-width: 1024px)');
-    const onChange = (e: MediaQueryListEvent) => {
-      if (e.matches) setExpanded(false);
-    };
-    mq.addEventListener('change', onChange);
-    return () => mq.removeEventListener('change', onChange);
-  }, []);
 
   const { scrollYProgress } = useScroll({
     target: cardRef,
@@ -281,7 +274,7 @@ const StackingProjectIsland: React.FC<{
   const handleMobileTap = () => {
     if (window.innerWidth >= 1024) return;
     sound.playClick();
-    setExpanded((prev) => !prev);
+    onExpandMobile(project);
   };
 
   return (
@@ -291,19 +284,15 @@ const StackingProjectIsland: React.FC<{
         {
           '--stack-top-mobile': `${148 + index * 8}px`,
           '--stack-top-desktop': `${194 + index * 14}px`,
-          zIndex: expanded ? 45 : 10 + index,
+          zIndex: 10 + index,
         } as React.CSSProperties
       }
       className="sticky top-[var(--stack-top-mobile)] lg:top-[var(--stack-top-desktop)] snap-start"
     >
       <motion.div
-        style={{ scale: expanded ? 1 : scale }}
+        style={{ scale }}
         onClick={handleMobileTap}
-        className={`${
-          expanded
-            ? 'h-auto max-h-[calc(100svh-168px)] overflow-y-auto overscroll-contain ring-2 ring-slate-900/15 dark:ring-white/25'
-            : 'h-[480px] sm:h-[520px] overflow-hidden'
-        } lg:h-[500px] lg:max-h-none lg:overflow-hidden flex flex-col rounded-2xl border ${theme.surface} shadow-[0_14px_38px_-12px_rgba(15,23,42,0.14)] dark:shadow-[0_22px_54px_-12px_rgba(0,0,0,0.8)] transition-all duration-300 cursor-pointer lg:cursor-default`}
+        className={`h-[480px] sm:h-[520px] lg:h-[500px] overflow-hidden flex flex-col rounded-2xl border ${theme.surface} shadow-[0_14px_38px_-12px_rgba(15,23,42,0.14)] dark:shadow-[0_22px_54px_-12px_rgba(0,0,0,0.8)] transition-all duration-300 cursor-pointer lg:cursor-default`}
       >
         <div className={`h-[3px] w-full shrink-0 bg-gradient-to-r ${theme.bar}`} />
         <div className="p-3.5 sm:p-6 lg:px-8 lg:py-6 flex-1 flex flex-col justify-between min-h-0">
@@ -325,7 +314,7 @@ const StackingProjectIsland: React.FC<{
               </p>
             </div>
 
-            {/* Interactive Controls: Live / Architecture Switcher (Desktop/Tablet) + Links + Mobile Expand/Collapse */}
+            {/* Interactive Controls */}
             <div
               className="flex items-center gap-1.5 sm:gap-2 shrink-0"
               onClick={(e) => e.stopPropagation()}
@@ -404,67 +393,21 @@ const StackingProjectIsland: React.FC<{
               <button
                 onClick={() => {
                   sound.playClick();
-                  setExpanded((prev) => !prev);
+                  onExpandMobile(project);
                 }}
                 className="lg:hidden p-1.5 rounded-lg bg-white/90 dark:bg-white/10 border border-slate-200 dark:border-white/15 text-slate-700 dark:text-slate-200"
-                aria-label={expanded ? 'Collapse project details' : 'Expand project details'}
-                title={expanded ? 'Collapse' : 'Expand'}
+                aria-label="Read all project details"
+                title="Expand"
               >
-                {expanded ? <Minimize2 className="w-3.5 h-3.5" /> : <Maximize2 className="w-3.5 h-3.5" />}
+                <Maximize2 className="w-3.5 h-3.5" />
               </button>
             </div>
           </div>
 
-          {/* Mobile Expanded Preview / Specs Switcher (Placed cleanly above preview so Title never crowds) */}
-          {expanded && project.image && (
-            <div
-              className="flex sm:hidden items-center justify-between gap-2 mb-2.5 shrink-0"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <div className="inline-flex items-center p-0.5 rounded-lg bg-slate-200/70 dark:bg-white/10 border border-slate-200/80 dark:border-white/10">
-                <button
-                  onClick={() => {
-                    sound.playClick();
-                    setViewMode('preview');
-                  }}
-                  className={`px-2.5 py-1 rounded-md text-[11px] font-medium flex items-center gap-1 transition-colors ${
-                    viewMode === 'preview'
-                      ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-2xs'
-                      : 'text-slate-500 dark:text-slate-400'
-                  }`}
-                >
-                  <Monitor className="w-3 h-3" />
-                  <span>Preview</span>
-                </button>
-                <button
-                  onClick={() => {
-                    sound.playClick();
-                    setViewMode('arch');
-                  }}
-                  className={`px-2.5 py-1 rounded-md text-[11px] font-medium flex items-center gap-1 transition-colors ${
-                    viewMode === 'arch'
-                      ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-2xs'
-                      : 'text-slate-500 dark:text-slate-400'
-                  }`}
-                >
-                  <Cpu className="w-3 h-3" />
-                  <span>Specs</span>
-                </button>
-              </div>
-              <span className="font-mono text-[10px] text-slate-500 dark:text-slate-400">
-                Scroll inside card ↓
-              </span>
-            </div>
-          )}
-
-          {/* Two-Column Body on Desktop / Preview-First Expandable Body on Phone */}
+          {/* Two-Column Body on Desktop / Preview-First Summary on Phone */}
           <div className="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 gap-3 lg:gap-7 items-center">
             <div className="order-2 lg:order-1 lg:col-span-6 min-w-0 space-y-2 lg:space-y-3 text-left">
-              <p
-                className={`text-slate-700 dark:text-slate-200 text-xs sm:text-[13px] lg:text-[14px] leading-relaxed ${
-                  expanded ? 'line-clamp-none' : 'line-clamp-2 lg:line-clamp-3'
-                }`}
-              >
+              <p className="text-slate-700 dark:text-slate-200 text-xs sm:text-[13px] lg:text-[14px] leading-relaxed line-clamp-2 lg:line-clamp-3">
                 {project.description}
               </p>
 
@@ -472,14 +415,10 @@ const StackingProjectIsland: React.FC<{
                 {project.highlights.map((bullet, i) => (
                   <div
                     key={i}
-                    className={`${
-                      expanded
-                        ? 'flex'
-                        : `${i >= 1 ? 'hidden sm:flex' : 'flex'} ${i >= 2 ? 'sm:hidden lg:flex' : ''}`
-                    } items-start gap-2 text-[11.5px] lg:text-[12.5px] text-slate-700 dark:text-slate-300 leading-snug`}
+                    className={`${i >= 1 ? 'hidden sm:flex' : 'flex'} ${i >= 2 ? 'sm:hidden lg:flex' : ''} items-start gap-2 text-[11.5px] lg:text-[12.5px] text-slate-700 dark:text-slate-300 leading-snug`}
                   >
                     <CheckCircle2 className={`w-3.5 h-3.5 lg:w-4 lg:h-4 shrink-0 mt-0.5 ${theme.check}`} />
-                    <span className={expanded ? '' : 'line-clamp-2'}>{bullet}</span>
+                    <span className="line-clamp-2">{bullet}</span>
                   </div>
                 ))}
               </div>
@@ -489,20 +428,16 @@ const StackingProjectIsland: React.FC<{
                   {project.techStack.map((tech, i) => (
                     <span
                       key={tech}
-                      className={`${
-                        expanded || i < 3 ? 'inline-flex' : 'hidden sm:inline-flex'
-                      } px-2 py-0.5 lg:px-2.5 lg:py-1 rounded-md font-mono text-[10px] lg:text-[11px] font-medium border ${theme.chip}`}
+                      className={`${i < 3 ? 'inline-flex' : 'hidden sm:inline-flex'} px-2 py-0.5 lg:px-2.5 lg:py-1 rounded-md font-mono text-[10px] lg:text-[11px] font-medium border ${theme.chip}`}
                     >
                       {tech}
                     </span>
                   ))}
                 </div>
 
-                {!expanded && (
-                  <span className="lg:hidden font-mono text-[10px] font-semibold text-slate-500 dark:text-slate-400">
-                    Tap to read all {project.highlights.length} points →
-                  </span>
-                )}
+                <span className="lg:hidden font-mono text-[10px] font-semibold text-blue-600 dark:text-blue-400">
+                  Tap for all {project.highlights.length} pts →
+                </span>
               </div>
             </div>
 
@@ -516,8 +451,193 @@ const StackingProjectIsland: React.FC<{
   );
 };
 
+/**
+ * Scroll-Locked Mobile Project Detail Sheet — Background Never Scrolls While Open
+ */
+const MobileProjectInspectorModal: React.FC<{
+  project: ProjectItem | null;
+  onClose: () => void;
+}> = ({ project, onClose }) => {
+  const [viewMode, setViewMode] = useState<'preview' | 'arch'>('preview');
+
+  useEffect(() => {
+    setViewMode('preview');
+  }, [project?.id]);
+
+  useEffect(() => {
+    if (!project) return;
+    const prevHtmlOv = document.documentElement.style.overflow;
+    const prevBodyOv = document.body.style.overflow;
+    document.documentElement.style.overflow = 'hidden';
+    document.body.style.overflow = 'hidden';
+
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.documentElement.style.overflow = prevHtmlOv;
+      document.body.style.overflow = prevBodyOv;
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [project, onClose]);
+
+  return (
+    <AnimatePresence>
+      {project && (() => {
+        const theme = PROJECT_THEMES[project.id] || DEFAULT_PROJECT_THEME;
+        return (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.18 }}
+            onClick={onClose}
+            data-lenis-prevent
+            className="fixed inset-0 z-50 bg-slate-950/55 backdrop-blur-xs flex items-center justify-center p-3.5 sm:p-6 touch-none"
+          >
+            <motion.div
+              initial={{ opacity: 0, y: 20, scale: 0.97 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 16, scale: 0.97 }}
+              transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+              onClick={(e) => e.stopPropagation()}
+              data-lenis-prevent
+              className={`w-full max-w-lg max-h-[86svh] flex flex-col rounded-2xl border overflow-hidden shadow-2xl ${theme.surface} touch-pan-y`}
+            >
+              <div className={`h-[3px] w-full shrink-0 bg-gradient-to-r ${theme.bar}`} />
+
+              {/* Fixed Modal Header */}
+              <div className="px-4 py-3.5 border-b border-slate-200/80 dark:border-white/10 flex items-start justify-between gap-3 shrink-0 text-left">
+                <div className="min-w-0 flex-1">
+                  <span
+                    className={`inline-block font-mono text-[10px] font-semibold uppercase px-2 py-0.5 rounded-md border mb-1 ${theme.badge}`}
+                  >
+                    {project.number} / {project.category}
+                  </span>
+                  <h3 className="font-display font-bold text-xl text-slate-900 dark:text-white tracking-tight">
+                    {project.title}
+                  </h3>
+                  <p className="text-xs text-slate-600 dark:text-slate-300 font-medium mt-0.5">
+                    {project.subtitle}
+                  </p>
+                </div>
+
+                <button
+                  onClick={() => {
+                    sound.playClick();
+                    onClose();
+                  }}
+                  className="p-2 rounded-lg bg-white/90 dark:bg-white/10 border border-slate-200 dark:border-white/15 text-slate-700 dark:text-slate-200 shrink-0"
+                  aria-label="Close project details"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+
+              {/* Isolated Scrollable Body (Background Cannot Scroll!) */}
+              <div
+                data-lenis-prevent
+                className="flex-1 min-h-0 overflow-y-auto overscroll-contain p-4 space-y-4 text-left touch-pan-y"
+              >
+                {project.image && (
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="inline-flex items-center p-0.5 rounded-lg bg-slate-200/70 dark:bg-white/10 border border-slate-200/80 dark:border-white/10">
+                      <button
+                        onClick={() => {
+                          sound.playClick();
+                          setViewMode('preview');
+                        }}
+                        className={`px-2.5 py-1 rounded-md text-[11px] font-medium flex items-center gap-1 transition-colors ${
+                          viewMode === 'preview'
+                            ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-2xs'
+                            : 'text-slate-500 dark:text-slate-400'
+                        }`}
+                      >
+                        <Monitor className="w-3 h-3" />
+                        <span>Preview</span>
+                      </button>
+                      <button
+                        onClick={() => {
+                          sound.playClick();
+                          setViewMode('arch');
+                        }}
+                        className={`px-2.5 py-1 rounded-md text-[11px] font-medium flex items-center gap-1 transition-colors ${
+                          viewMode === 'arch'
+                            ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-2xs'
+                            : 'text-slate-500 dark:text-slate-400'
+                        }`}
+                      >
+                        <Cpu className="w-3 h-3" />
+                        <span>Specs</span>
+                      </button>
+                    </div>
+
+                    <div className="flex items-center gap-1.5">
+                      <a
+                        href={project.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="px-2.5 py-1 rounded-lg bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-medium text-[11px] flex items-center gap-1"
+                      >
+                        <Github className="w-3 h-3" />
+                        <span>GitHub</span>
+                      </a>
+                      {project.liveUrl && (
+                        <a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="px-2.5 py-1 rounded-lg bg-white dark:bg-white/10 border border-slate-200 dark:border-white/15 text-slate-800 dark:text-white font-medium text-[11px] flex items-center gap-1"
+                        >
+                          <Globe className="w-3 h-3 text-blue-600 dark:text-blue-400" />
+                          <span>Live</span>
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                )}
+
+                <ProjectPreviewFrame project={project} mode={viewMode} theme={theme} />
+
+                <p className="text-slate-700 dark:text-slate-200 text-xs sm:text-sm leading-relaxed">
+                  {project.description}
+                </p>
+
+                <div className="space-y-2.5 pt-1">
+                  {project.highlights.map((bullet, i) => (
+                    <div
+                      key={i}
+                      className="flex items-start gap-2.5 text-xs text-slate-700 dark:text-slate-200 leading-relaxed"
+                    >
+                      <CheckCircle2 className={`w-4 h-4 shrink-0 mt-0.5 ${theme.check}`} />
+                      <span>{bullet}</span>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="flex flex-wrap gap-1.5 pt-2 border-t border-slate-200/75 dark:border-white/10">
+                  {project.techStack.map((tech) => (
+                    <span
+                      key={tech}
+                      className={`px-2.5 py-1 rounded-md font-mono text-[10.5px] font-medium border ${theme.chip}`}
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </motion.div>
+          </motion.div>
+        );
+      })()}
+    </AnimatePresence>
+  );
+};
+
 export const ProjectsShowcase: React.FC = () => {
   const [filter, setFilter] = useState<string>('All');
+  const [selectedMobileProject, setSelectedMobileProject] = useState<ProjectItem | null>(null);
   const moreSliderRef = useRef<HTMLDivElement>(null);
 
   const slideMore = (dir: -1 | 1) => {
@@ -569,6 +689,7 @@ export const ProjectsShowcase: React.FC = () => {
               project={project}
               index={index}
               total={flagshipProjects.length}
+              onExpandMobile={setSelectedMobileProject}
             />
           ))}
           {/* Real flow spacer inside content box so sticky Card 5 holds on top of Cards 1–4 before unpinning cleanly */}
@@ -738,6 +859,12 @@ export const ProjectsShowcase: React.FC = () => {
           })}
         </div>
       </div>
+
+      {/* Scroll-Locked Mobile Project Detail Sheet */}
+      <MobileProjectInspectorModal
+        project={selectedMobileProject}
+        onClose={() => setSelectedMobileProject(null)}
+      />
     </section>
   );
 };

@@ -156,7 +156,7 @@ export const EducationAndCerts: React.FC = () => {
           </p>
         </motion.div>
 
-        {/* Mobile 2-Row Sideways Scroll Controls */}
+        {/* Mobile Single-Row Sideways Scroll Controls */}
         <div className="flex items-center justify-between sm:hidden mb-3 px-0.5">
           <span className="text-[11px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">
             Scroll Sideways • {CERTIFICATIONS.length} Credentials
@@ -165,24 +165,24 @@ export const EducationAndCerts: React.FC = () => {
             <button
               onClick={() => slideCerts(-1)}
               className="p-1.5 rounded-lg bg-white/90 dark:bg-white/10 border border-slate-200 dark:border-white/15 text-slate-700 dark:text-slate-200"
-              aria-label="Previous Credentials Page"
+              aria-label="Previous Credential"
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
             <button
               onClick={() => slideCerts(1)}
               className="p-1.5 rounded-lg bg-white/90 dark:bg-white/10 border border-slate-200 dark:border-white/15 text-slate-700 dark:text-slate-200"
-              aria-label="Next Credentials Page"
+              aria-label="Next Credential"
             >
               <ChevronRight className="w-4 h-4" />
             </button>
           </div>
         </div>
 
-        {/* 2-Row Full-Width Sideways Snap Grid on Phone / Symmetrical 3x2 Grid on Desktop */}
+        {/* Single-Row Full-Width Sideways Snap Carousel on Phone / Symmetrical 3x2 Grid on Desktop */}
         <div
           ref={certsSliderRef}
-          className="grid grid-rows-2 grid-flow-col auto-cols-[100%] gap-3.5 overflow-x-auto snap-x snap-mandatory no-scrollbar sm:overflow-visible sm:grid-rows-none sm:grid-flow-row sm:auto-cols-auto sm:grid-cols-2 lg:grid-cols-3 sm:gap-5 items-stretch text-left"
+          className="flex overflow-x-auto snap-x snap-mandatory gap-4 no-scrollbar sm:overflow-visible sm:grid sm:grid-cols-2 lg:grid-cols-3 sm:gap-5 items-stretch text-left"
         >
           {CERTIFICATIONS.map((cert, idx) => {
             const style = ISSUER_STYLES[cert.issuer] || ISSUER_STYLES['Infosys Springboard'];
@@ -197,7 +197,7 @@ export const EducationAndCerts: React.FC = () => {
                   delay: idx * 0.04,
                   ease: [0.16, 1, 0.3, 1],
                 }}
-                className="h-full flex snap-start min-w-0"
+                className="w-full sm:w-auto shrink-0 snap-center h-full flex min-w-0"
               >
                 <TiltIsland
                   intensity={5}

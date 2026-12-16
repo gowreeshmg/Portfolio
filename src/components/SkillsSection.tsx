@@ -165,8 +165,8 @@ export const SkillsSection: React.FC = () => {
         </div>
       </motion.div>
 
-      {/* Mobile 2-Row Sideways Scroll Controls */}
-      {visibleCategories.length > 2 && (
+      {/* Mobile Single-Row Sideways Scroll Controls */}
+      {visibleCategories.length > 1 && (
         <div className="flex items-center justify-between sm:hidden mb-3 px-0.5">
           <span className="text-[11px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">
             Scroll Sideways • {visibleCategories.length} Domains
@@ -175,14 +175,14 @@ export const SkillsSection: React.FC = () => {
             <button
               onClick={() => slideSkills(-1)}
               className="p-1.5 rounded-lg bg-white/90 dark:bg-white/10 border border-slate-200 dark:border-white/15 text-slate-700 dark:text-slate-200"
-              aria-label="Previous Skill Page"
+              aria-label="Previous Skill Domain"
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
             <button
               onClick={() => slideSkills(1)}
               className="p-1.5 rounded-lg bg-white/90 dark:bg-white/10 border border-slate-200 dark:border-white/15 text-slate-700 dark:text-slate-200"
-              aria-label="Next Skill Page"
+              aria-label="Next Skill Domain"
             >
               <ChevronRight className="w-4 h-4" />
             </button>
@@ -190,15 +190,11 @@ export const SkillsSection: React.FC = () => {
         </div>
       )}
 
-      {/* 2-Row Full-Width Sideways Snap Grid on Phone / 3x2 Grid on Desktop */}
+      {/* Single-Row Full-Width Sideways Snap Carousel on Phone / 3x2 Grid on Desktop */}
       <motion.div
         ref={skillsSliderRef}
         layout
-        className={`grid ${
-          visibleCategories.length > 1
-            ? 'grid-rows-2 grid-flow-col auto-cols-[100%] gap-3.5 overflow-x-auto snap-x snap-mandatory no-scrollbar'
-            : 'grid-cols-1 gap-4'
-        } sm:overflow-visible sm:grid-rows-none sm:grid-flow-row sm:auto-cols-auto sm:grid-cols-2 lg:grid-cols-3 sm:gap-5 text-left items-stretch`}
+        className="flex overflow-x-auto snap-x snap-mandatory gap-4 no-scrollbar sm:overflow-visible sm:grid sm:grid-cols-2 lg:grid-cols-3 sm:gap-5 text-left items-stretch"
       >
         <AnimatePresence mode="popLayout">
           {visibleCategories.map((cat, idx) => {
@@ -211,7 +207,7 @@ export const SkillsSection: React.FC = () => {
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.94 }}
                 transition={{ duration: 0.35, delay: idx * 0.03, ease: [0.16, 1, 0.3, 1] }}
-                className="min-w-0 snap-start flex"
+                className="w-full sm:w-auto shrink-0 snap-center min-w-0 flex"
               >
                 <TiltIsland
                   intensity={5}
