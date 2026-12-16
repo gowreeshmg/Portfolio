@@ -96,9 +96,9 @@ export const App: React.FC = () => {
 
       {/* Scrollable Architectural Content Flow */}
       <main className="relative z-10">
-        {/* Full First-Screen Landing Frame: Navbar Spacer + Equal Hero Islands + Bottom Tech Ticker */}
-        <div className="relative lg:min-h-[100svh] lg:flex lg:flex-col lg:justify-between">
-          <div className="lg:flex-1 lg:flex lg:items-center">
+        {/* Full First-Screen Landing Frame on Phone & Desktop: Navbar Spacer + Equal Hero Islands + Bottom Tech Ticker */}
+        <div className="relative min-h-[100svh] flex flex-col justify-between">
+          <div className="flex-1 flex items-center">
             <Hero onOpenResume={() => setResumeOpen(true)} />
           </div>
           <KineticTicker />

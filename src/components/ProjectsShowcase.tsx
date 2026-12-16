@@ -182,12 +182,12 @@ const ProjectPreviewFrame: React.FC<{
           )}
         </div>
 
-        <div className="relative aspect-[16/9] lg:aspect-[16/10] max-h-[155px] sm:max-h-[190px] lg:max-h-none w-full overflow-hidden bg-slate-100 dark:bg-slate-950">
+        <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-100 dark:bg-slate-950">
           <img
             src={project.image}
             alt={`${project.title} live interface`}
             loading="lazy"
-            className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover/frame:scale-[1.03]"
+            className="w-full h-full object-contain transition-transform duration-700 ease-out group-hover/frame:scale-[1.02]"
           />
         </div>
       </div>
@@ -268,7 +268,7 @@ const StackingProjectIsland: React.FC<{
       ref={cardRef}
       style={
         {
-          '--stack-top-mobile': `${72 + index * 10}px`,
+          '--stack-top-mobile': `${148 + index * 8}px`,
           '--stack-top-desktop': `${194 + index * 14}px`,
           zIndex: 10 + index,
         } as React.CSSProperties
@@ -277,12 +277,12 @@ const StackingProjectIsland: React.FC<{
     >
       <motion.div
         style={{ scale }}
-        className={`h-[505px] sm:h-[520px] lg:h-[500px] flex flex-col rounded-2xl overflow-hidden border ${theme.surface} shadow-[0_14px_38px_-12px_rgba(15,23,42,0.14)] dark:shadow-[0_22px_54px_-12px_rgba(0,0,0,0.8)] transition-shadow duration-300`}
+        className={`h-[480px] sm:h-[520px] lg:h-[500px] flex flex-col rounded-2xl overflow-hidden border ${theme.surface} shadow-[0_14px_38px_-12px_rgba(15,23,42,0.14)] dark:shadow-[0_22px_54px_-12px_rgba(0,0,0,0.8)] transition-shadow duration-300`}
       >
         <div className={`h-[3px] w-full shrink-0 bg-gradient-to-r ${theme.bar}`} />
-        <div className="p-4 sm:p-6 lg:px-8 lg:py-6 flex-1 flex flex-col justify-between min-h-0">
+        <div className="p-3.5 sm:p-6 lg:px-8 lg:py-6 flex-1 flex flex-col justify-between min-h-0">
           {/* Top Bar */}
-          <div className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-4 pb-3 lg:pb-3.5 border-b border-slate-200/80 dark:border-white/10 mb-3 lg:mb-4 shrink-0">
+          <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-4 pb-2.5 lg:pb-3.5 border-b border-slate-200/80 dark:border-white/10 mb-2.5 lg:mb-4 shrink-0">
             <div className="text-left min-w-0 flex-1">
               <div className="flex items-center gap-2 mb-1">
                 <span
@@ -381,11 +381,11 @@ const StackingProjectIsland: React.FC<{
                 {project.description}
               </p>
 
-              <div className="space-y-1.5 pt-0.5">
+              <div className="space-y-1 pt-0.5">
                 {project.highlights.map((bullet, i) => (
                   <div
                     key={i}
-                    className={`${i >= 2 ? 'hidden lg:flex' : 'flex'} items-start gap-2 text-[11px] lg:text-[12.5px] text-slate-700 dark:text-slate-300 leading-snug`}
+                    className={`${i >= 1 ? 'hidden sm:flex' : 'flex'} ${i >= 2 ? 'sm:hidden lg:flex' : ''} items-start gap-2 text-[11px] lg:text-[12.5px] text-slate-700 dark:text-slate-300 leading-snug`}
                   >
                     <CheckCircle2 className={`w-3.5 h-3.5 lg:w-4 lg:h-4 shrink-0 mt-0.5 ${theme.check}`} />
                     <span className="line-clamp-2">{bullet}</span>
@@ -397,7 +397,7 @@ const StackingProjectIsland: React.FC<{
                 {project.techStack.map((tech, i) => (
                   <span
                     key={tech}
-                    className={`${i >= 4 ? 'hidden sm:inline-flex' : 'inline-flex'} px-2 py-0.5 lg:px-2.5 lg:py-1 rounded-md font-mono text-[10px] lg:text-[11px] font-medium border ${theme.chip}`}
+                    className={`${i >= 3 ? 'hidden sm:inline-flex' : 'inline-flex'} px-2 py-0.5 lg:px-2.5 lg:py-1 rounded-md font-mono text-[10px] lg:text-[11px] font-medium border ${theme.chip}`}
                   >
                     {tech}
                   </span>
@@ -430,43 +430,28 @@ export const ProjectsShowcase: React.FC = () => {
   const moreCategories = ['All', 'Web & UI/UX', 'Interactive & Games'];
 
   return (
-    <section id="projects" className="relative py-20 sm:py-24 px-4 sm:px-8 max-w-6xl mx-auto">
-      {/* Mobile Architectural Header (< lg) */}
-      <div className="lg:hidden pb-5 mb-8 border-b border-slate-300/65 dark:border-white/10 text-left flex flex-col gap-3">
-        <div>
-          <span className="font-mono text-xs font-semibold uppercase tracking-widest text-violet-600 dark:text-violet-400">
-            01 / Featured Work &amp; Repositories
-          </span>
-          <h2 className="font-display font-bold text-3xl sm:text-4xl text-slate-900 dark:text-white tracking-tight mt-1">
-            Projects &amp; Live Interfaces
-          </h2>
-        </div>
-        <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-          Scroll to snap each flagship project smoothly over the previous card.
-        </p>
-      </div>
-
-      {/* Desktop Sticky Stage: Heading & Card 5 Unpin at the Exact Same Pixel (750 - 178 = 572px) */}
-      <div className="relative lg:pt-[116px]">
-        {/* Synchronized Desktop Sticky Heading Rail */}
-        <div className="hidden lg:block lg:absolute lg:inset-x-0 lg:top-0 lg:bottom-[572px] lg:z-20 pointer-events-none">
-          <div className="sticky top-[82px] h-[96px] pointer-events-auto pb-4 border-b border-slate-300/65 dark:border-white/10 text-left flex items-end justify-between gap-4 bg-[#F3F2FA]/92 dark:bg-[#0B0B15]/92 backdrop-blur-md">
+    <section id="projects" className="relative py-16 sm:py-24 px-4 sm:px-8 max-w-6xl mx-auto">
+      {/* Unified Sticky Stage (Phone & Desktop): Header Stays Pinned Above Stacking Cards & Unpins in Sync with Card 5 */}
+      <div className="relative pt-[90px] lg:pt-[116px]">
+        {/* Synchronized Sticky Heading Rail (bottom offsets: Mobile 662 - 142 = 520px | Desktop 750 - 178 = 572px) */}
+        <div className="block absolute inset-x-0 top-0 bottom-[520px] lg:bottom-[572px] z-20 pointer-events-none">
+          <div className="sticky top-[66px] lg:top-[82px] h-[76px] lg:h-[96px] pointer-events-auto pb-3 lg:pb-4 border-b border-slate-300/65 dark:border-white/10 text-left flex items-end justify-between gap-4 bg-[#F3F2FA]/92 dark:bg-[#0B0B15]/92 backdrop-blur-md">
             <div>
-              <span className="font-mono text-xs font-semibold uppercase tracking-widest text-violet-600 dark:text-violet-400">
+              <span className="font-mono text-[10.5px] sm:text-xs font-semibold uppercase tracking-widest text-violet-600 dark:text-violet-400">
                 01 / Featured Work &amp; Repositories
               </span>
-              <h2 className="font-display font-bold text-4xl xl:text-5xl text-slate-900 dark:text-white tracking-tight mt-1">
+              <h2 className="font-display font-bold text-2xl sm:text-4xl xl:text-5xl text-slate-900 dark:text-white tracking-tight mt-0.5 sm:mt-1">
                 Projects &amp; Live Interfaces
               </h2>
             </div>
-            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 max-w-sm leading-relaxed pb-0.5">
+            <p className="hidden lg:block text-xs sm:text-sm text-slate-600 dark:text-slate-300 max-w-sm leading-relaxed pb-0.5">
               Scroll to step through the 5 flagship systems, or toggle <span className="font-mono text-slate-900 dark:text-white">Specs</span> to inspect pipeline architecture.
             </p>
           </div>
         </div>
 
-        {/* Flagship 5-Card Scroll-Stacking Deck (real content spacer holds Card 5 cleanly; content-box ends in sync with Heading rail) */}
-        <div className="space-y-8 sm:space-y-12 lg:space-y-16 pb-10 lg:pb-0">
+        {/* Flagship 5-Card Scroll-Stacking Deck (real flow spacer holds Card 5 cleanly on Phone & Desktop) */}
+        <div className="space-y-8 sm:space-y-12 lg:space-y-16">
           {flagshipProjects.map((project, index) => (
             <StackingProjectIsland
               key={project.id}
@@ -476,13 +461,13 @@ export const ProjectsShowcase: React.FC = () => {
             />
           ))}
           {/* Real flow spacer inside content box so sticky Card 5 holds on top of Cards 1–4 before unpinning cleanly */}
-          <div className="hidden lg:block lg:h-[240px]" aria-hidden="true" />
+          <div className="h-[180px] lg:h-[240px]" aria-hidden="true" />
         </div>
       </div>
 
       {/* Additional GitHub Repositories */}
       <div className="mt-14 sm:mt-16 pt-10 sm:pt-12 border-t border-slate-300/65 dark:border-white/10">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 sm:mb-10 text-left">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6 sm:mb-10 text-left">
           <div>
             <span className="font-mono text-xs font-semibold uppercase tracking-widest text-sky-600 dark:text-sky-400">
               Additional Explorations
@@ -495,7 +480,7 @@ export const ProjectsShowcase: React.FC = () => {
             </p>
           </div>
 
-          <div className="flex items-center gap-1 p-1 rounded-xl bg-white/80 dark:bg-white/5 border border-slate-200/85 dark:border-white/10 overflow-x-auto no-scrollbar">
+          <div className="flex items-center justify-between md:justify-start gap-1 p-1 rounded-xl bg-white/80 dark:bg-white/5 border border-slate-200/85 dark:border-white/10 overflow-x-auto no-scrollbar w-full md:w-auto">
             {moreCategories.map((cat) => {
               const active = filter === cat;
               return (
@@ -505,7 +490,7 @@ export const ProjectsShowcase: React.FC = () => {
                     sound.playClick();
                     setFilter(cat);
                   }}
-                  className={`relative shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-medium transition-colors ${
+                  className={`relative shrink-0 px-2.5 sm:px-3.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-medium transition-colors whitespace-nowrap text-center ${
                     active
                       ? 'text-white dark:text-slate-900'
                       : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
@@ -525,16 +510,8 @@ export const ProjectsShowcase: React.FC = () => {
           </div>
         </div>
 
-        <div className="flex items-center justify-between md:hidden mb-3 px-1">
-          <span className="text-[11px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">
-            Swipe Repositories
-          </span>
-          <span className="text-[11px] font-mono text-sky-600 dark:text-sky-400 font-semibold">
-            {filteredMore.length} cards →
-          </span>
-        </div>
-
-        <div className="flex overflow-x-auto snap-x snap-mandatory gap-4 -mx-4 px-4 pb-4 no-scrollbar md:mx-0 md:px-0 md:pb-0 md:grid md:grid-cols-2 md:gap-6 text-left items-stretch">
+        {/* Clean 100%-Aligned Single-Column on Phone / 2-Column on Desktop (No Cropped Side Bleed) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 text-left items-stretch">
           {filteredMore.map((project, idx) => {
             const isGame = project.category === 'Interactive & Games';
             const cardTint = isGame
@@ -548,10 +525,7 @@ export const ProjectsShowcase: React.FC = () => {
               : 'text-sky-700 dark:text-sky-300';
 
             return (
-              <div
-                key={project.id}
-                className="w-[85vw] sm:w-[70vw] md:w-auto shrink-0 snap-center flex"
-              >
+              <div key={project.id} className="flex w-full">
                 <TiltIsland
                   intensity={5}
                   delay={idx * 0.05}

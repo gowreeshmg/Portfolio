@@ -145,20 +145,10 @@ export const SkillsSection: React.FC = () => {
         </div>
       </motion.div>
 
-      {/* Mobile Swipe Hint */}
-      <div className="flex items-center justify-between sm:hidden mb-3 px-1">
-        <span className="text-[11px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">
-          Swipe Skill Domains
-        </span>
-        <span className="text-[11px] font-mono text-emerald-700 dark:text-emerald-400 font-semibold">
-          {visibleCategories.length} cards →
-        </span>
-      </div>
-
-      {/* Horizontal Snap Deck on Phone / 3-Column Tilt Grid on Desktop */}
+      {/* Full-Width Aligned Grid on Phone & Desktop */}
       <motion.div
         layout
-        className="flex overflow-x-auto snap-x snap-mandatory gap-4 -mx-4 px-4 pb-3 no-scrollbar sm:mx-0 sm:px-0 sm:pb-0 sm:grid sm:grid-cols-2 lg:grid-cols-3 sm:gap-5 text-left items-stretch"
+        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 text-left items-stretch"
       >
         <AnimatePresence mode="popLayout">
           {visibleCategories.map((cat, idx) => {
@@ -171,7 +161,7 @@ export const SkillsSection: React.FC = () => {
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.94 }}
                 transition={{ duration: 0.35, delay: idx * 0.03, ease: [0.16, 1, 0.3, 1] }}
-                className="w-[82vw] sm:w-auto shrink-0 snap-center min-w-0 flex"
+                className="min-w-0 flex"
               >
                 <TiltIsland
                   intensity={5}
