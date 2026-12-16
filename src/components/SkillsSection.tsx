@@ -1,6 +1,16 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Code2, Layout, Brain, Eye, Database, Cloud, Check } from 'lucide-react';
+import {
+  Code2,
+  Layout,
+  Brain,
+  Eye,
+  Database,
+  Cloud,
+  Check,
+  ChevronLeft,
+  ChevronRight,
+} from 'lucide-react';
 import { SKILL_CATEGORIES } from '../data/portfolioData';
 import { TiltIsland } from './ui/TiltIsland';
 import { sound } from '../utils/audio';
@@ -64,11 +74,21 @@ const CATEGORY_THEMES: Record<
 
 export const SkillsSection: React.FC = () => {
   const [selected, setSelected] = useState<string>('all');
+  const skillsSliderRef = useRef<HTMLDivElement>(null);
 
   const visibleCategories =
     selected === 'all'
       ? SKILL_CATEGORIES
       : SKILL_CATEGORIES.filter((c) => c.id === selected);
+
+  const slideSkills = (dir: -1 | 1) => {
+    sound.playClick();
+    if (!skillsSliderRef.current) return;
+    skillsSliderRef.current.scrollBy({
+      left: dir * skillsSliderRef.current.clientWidth,
+      behavior: 'smooth',
+    });
+  };
 
   return (
     <section id="skills" className="relative py-20 sm:py-28 px-4 sm:px-8 max-w-6xl mx-auto">
@@ -145,10 +165,40 @@ export const SkillsSection: React.FC = () => {
         </div>
       </motion.div>
 
-      {/* Full-Width Aligned Grid on Phone & Desktop */}
+      {/* Mobile 2-Row Sideways Scroll Controls */}
+      {visibleCategories.length > 2 && (
+        <div className="flex items-center justify-between sm:hidden mb-3 px-0.5">
+          <span className="text-[11px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            Scroll Sideways • {visibleCategories.length} Domains
+          </span>
+          <div className="flex items-center gap-1.5">
+            <button
+              onClick={() => slideSkills(-1)}
+              className="p-1.5 rounded-lg bg-white/90 dark:bg-white/10 border border-slate-200 dark:border-white/15 text-slate-700 dark:text-slate-200"
+              aria-label="Previous Skill Page"
+            >
+              <ChevronLeft className="w-4 h-4" />
+            </button>
+            <button
+              onClick={() => slideSkills(1)}
+              className="p-1.5 rounded-lg bg-white/90 dark:bg-white/10 border border-slate-200 dark:border-white/15 text-slate-700 dark:text-slate-200"
+              aria-label="Next Skill Page"
+            >
+              <ChevronRight className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* 2-Row Full-Width Sideways Snap Grid on Phone / 3x2 Grid on Desktop */}
       <motion.div
+        ref={skillsSliderRef}
         layout
-        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 text-left items-stretch"
+        className={`grid ${
+          visibleCategories.length > 1
+            ? 'grid-rows-2 grid-flow-col auto-cols-[100%] gap-3.5 overflow-x-auto snap-x snap-mandatory no-scrollbar'
+            : 'grid-cols-1 gap-4'
+        } sm:overflow-visible sm:grid-rows-none sm:grid-flow-row sm:auto-cols-auto sm:grid-cols-2 lg:grid-cols-3 sm:gap-5 text-left items-stretch`}
       >
         <AnimatePresence mode="popLayout">
           {visibleCategories.map((cat, idx) => {
@@ -161,7 +211,7 @@ export const SkillsSection: React.FC = () => {
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.94 }}
                 transition={{ duration: 0.35, delay: idx * 0.03, ease: [0.16, 1, 0.3, 1] }}
-                className="min-w-0 flex"
+                className="min-w-0 snap-start flex"
               >
                 <TiltIsland
                   intensity={5}
