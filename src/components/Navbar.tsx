@@ -54,7 +54,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   return (
     <header className="fixed top-0 inset-x-0 z-40 px-3 sm:px-8 pt-3 sm:pt-4 pointer-events-none">
-      <div className="max-w-6xl mx-auto pointer-events-auto">
+      <div className="max-w-[1240px] mx-auto pointer-events-auto">
         <div className="relative island-surface rounded-2xl px-3.5 sm:px-5 py-2 sm:py-2.5 flex items-center justify-between overflow-hidden">
           {/* Scroll Progress Hairline */}
           <motion.div
