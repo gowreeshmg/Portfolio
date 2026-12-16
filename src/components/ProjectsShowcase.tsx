@@ -16,6 +16,7 @@ import { sound } from '../utils/audio';
 
 interface ProjectTheme {
   surface: string;
+  bar: string;
   accentText: string;
   badge: string;
   check: string;
@@ -26,6 +27,7 @@ const PROJECT_THEMES: Record<string, ProjectTheme> = {
   'coca-cola': {
     surface:
       'bg-[#FCF7F7] dark:bg-[#190D10] border-rose-200/90 dark:border-rose-500/25',
+    bar: 'from-rose-600 via-red-500 to-amber-500',
     accentText: 'text-rose-700 dark:text-rose-300',
     badge:
       'text-rose-700 dark:text-rose-300 bg-rose-100/75 dark:bg-rose-500/15 border-rose-200/80 dark:border-rose-500/25',
@@ -35,6 +37,7 @@ const PROJECT_THEMES: Record<string, ProjectTheme> = {
   retinascan: {
     surface:
       'bg-[#F5FBF8] dark:bg-[#091815] border-emerald-200/90 dark:border-emerald-500/25',
+    bar: 'from-emerald-600 via-teal-500 to-cyan-500',
     accentText: 'text-emerald-700 dark:text-emerald-300',
     badge:
       'text-emerald-700 dark:text-emerald-300 bg-emerald-100/75 dark:bg-emerald-500/15 border-emerald-200/80 dark:border-emerald-500/25',
@@ -44,6 +47,7 @@ const PROJECT_THEMES: Record<string, ProjectTheme> = {
   neurosense: {
     surface:
       'bg-[#F7F6FC] dark:bg-[#130F21] border-violet-200/90 dark:border-violet-500/25',
+    bar: 'from-violet-600 via-indigo-500 to-fuchsia-500',
     accentText: 'text-violet-700 dark:text-violet-300',
     badge:
       'text-violet-700 dark:text-violet-300 bg-violet-100/75 dark:bg-violet-500/15 border-violet-200/80 dark:border-violet-500/25',
@@ -53,6 +57,7 @@ const PROJECT_THEMES: Record<string, ProjectTheme> = {
   'kalyan-jewellers': {
     surface:
       'bg-[#FCF9F0] dark:bg-[#1A1409] border-amber-200/95 dark:border-amber-500/25',
+    bar: 'from-amber-500 via-yellow-500 to-orange-500',
     accentText: 'text-amber-800 dark:text-amber-300',
     badge:
       'text-amber-800 dark:text-amber-300 bg-amber-100/80 dark:bg-amber-500/15 border-amber-300/75 dark:border-amber-500/25',
@@ -62,6 +67,7 @@ const PROJECT_THEMES: Record<string, ProjectTheme> = {
   crashvision: {
     surface:
       'bg-[#F5F8FD] dark:bg-[#0B1525] border-blue-200/90 dark:border-blue-500/25',
+    bar: 'from-blue-600 via-sky-500 to-cyan-500',
     accentText: 'text-blue-700 dark:text-blue-300',
     badge:
       'text-blue-700 dark:text-blue-300 bg-blue-100/75 dark:bg-blue-500/15 border-blue-200/80 dark:border-blue-500/25',
@@ -263,7 +269,7 @@ const StackingProjectIsland: React.FC<{
       style={
         {
           '--stack-top-mobile': `${72 + index * 10}px`,
-          '--stack-top-desktop': `${84 + index * 18}px`,
+          '--stack-top-desktop': `${194 + index * 14}px`,
           zIndex: 10 + index,
         } as React.CSSProperties
       }
@@ -271,11 +277,12 @@ const StackingProjectIsland: React.FC<{
     >
       <motion.div
         style={{ scale }}
-        className={`h-[505px] sm:h-[530px] lg:h-[545px] flex flex-col rounded-2xl overflow-hidden border ${theme.surface} shadow-[0_14px_38px_-12px_rgba(15,23,42,0.14)] dark:shadow-[0_22px_54px_-12px_rgba(0,0,0,0.8)] transition-shadow duration-300`}
+        className={`h-[505px] sm:h-[520px] lg:h-[500px] flex flex-col rounded-2xl overflow-hidden border ${theme.surface} shadow-[0_14px_38px_-12px_rgba(15,23,42,0.14)] dark:shadow-[0_22px_54px_-12px_rgba(0,0,0,0.8)] transition-shadow duration-300`}
       >
-        <div className="p-4 sm:p-6 lg:p-8 flex-1 flex flex-col justify-between min-h-0">
+        <div className={`h-[3px] w-full shrink-0 bg-gradient-to-r ${theme.bar}`} />
+        <div className="p-4 sm:p-6 lg:px-8 lg:py-6 flex-1 flex flex-col justify-between min-h-0">
           {/* Top Bar */}
-          <div className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-4 pb-3 lg:pb-4 border-b border-slate-200/80 dark:border-white/10 mb-3 lg:mb-5 shrink-0">
+          <div className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-4 pb-3 lg:pb-3.5 border-b border-slate-200/80 dark:border-white/10 mb-3 lg:mb-4 shrink-0">
             <div className="text-left min-w-0 flex-1">
               <div className="flex items-center gap-2 mb-1">
                 <span
@@ -423,42 +430,58 @@ export const ProjectsShowcase: React.FC = () => {
   const moreCategories = ['All', 'Web & UI/UX', 'Interactive & Games'];
 
   return (
-    <section id="projects" className="relative py-20 sm:py-28 px-4 sm:px-8 max-w-6xl mx-auto">
-      {/* Architectural Left-Aligned Editorial Header (Directly on Canvas) */}
-      <motion.div
-        initial={{ opacity: 0, y: 18 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.3 }}
-        transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-        className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 mb-10 sm:mb-12 border-b border-slate-300/65 dark:border-white/10 text-left"
-      >
+    <section id="projects" className="relative py-20 sm:py-24 px-4 sm:px-8 max-w-6xl mx-auto">
+      {/* Mobile Architectural Header (< lg) */}
+      <div className="lg:hidden pb-5 mb-8 border-b border-slate-300/65 dark:border-white/10 text-left flex flex-col gap-3">
         <div>
           <span className="font-mono text-xs font-semibold uppercase tracking-widest text-violet-600 dark:text-violet-400">
             01 / Featured Work &amp; Repositories
           </span>
-          <h2 className="font-display font-bold text-3xl sm:text-5xl text-slate-900 dark:text-white tracking-tight mt-1.5">
+          <h2 className="font-display font-bold text-3xl sm:text-4xl text-slate-900 dark:text-white tracking-tight mt-1">
             Projects &amp; Live Interfaces
           </h2>
         </div>
-        <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 max-w-sm leading-relaxed">
-          Scroll to step through the 5 flagship systems, or toggle <span className="font-mono text-slate-900 dark:text-white">Specs</span> to inspect pipeline architecture.
+        <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+          Scroll to snap each flagship project smoothly over the previous card.
         </p>
-      </motion.div>
+      </div>
 
-      {/* Flagship 5-Card Scroll-Stacking Deck (Sticky & Snapping on Both Phone and Desktop) */}
-      <div className="space-y-8 sm:space-y-12 lg:space-y-16 pb-6">
-        {flagshipProjects.map((project, index) => (
-          <StackingProjectIsland
-            key={project.id}
-            project={project}
-            index={index}
-            total={flagshipProjects.length}
-          />
-        ))}
+      {/* Desktop Sticky Stage: Heading & Card 5 Unpin at the Exact Same Pixel (750 - 178 = 572px) */}
+      <div className="relative lg:pt-[116px]">
+        {/* Synchronized Desktop Sticky Heading Rail */}
+        <div className="hidden lg:block lg:absolute lg:inset-x-0 lg:top-0 lg:bottom-[572px] lg:z-20 pointer-events-none">
+          <div className="sticky top-[82px] h-[96px] pointer-events-auto pb-4 border-b border-slate-300/65 dark:border-white/10 text-left flex items-end justify-between gap-4 bg-[#F3F2FA]/92 dark:bg-[#0B0B15]/92 backdrop-blur-md">
+            <div>
+              <span className="font-mono text-xs font-semibold uppercase tracking-widest text-violet-600 dark:text-violet-400">
+                01 / Featured Work &amp; Repositories
+              </span>
+              <h2 className="font-display font-bold text-4xl xl:text-5xl text-slate-900 dark:text-white tracking-tight mt-1">
+                Projects &amp; Live Interfaces
+              </h2>
+            </div>
+            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 max-w-sm leading-relaxed pb-0.5">
+              Scroll to step through the 5 flagship systems, or toggle <span className="font-mono text-slate-900 dark:text-white">Specs</span> to inspect pipeline architecture.
+            </p>
+          </div>
+        </div>
+
+        {/* Flagship 5-Card Scroll-Stacking Deck (real content spacer holds Card 5 cleanly; content-box ends in sync with Heading rail) */}
+        <div className="space-y-8 sm:space-y-12 lg:space-y-16 pb-10 lg:pb-0">
+          {flagshipProjects.map((project, index) => (
+            <StackingProjectIsland
+              key={project.id}
+              project={project}
+              index={index}
+              total={flagshipProjects.length}
+            />
+          ))}
+          {/* Real flow spacer inside content box so sticky Card 5 holds on top of Cards 1–4 before unpinning cleanly */}
+          <div className="hidden lg:block lg:h-[240px]" aria-hidden="true" />
+        </div>
       </div>
 
       {/* Additional GitHub Repositories */}
-      <div className="mt-20 sm:mt-24 pt-10 sm:pt-12 border-t border-slate-300/65 dark:border-white/10">
+      <div className="mt-14 sm:mt-16 pt-10 sm:pt-12 border-t border-slate-300/65 dark:border-white/10">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 sm:mb-10 text-left">
           <div>
             <span className="font-mono text-xs font-semibold uppercase tracking-widest text-sky-600 dark:text-sky-400">
@@ -517,6 +540,9 @@ export const ProjectsShowcase: React.FC = () => {
             const cardTint = isGame
               ? 'bg-[#FCF7F9] dark:bg-[#190F17] border-rose-200/80 dark:border-rose-400/20'
               : 'bg-[#F5F9FC] dark:bg-[#0C1625] border-sky-200/80 dark:border-sky-400/20';
+            const topBar = isGame
+              ? 'from-rose-500 via-pink-500 to-violet-500'
+              : 'from-sky-500 via-blue-500 to-indigo-500';
             const catBadge = isGame
               ? 'text-rose-700 dark:text-rose-300'
               : 'text-sky-700 dark:text-sky-300';
@@ -529,8 +555,10 @@ export const ProjectsShowcase: React.FC = () => {
                 <TiltIsland
                   intensity={5}
                   delay={idx * 0.05}
-                  className={`p-4 sm:p-6 flex flex-col justify-between h-full w-full ${cardTint}`}
+                  className={`p-0 flex flex-col justify-between h-full w-full ${cardTint}`}
                 >
+                  <div className={`h-[3px] w-full bg-gradient-to-r ${topBar}`} />
+                  <div className="p-4 sm:p-6 flex flex-col justify-between flex-1 space-y-4">
                   <div className="space-y-4">
                     <ProjectPreviewFrame project={project} />
 
@@ -591,6 +619,7 @@ export const ProjectsShowcase: React.FC = () => {
                         </a>
                       )}
                     </div>
+                  </div>
                   </div>
                 </TiltIsland>
               </div>

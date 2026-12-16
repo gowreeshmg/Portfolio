@@ -16,40 +16,46 @@ const CATEGORY_ICONS: Record<string, React.ReactNode> = {
 
 const CATEGORY_THEMES: Record<
   string,
-  { surface: string; iconBg: string; check: string; chip: string }
+  { surface: string; bar: string; iconBg: string; check: string; chip: string }
 > = {
   languages: {
     surface: 'bg-[#F7F9FC] dark:bg-[#0E1523] border-slate-200/90 dark:border-blue-400/20',
+    bar: 'from-slate-700 via-blue-600 to-indigo-500',
     iconBg: 'bg-blue-50 dark:bg-blue-500/15 border-blue-200/80 dark:border-blue-400/25',
     check: 'text-blue-600 dark:text-blue-400',
     chip: 'bg-white/95 dark:bg-white/[0.06] border-slate-200/80 dark:border-white/10',
   },
   frontend: {
     surface: 'bg-[#F5F9FC] dark:bg-[#0C1625] border-sky-200/85 dark:border-sky-400/20',
+    bar: 'from-sky-500 via-blue-500 to-cyan-500',
     iconBg: 'bg-sky-50 dark:bg-sky-500/15 border-sky-200/80 dark:border-sky-400/25',
     check: 'text-sky-600 dark:text-sky-400',
     chip: 'bg-white/95 dark:bg-white/[0.06] border-sky-200/70 dark:border-white/10',
   },
   ml: {
     surface: 'bg-[#F7F6FC] dark:bg-[#130F22] border-indigo-200/85 dark:border-indigo-400/20',
+    bar: 'from-indigo-600 via-violet-500 to-purple-500',
     iconBg: 'bg-indigo-50 dark:bg-indigo-500/15 border-indigo-200/80 dark:border-indigo-400/25',
     check: 'text-indigo-600 dark:text-indigo-400',
     chip: 'bg-white/95 dark:bg-white/[0.06] border-indigo-200/70 dark:border-white/10',
   },
   cv: {
     surface: 'bg-[#F5FBF8] dark:bg-[#091815] border-emerald-200/85 dark:border-emerald-400/20',
+    bar: 'from-emerald-600 via-teal-500 to-green-500',
     iconBg: 'bg-emerald-50 dark:bg-emerald-500/15 border-emerald-200/80 dark:border-emerald-400/25',
     check: 'text-emerald-600 dark:text-emerald-400',
     chip: 'bg-white/95 dark:bg-white/[0.06] border-emerald-200/70 dark:border-white/10',
   },
   backend: {
     surface: 'bg-[#FCF9F1] dark:bg-[#19140B] border-amber-200/85 dark:border-amber-400/20',
+    bar: 'from-amber-500 via-orange-500 to-yellow-500',
     iconBg: 'bg-amber-50 dark:bg-amber-500/15 border-amber-200/80 dark:border-amber-400/25',
     check: 'text-amber-600 dark:text-amber-400',
     chip: 'bg-white/95 dark:bg-white/[0.06] border-amber-200/70 dark:border-white/10',
   },
   devops: {
     surface: 'bg-[#F5FAFA] dark:bg-[#091719] border-teal-200/85 dark:border-teal-400/20',
+    bar: 'from-teal-500 via-cyan-500 to-sky-500',
     iconBg: 'bg-teal-50 dark:bg-teal-500/15 border-teal-200/80 dark:border-teal-400/25',
     check: 'text-teal-600 dark:text-teal-400',
     chip: 'bg-white/95 dark:bg-white/[0.06] border-teal-200/70 dark:border-white/10',
@@ -171,37 +177,40 @@ export const SkillsSection: React.FC = () => {
                   intensity={5}
                   delay={0}
                   enableScrollReveal={false}
-                  className={`p-5 sm:p-6 h-full w-full ${theme.surface}`}
+                  className={`p-0 h-full w-full ${theme.surface}`}
                 >
-                  <div className="flex items-center justify-between gap-3 mb-4">
-                    <div className="flex items-center gap-3 min-w-0">
-                      <div className={`p-2.5 rounded-xl border ${theme.iconBg}`}>
-                        {CATEGORY_ICONS[cat.id]}
+                  <div className={`h-[3px] w-full bg-gradient-to-r ${theme.bar}`} />
+                  <div className="p-5 sm:p-6 flex flex-col flex-1">
+                    <div className="flex items-center justify-between gap-3 mb-4">
+                      <div className="flex items-center gap-3 min-w-0">
+                        <div className={`p-2.5 rounded-xl border ${theme.iconBg}`}>
+                          {CATEGORY_ICONS[cat.id]}
+                        </div>
+                        <div className="min-w-0">
+                          <h3 className="font-display font-bold text-slate-900 dark:text-white text-base truncate">
+                            {cat.title}
+                          </h3>
+                          <p className="text-xs text-slate-500 dark:text-slate-400 truncate">
+                            {cat.subtitle}
+                          </p>
+                        </div>
                       </div>
-                      <div className="min-w-0">
-                        <h3 className="font-display font-bold text-slate-900 dark:text-white text-base truncate">
-                          {cat.title}
-                        </h3>
-                        <p className="text-xs text-slate-500 dark:text-slate-400 truncate">
-                          {cat.subtitle}
-                        </p>
-                      </div>
-                    </div>
-                    <span className="font-mono text-[10px] text-slate-400 shrink-0">
-                      0{idx + 1}
-                    </span>
-                  </div>
-
-                  <div className="flex flex-wrap gap-2 pt-4 mt-auto border-t border-slate-200/75 dark:border-white/10">
-                    {cat.items.map((item) => (
-                      <span
-                        key={item}
-                        className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-medium text-slate-800 dark:text-slate-100 transition-transform hover:-translate-y-0.5 ${theme.chip}`}
-                      >
-                        <Check className={`w-3.5 h-3.5 ${theme.check}`} />
-                        {item}
+                      <span className="font-mono text-[10px] text-slate-400 shrink-0">
+                        0{idx + 1}
                       </span>
-                    ))}
+                    </div>
+
+                    <div className="flex flex-wrap gap-2 pt-4 mt-auto border-t border-slate-200/75 dark:border-white/10">
+                      {cat.items.map((item) => (
+                        <span
+                          key={item}
+                          className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-medium text-slate-800 dark:text-slate-100 transition-transform hover:-translate-y-0.5 ${theme.chip}`}
+                        >
+                          <Check className={`w-3.5 h-3.5 ${theme.check}`} />
+                          {item}
+                        </span>
+                      ))}
+                    </div>
                   </div>
                 </TiltIsland>
               </motion.div>

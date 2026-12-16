@@ -7,18 +7,21 @@ import { TiltIsland } from './ui/TiltIsland';
 const EXP_CARD_THEMES = [
   {
     surface: 'bg-[#F5F8FD] dark:bg-[#0D1525] border-blue-200/85 dark:border-blue-400/20',
+    bar: 'from-blue-600 via-indigo-500 to-sky-500',
     badge:
       'text-blue-700 dark:text-blue-300 bg-blue-100/75 dark:bg-blue-500/15 border-blue-200/80 dark:border-blue-400/25',
     dotBorder: 'border-blue-600 dark:border-blue-400',
   },
   {
     surface: 'bg-[#F5FBF8] dark:bg-[#091815] border-emerald-200/85 dark:border-emerald-400/20',
+    bar: 'from-emerald-600 via-teal-500 to-cyan-500',
     badge:
       'text-emerald-700 dark:text-emerald-300 bg-emerald-100/75 dark:bg-emerald-500/15 border-emerald-200/80 dark:border-emerald-400/25',
     dotBorder: 'border-emerald-600 dark:border-emerald-400',
   },
   {
     surface: 'bg-[#FCF9F1] dark:bg-[#19140B] border-amber-200/90 dark:border-amber-400/20',
+    bar: 'from-amber-500 via-orange-500 to-rose-500',
     badge:
       'text-amber-800 dark:text-amber-300 bg-amber-100/80 dark:bg-amber-500/15 border-amber-200/80 dark:border-amber-400/25',
     dotBorder: 'border-amber-600 dark:border-amber-400',
@@ -51,12 +54,12 @@ export const ExperienceSection: React.FC = () => {
         </h2>
       </motion.div>
 
-      {/* Scroll-Animated Vertical Timeline + Cards (Phone & Desktop) */}
+      {/* Scroll-Animated Colorful Vertical Timeline + Cards (Phone & Desktop) */}
       <div ref={timelineRef} className="relative pl-6 md:pl-10">
-        <div className="block absolute left-1.5 md:left-3 top-4 bottom-4 w-px bg-slate-300/75 dark:bg-white/10" />
+        <div className="block absolute left-1.5 md:left-3 top-4 bottom-4 w-0.5 bg-amber-200/70 dark:bg-white/10 rounded-full" />
         <motion.div
           style={{ scaleY: lineScaleY, transformOrigin: 'top' }}
-          className="block absolute left-1.5 md:left-3 top-4 bottom-4 w-0.5 bg-slate-900 dark:bg-white"
+          className="block absolute left-1.5 md:left-3 top-4 bottom-4 w-0.5 bg-gradient-to-b from-blue-600 via-emerald-500 to-amber-500 rounded-full"
         />
 
         <div className="space-y-5 sm:space-y-7 text-left">
@@ -79,8 +82,10 @@ export const ExperienceSection: React.FC = () => {
                   intensity={4}
                   delay={0}
                   enableScrollReveal={false}
-                  className={`p-4 sm:p-6 md:p-8 ${theme.surface}`}
+                  className={`p-0 ${theme.surface}`}
                 >
+                  <div className={`h-[3px] w-full bg-gradient-to-r ${theme.bar}`} />
+                  <div className="p-4 sm:p-6 md:p-8">
                   <div className="flex flex-wrap items-start justify-between gap-3 mb-4">
                     <div>
                       <span
@@ -129,6 +134,7 @@ export const ExperienceSection: React.FC = () => {
                         {tag}
                       </span>
                     ))}
+                  </div>
                   </div>
                 </TiltIsland>
               </motion.div>

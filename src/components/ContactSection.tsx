@@ -61,8 +61,10 @@ export const ContactSection: React.FC = () => {
         <div className="lg:col-span-5 min-w-0 flex">
           <TiltIsland
             intensity={4}
-            className="p-5 sm:p-7 flex flex-col justify-between bg-[#F5FBF8] dark:bg-[#091815] border-emerald-200/85 dark:border-emerald-400/20"
+            className="p-0 flex flex-col justify-between bg-[#F5FBF8] dark:bg-[#091815] border-emerald-200/85 dark:border-emerald-400/20"
           >
+            <div className="h-[3px] w-full bg-gradient-to-r from-emerald-600 via-teal-500 to-sky-500" />
+            <div className="p-5 sm:p-7 flex flex-col justify-between flex-1">
             <div className="space-y-4 mb-6">
               <div>
                 <h3 className="font-display font-bold text-slate-900 dark:text-white text-lg">
@@ -174,6 +176,7 @@ export const ContactSection: React.FC = () => {
                 <span>GitHub</span>
               </a>
             </div>
+            </div>
           </TiltIsland>
         </div>
 
@@ -182,8 +185,10 @@ export const ContactSection: React.FC = () => {
           <TiltIsland
             intensity={4}
             delay={0.06}
-            className="p-5 sm:p-7 flex flex-col justify-between bg-[#F5F9FC] dark:bg-[#0C1625] border-sky-200/85 dark:border-sky-400/20"
+            className="p-0 flex flex-col justify-between bg-[#F5F9FC] dark:bg-[#0C1625] border-sky-200/85 dark:border-sky-400/20"
           >
+            <div className="h-[3px] w-full bg-gradient-to-r from-sky-500 via-blue-600 to-indigo-500" />
+            <div className="p-5 sm:p-7 flex flex-col justify-between flex-1">
             <div>
               <h3 className="font-display font-bold text-slate-900 dark:text-white text-lg">
                 Send a Message
@@ -267,6 +272,7 @@ export const ContactSection: React.FC = () => {
                 </button>
               </form>
             )}
+            </div>
           </TiltIsland>
         </div>
       </div>
