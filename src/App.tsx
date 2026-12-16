@@ -94,10 +94,15 @@ export const App: React.FC = () => {
         onToggleTheme={() => setIsDark((prev) => !prev)}
       />
 
-      {/* Scrollable Floating Islands Content Flow */}
+      {/* Scrollable Architectural Content Flow */}
       <main className="relative z-10">
-        <Hero onOpenResume={() => setResumeOpen(true)} />
-        <KineticTicker />
+        {/* Full First-Screen Landing Frame: Navbar Spacer + Equal Hero Islands + Bottom Tech Ticker */}
+        <div className="relative lg:min-h-[100svh] lg:flex lg:flex-col lg:justify-between">
+          <div className="lg:flex-1 lg:flex lg:items-center">
+            <Hero onOpenResume={() => setResumeOpen(true)} />
+          </div>
+          <KineticTicker />
+        </div>
         <ProjectsShowcase />
         <SkillsSection />
         <ExperienceSection />
