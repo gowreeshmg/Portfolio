@@ -75,7 +75,7 @@ export const KineticTicker: React.FC = () => {
   ];
 
   return (
-    <div className="relative w-full border-y border-indigo-500/25 bg-[#0F172A]/95 dark:bg-[#0D1428]/95 backdrop-blur-md py-4 overflow-hidden select-none my-8 shadow-sm">
+    <div className="relative w-full border-y border-indigo-500/25 bg-[#0F172A]/95 dark:bg-[#0D1428]/95 backdrop-blur-md py-3.5 overflow-hidden select-none mt-2 mb-6 sm:mt-3 sm:mb-10 shadow-sm">
       <motion.div
         style={{ x, skewX }}
         className="flex w-max whitespace-nowrap font-mono text-xs font-semibold tracking-widest text-slate-200 uppercase will-change-transform"

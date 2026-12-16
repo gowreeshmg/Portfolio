@@ -8,8 +8,6 @@ import {
   Mail,
   MapPin,
   User,
-  Copy,
-  Check,
 } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/portfolioData';
 import { TiltIsland } from './ui/TiltIsland';
@@ -21,32 +19,24 @@ interface HeroProps {
 
 export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
   const [photoLoaded, setPhotoLoaded] = useState(true);
-  const [copiedEmail, setCopiedEmail] = useState(false);
-
-  const handleCopyEmail = () => {
-    sound.playClick();
-    navigator.clipboard?.writeText(PERSONAL_INFO.email);
-    setCopiedEmail(true);
-    setTimeout(() => setCopiedEmail(false), 1800);
-  };
 
   return (
     <section
       id="intro"
-      className="relative min-h-[86vh] flex items-center pt-24 sm:pt-28 pb-10 sm:pb-16 px-4 sm:px-8 max-w-6xl mx-auto"
+      className="relative flex items-center pt-20 sm:pt-24 pb-4 sm:pb-6 px-4 sm:px-8 max-w-6xl mx-auto"
     >
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 lg:gap-8 lg:items-stretch w-full">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-7 lg:items-stretch w-full">
         {/* Left Island on Desktop / Second on Phone */}
         <div className="order-2 lg:order-1 lg:col-span-7 min-w-0 w-full flex">
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-            className="island-surface bg-white/95 dark:bg-[#0e131e]/95 rounded-2xl p-5 sm:p-8 flex flex-col justify-between w-full h-full text-left gap-6"
+            className="island-surface bg-white/95 dark:bg-[#0e131e]/95 rounded-2xl p-5 sm:p-7 flex flex-col justify-between w-full h-full text-left gap-5"
           >
-            <div className="space-y-5">
+            <div className="space-y-4">
               {/* Architectural Status Strip */}
-              <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200/75 dark:border-white/10">
+              <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-slate-200/75 dark:border-white/10">
                 <div className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-wider text-slate-600 dark:text-slate-300">
                   <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0" />
                   <span>B.Tech AI &amp; ML • Vidya Academy</span>
@@ -57,19 +47,19 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
               </div>
 
               <div>
-                <h1 className="font-display font-bold text-3xl sm:text-5xl lg:text-[48px] text-slate-900 dark:text-white tracking-tight leading-[1.08]">
+                <h1 className="font-display font-bold text-3xl sm:text-5xl lg:text-[46px] text-slate-900 dark:text-white tracking-tight leading-[1.08]">
                   Gowreesh M G
                 </h1>
-                <p className="mt-2 font-display text-base sm:text-xl font-medium text-blue-600 dark:text-blue-400">
+                <p className="mt-1.5 font-display text-base sm:text-xl font-medium text-blue-600 dark:text-blue-400">
                   {PERSONAL_INFO.role}
                 </p>
               </div>
 
-              <p className="text-slate-600 dark:text-slate-300 text-sm sm:text-[16px] leading-relaxed">
+              <p className="text-slate-600 dark:text-slate-300 text-sm sm:text-[15.5px] leading-relaxed">
                 {PERSONAL_INFO.summary}
               </p>
 
-              {/* Primary Actions & Tactile Copy Email */}
+              {/* Single-Row Primary Actions + Social Icons */}
               <div className="flex flex-wrap items-center gap-2.5 pt-1">
                 <a
                   href="#projects"
@@ -89,25 +79,6 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
                 >
                   <FileText className="w-4 h-4 text-blue-600 dark:text-blue-400" />
                   <span>Resume</span>
-                </button>
-
-                <button
-                  onClick={handleCopyEmail}
-                  className="px-3.5 py-2.5 rounded-xl border border-slate-200/80 dark:border-white/15 bg-white/70 dark:bg-white/5 hover:border-slate-300 dark:hover:border-white/25 text-slate-700 dark:text-slate-200 text-xs font-mono flex items-center gap-1.5 transition-all active:scale-95"
-                  title="Copy Email Address"
-                >
-                  {copiedEmail ? (
-                    <>
-                      <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-                      <span className="text-emerald-700 dark:text-emerald-300">Copied</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="w-3.5 h-3.5 text-slate-400" />
-                      <span className="hidden sm:inline">{PERSONAL_INFO.email}</span>
-                      <span className="sm:hidden">Copy Email</span>
-                    </>
-                  )}
                 </button>
 
                 <div className="flex items-center gap-1.5">
@@ -147,7 +118,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
             </div>
 
             {/* Clean Hairline Metadata Strip */}
-            <div className="grid grid-cols-3 gap-2 sm:gap-4 pt-4 border-t border-slate-200/75 dark:border-white/10 text-[11px] sm:text-xs">
+            <div className="grid grid-cols-3 gap-2 sm:gap-4 pt-3.5 border-t border-slate-200/75 dark:border-white/10 text-[11px] sm:text-xs">
               <div>
                 <span className="font-mono text-slate-400 dark:text-slate-500 block text-[10px] uppercase tracking-wider mb-0.5">
                   Degree
@@ -176,14 +147,14 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
           </motion.div>
         </div>
 
-        {/* Right Island on Desktop / Compact Profile Bar on Phone (Matches Left Island Height on Desktop) */}
+        {/* Right Island on Desktop / Compact Profile Bar on Phone (Strictly Matches Left Island Height) */}
         <div className="order-1 lg:order-2 lg:col-span-5 min-w-0 w-full flex">
           <div className="w-full h-full flex">
             <TiltIsland
               intensity={6}
               delay={0.06}
               enableScrollReveal={false}
-              className="p-3.5 sm:p-5 bg-white/95 dark:bg-[#0e131e]/95 w-full h-full"
+              className="p-3.5 sm:p-4 bg-white/95 dark:bg-[#0e131e]/95 w-full h-full"
             >
               <div className="flex flex-col justify-between h-full gap-3">
                 {/* Desktop Clean Header */}
@@ -197,15 +168,15 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
                   </span>
                 </div>
 
-                {/* Mobile Compact Horizontal Split / Desktop Flex-Fill Portrait */}
-                <div className="flex lg:flex-1 lg:min-h-0 items-center gap-3.5">
-                  <div className="relative w-24 h-28 sm:w-32 sm:h-36 lg:w-full lg:h-full lg:min-h-[300px] shrink-0 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200/80 dark:border-white/10 overflow-hidden flex items-center justify-center">
+                {/* Mobile Compact Horizontal Split / Desktop Absolute-Fill Portrait matching Left Card Height */}
+                <div className="flex lg:flex-1 lg:min-h-0 items-center lg:items-stretch gap-3.5">
+                  <div className="relative w-24 h-28 sm:w-32 sm:h-36 lg:w-full lg:h-auto lg:flex-1 shrink-0 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200/80 dark:border-white/10 overflow-hidden flex items-center justify-center">
                     {photoLoaded ? (
                       <img
                         src="/profile.jpg"
                         alt="Gowreesh M G"
                         onError={() => setPhotoLoaded(false)}
-                        className="w-full h-full object-cover object-top"
+                        className="w-full h-full lg:absolute lg:inset-0 object-cover object-top"
                       />
                     ) : (
                       <div className="flex flex-col items-center justify-center text-center p-4">
