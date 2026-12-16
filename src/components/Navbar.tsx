@@ -1,11 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import { motion, useScroll, useSpring } from 'framer-motion';
-import { Menu, X, FileText, ArrowUpRight, Sun, Moon, Command } from 'lucide-react';
+import { Menu, X, FileText, ArrowUpRight, Sun, Moon } from 'lucide-react';
 import { sound } from '../utils/audio';
 
 interface NavbarProps {
   onOpenResume: () => void;
-  onOpenPalette: () => void;
   isDark: boolean;
   onToggleTheme: () => void;
 }
@@ -22,7 +21,6 @@ const NAV_LINKS = [
 
 export const Navbar: React.FC<NavbarProps> = ({
   onOpenResume,
-  onOpenPalette,
   isDark,
   onToggleTheme,
 }) => {
@@ -116,19 +114,6 @@ export const Navbar: React.FC<NavbarProps> = ({
             <button
               onClick={() => {
                 sound.playClick();
-                onOpenPalette();
-              }}
-              className="hidden sm:inline-flex items-center gap-1 px-2 py-1.5 rounded-lg border border-slate-200 dark:border-white/15 bg-slate-50/90 dark:bg-white/5 hover:bg-slate-100 dark:hover:bg-white/10 text-[11px] font-mono text-slate-500 dark:text-slate-300 transition-colors"
-              title="Open Quick Command Palette (⌘K)"
-              aria-label="Open Command Palette"
-            >
-              <Command className="w-3 h-3" />
-              <span>K</span>
-            </button>
-
-            <button
-              onClick={() => {
-                sound.playClick();
                 onToggleTheme();
               }}
               className="p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/10 transition-colors"
@@ -188,17 +173,6 @@ export const Navbar: React.FC<NavbarProps> = ({
                 </a>
               );
             })}
-            <button
-              onClick={() => {
-                sound.playClick();
-                setMobileMenuOpen(false);
-                onOpenPalette();
-              }}
-              className="flex items-center justify-center gap-1.5 text-xs font-mono font-semibold py-2.5 px-3 rounded-xl border border-slate-200/80 dark:border-white/15 bg-slate-100/80 dark:bg-white/10 text-slate-700 dark:text-slate-200"
-            >
-              <Command className="w-3.5 h-3.5" />
-              <span>Quick Jump</span>
-            </button>
           </motion.div>
         )}
       </div>

@@ -11,26 +11,12 @@ import { EducationAndCerts } from './components/EducationAndCerts';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { ResumeModal } from './components/ResumeModal';
-import { CommandPalette } from './components/CommandPalette';
 
 export const App: React.FC = () => {
   const [resumeOpen, setResumeOpen] = useState(false);
-  const [paletteOpen, setPaletteOpen] = useState(false);
 
   // Always default to Light Mode on initial load
   const [isDark, setIsDark] = useState<boolean>(false);
-
-  // Global Cmd+K / Ctrl+K shortcut for Command Palette
-  useEffect(() => {
-    const onKeyDown = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
-        e.preventDefault();
-        setPaletteOpen((prev) => !prev);
-      }
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, []);
 
   const lenisRef = useRef<Lenis | null>(null);
 
@@ -104,7 +90,6 @@ export const App: React.FC = () => {
       {/* Minimal Floating Glass Navigation Bar */}
       <Navbar
         onOpenResume={() => setResumeOpen(true)}
-        onOpenPalette={() => setPaletteOpen(true)}
         isDark={isDark}
         onToggleTheme={() => setIsDark((prev) => !prev)}
       />
@@ -123,13 +108,6 @@ export const App: React.FC = () => {
       <Footer onScrollTop={handleScrollTop} />
 
       <ResumeModal isOpen={resumeOpen} onClose={() => setResumeOpen(false)} />
-      <CommandPalette
-        isOpen={paletteOpen}
-        onClose={() => setPaletteOpen(false)}
-        isDark={isDark}
-        onToggleTheme={() => setIsDark((prev) => !prev)}
-        onOpenResume={() => setResumeOpen(true)}
-      />
     </div>
   );
 };
