@@ -676,7 +676,7 @@ export const ProjectsShowcase: React.FC = () => {
               </h2>
             </div>
             <p className="hidden lg:block text-xs sm:text-sm text-slate-600 dark:text-slate-300 max-w-sm leading-relaxed pb-0.5">
-              Scroll to step through the 5 flagship systems, or toggle <span className="font-mono text-slate-900 dark:text-white">Specs</span> to inspect pipeline architecture.
+              Selected web interfaces, interactive 3D builds, and AI &amp; computer vision applications deployed end-to-end.
             </p>
           </div>
         </div>
