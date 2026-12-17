@@ -666,7 +666,7 @@ export const ProjectsShowcase: React.FC = () => {
       <div className="relative pt-[90px] lg:pt-[116px]">
         {/* Synchronized Sticky Heading Rail (bottom offsets: Mobile 662 - 142 = 520px | Desktop 750 - 178 = 572px) */}
         <div className="block absolute inset-x-0 top-0 bottom-[520px] lg:bottom-[572px] z-20 pointer-events-none">
-          <div className="sticky top-[66px] lg:top-[82px] h-[76px] lg:h-[96px] pointer-events-auto pb-3 lg:pb-4 border-b border-slate-300/65 dark:border-white/10 text-left flex items-end justify-between gap-4 bg-[#F3F2FA]/92 dark:bg-[#0B0B15]/92 backdrop-blur-md">
+          <div className="sticky top-[66px] lg:top-[82px] h-[76px] lg:h-[96px] pointer-events-auto pb-3 lg:pb-4 border-b border-slate-300/65 dark:border-white/10 text-left flex items-end justify-between gap-4">
             <div>
               <span className="font-mono text-[10.5px] sm:text-xs font-semibold uppercase tracking-widest text-violet-600 dark:text-violet-400">
                 01 / Featured Work &amp; Repositories
@@ -676,7 +676,7 @@ export const ProjectsShowcase: React.FC = () => {
               </h2>
             </div>
             <p className="hidden lg:block text-xs sm:text-sm text-slate-600 dark:text-slate-300 max-w-sm leading-relaxed pb-0.5">
-              Selected web interfaces, interactive 3D builds, and AI &amp; computer vision applications deployed end-to-end.
+              Flagship 3D web interfaces, AI diagnostic pipelines, and real-time computer vision applications.
             </p>
           </div>
         </div>
