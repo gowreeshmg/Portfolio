@@ -290,6 +290,10 @@ const StackingProjectIsland: React.FC<{
       className="sticky top-[var(--stack-top-mobile)] lg:top-[var(--stack-top-desktop)] snap-start"
     >
       <motion.div
+        data-avatar-island="true"
+        data-avatar-project="true"
+        data-avatar-project-idx={index}
+        data-avatar-project-title={project.title}
         style={{ scale }}
         onClick={handleMobileTap}
         className={`h-[480px] sm:h-[520px] lg:h-[500px] overflow-hidden flex flex-col rounded-2xl border ${theme.surface} shadow-[0_14px_38px_-12px_rgba(15,23,42,0.14)] dark:shadow-[0_22px_54px_-12px_rgba(0,0,0,0.8)] transition-all duration-300 cursor-pointer lg:cursor-default`}
@@ -666,7 +670,10 @@ export const ProjectsShowcase: React.FC = () => {
       <div className="relative pt-[90px] lg:pt-[116px]">
         {/* Synchronized Sticky Heading Rail (bottom offsets: Mobile 662 - 142 = 520px | Desktop 750 - 178 = 572px) */}
         <div className="block absolute inset-x-0 top-0 bottom-[520px] lg:bottom-[572px] z-20 pointer-events-none">
-          <div className="sticky top-[66px] lg:top-[82px] h-[76px] lg:h-[96px] pointer-events-auto pb-3 lg:pb-4 border-b border-slate-300/65 dark:border-white/10 text-left flex items-end justify-between gap-4">
+          <div
+            data-avatar-banner="true"
+            className="sticky top-[66px] lg:top-[82px] h-[76px] lg:h-[96px] pointer-events-auto pb-3 lg:pb-4 border-b border-slate-300/65 dark:border-white/10 text-left flex items-end justify-between gap-4"
+          >
             <div>
               <span className="font-mono text-[10.5px] sm:text-xs font-semibold uppercase tracking-widest text-violet-600 dark:text-violet-400">
                 01 / Featured Work &amp; Repositories
@@ -681,8 +688,8 @@ export const ProjectsShowcase: React.FC = () => {
           </div>
         </div>
 
-        {/* Flagship 5-Card Scroll-Stacking Deck (real flow spacer holds Card 5 cleanly on Phone & Desktop) */}
-        <div className="space-y-8 sm:space-y-12 lg:space-y-16">
+        {/* Flagship 5-Card Scroll-Stacking Deck (crisp card-by-card dwell spacing before next card rises!) */}
+        <div className="space-y-16 sm:space-y-24 lg:space-y-32">
           {flagshipProjects.map((project, index) => (
             <StackingProjectIsland
               key={project.id}

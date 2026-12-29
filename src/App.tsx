@@ -11,6 +11,7 @@ import { EducationAndCerts } from './components/EducationAndCerts';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { ResumeModal } from './components/ResumeModal';
+import { PixelAvatar } from './components/PixelAvatar';
 
 export const App: React.FC = () => {
   const [resumeOpen, setResumeOpen] = useState(false);
@@ -30,20 +31,34 @@ export const App: React.FC = () => {
     }
   }, [isDark]);
 
-  // Initialize Lenis silky smooth scroll + handle anchor links cleanly
+  // Always start at top on page load/refresh + initialize Lenis silky smooth scroll
   useEffect(() => {
+    if ('scrollRestoration' in window.history) {
+      window.history.scrollRestoration = 'manual';
+    }
+    if (window.location.hash) {
+      window.history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+
     const lenis = new Lenis({
       lerp: 0.085,
       smoothWheel: true,
     });
     lenisRef.current = lenis;
+    lenis.scrollTo(0, { immediate: true });
 
-    if (window.location.hash) {
-      const target = document.querySelector(window.location.hash);
-      if (target) {
-        setTimeout(() => lenis.scrollTo(target as HTMLElement, { immediate: true }), 80);
+    const onBeforeUnload = () => {
+      window.scrollTo(0, 0);
+    };
+    const onPageShow = (e: PageTransitionEvent) => {
+      if (e.persisted) {
+        window.scrollTo(0, 0);
+        lenis.scrollTo(0, { immediate: true });
       }
-    }
+    };
+    window.addEventListener('beforeunload', onBeforeUnload);
+    window.addEventListener('pageshow', onPageShow);
 
     const onAnchorClick = (e: MouseEvent) => {
       const link = (e.target as HTMLElement | null)?.closest('a[href^="#"]');
@@ -67,6 +82,8 @@ export const App: React.FC = () => {
     rafId = requestAnimationFrame(raf);
 
     return () => {
+      window.removeEventListener('beforeunload', onBeforeUnload);
+      window.removeEventListener('pageshow', onPageShow);
       document.removeEventListener('click', onAnchorClick);
       cancelAnimationFrame(rafId);
       lenis.destroy();
@@ -113,6 +130,9 @@ export const App: React.FC = () => {
       <Footer onScrollTop={handleScrollTop} />
 
       <ResumeModal isOpen={resumeOpen} onClose={() => setResumeOpen(false)} />
+
+      {/* Autonomous Chibi Pixel Avatar that walks, jumps, sleeps & reacts to scrolling */}
+      <PixelAvatar />
     </div>
   );
 };

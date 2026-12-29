@@ -56,7 +56,10 @@ export const ExperienceSection: React.FC = () => {
 
       {/* Scroll-Animated Colorful Vertical Timeline + Cards (Phone & Desktop) */}
       <div ref={timelineRef} className="relative pl-6 md:pl-10">
-        <div className="block absolute left-1.5 md:left-3 top-4 bottom-4 w-0.5 bg-amber-200/70 dark:bg-white/10 rounded-full" />
+        <div
+          data-avatar-rail="true"
+          className="block absolute left-1.5 md:left-3 top-4 bottom-4 w-0.5 bg-amber-200/70 dark:bg-white/10 rounded-full"
+        />
         <motion.div
           style={{ scaleY: lineScaleY, transformOrigin: 'top' }}
           className="block absolute left-1.5 md:left-3 top-4 bottom-4 w-0.5 bg-gradient-to-b from-blue-600 via-emerald-500 to-amber-500 rounded-full"
